@@ -1,0 +1,70 @@
+### Definition
+`Formatters` are functions that can be used to change and format certain column(s) in the grid. Please note that it does not alter the input data, it simply changes the styling of the column data (what the user visually see). 
+
+A good example of a `Formatter` could be a column name `isActive` which is a `boolean` field with input data as `True` or `False`. User would prefer to simply see a checkbox as a visual indication representing the `True` flag, for this behavior you can use `Formatters.checkmark` which will use [Font-Awesome](http://fontawesome.io/icons/) icon of `fa-check` when `True` or an empty string when `False`.
+
+For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scroll down below.
+
+### Demo
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/formatter) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/app/examples/grid-formatter.component.ts)
+
+### Provided Formatters
+`Aurelia-Slickgrid` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/src/app/modules/aurelia-slickgrid/formatters). 
+
+#### List of provided `Formatters`
+- `checkbox` : a simple HTML checkbox (it's preferable to use `checkmark` for a better UI)
+- `checkmark` : uses Font-Awesome [(fa-check)](http://fontawesome.io/icon/check/)
+- `dateIso` : represents a Date in ISO format (YYYY-MM-DD)
+- `dateTimeIso` : represents a Date in ISO format & time in 24hrs (YYYY-MM-DD h:mm:ss) 
+- `dateTimeIsoAmPm` : represents a Date in ISO format & time am/pm (YYYY-MM-DD h:mm:ss a) 
+- `dateUs` : represents a Date in US format (MM/DD/YYYY)
+- `dateTimeUs` : represents a Date in ISO format & time in 24hrs (MM/DD/YYYY h:mm:ss) 
+- `dateTimeUsAmPm` : represents a Date in ISO format & time am/pm (MM/DD/YYYY h:mm:ss a) 
+- `percentComplete` : takes a percentage value (0-100%), displays a bar following this logic:
+   - `red`: < 30%, `grey`: < 70%, `green`: >= 70%
+- `percentCompleteBar` : same as `percentComplete` but uses [Bootstrap - Progress Bar with label](https://getbootstrap.com/docs/3.3/components/#progress-label).
+- `yesNo` : from a `boolean` value, it will display `Yes` or `No` as text
+
+#### Usage
+To use any of them, you need to import `Formatters` from `Aurelia-Slickgrid` and add a `formatter: ...` in your column definitions as shown below:
+```javascript
+import { Formatters } from 'aurelia-slickgrid';
+
+export class GridBasicComponent implements OnInit {
+  columnDefinitions: Column[];
+  gridOptions: GridOption;
+  dataset: any[];
+
+  ngOnInit(): void {
+    this.columnDefinitions = [
+      { id: 'title', name: 'Title', field: 'title' },
+      { id: 'duration', name: 'Duration (days)', field: 'duration' },
+      { id: '%', name: '% Complete', field: 'percentComplete', formatter: Formatters.percentComplete },
+      { id: 'start', name: 'Start', field: 'start', formatter: Formatters.dateIso },
+      { id: 'finish', name: 'Finish', field: 'finish', formatter: Formatters.dateIso },
+      { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', formatter: Formatters.checkmark }
+    ];
+  }
+}
+```
+
+## Custom Formatter
+You could also create your own custom `Formatter` by simply following the structure shown below.
+
+#### TypeScript function signature
+```javascript
+export type Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) => string;
+```
+
+#### Example of a Custom Formatter
+For example, we will use `Font-Awesome` with a `boolean` as input data, and display a (fire) icon when `True` or a (snowflake) when `False`. This custom formatter is actually display in the [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample) shown below.
+```javascript
+// create a custom Formatter with the Formatter type
+const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) =>
+  value ? `<i class="fa fa-fire" aria-hidden="true"></i>` : '<i class="fa fa-snowflake-o" aria-hidden="true"></i>';
+```
+#### More Complex Example
+If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
+
+## UI Sample
+![Default Slickgrid Example](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/formatters.png)
