@@ -2,7 +2,7 @@
     
 * [Aurelia-Slickgrid Wiki](/ghiscoding/aurelia-slickgrid/wiki)
 * Installation
-    * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO---Step-by-Step)
+    * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
     * [NPM Package](/ghiscoding/aurelia-slickgrid/wiki/Download-and-Install-it)
     * [CSS / SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling)
 * Interfaces/Models
