@@ -1,23 +1,23 @@
 **Contents**    
     
-* [Angular-Slickgrid Wiki](/ghiscoding/angular-slickgrid/wiki)
+* [Aurelia-Slickgrid Wiki](/ghiscoding/aurelia-slickgrid/wiki)
 * Installation
-    * [HOWTO - Step by Step](/ghiscoding/angular-slickgrid/wiki/HOWTO---Step-by-Step)
-    * [NPM Package](/ghiscoding/angular-slickgrid/wiki/Download-and-Install-it)
-    * [CSS / SASS Styling](/ghiscoding/Angular-Slickgrid/wiki/Styling)
+    * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO---Step-by-Step)
+    * [NPM Package](/ghiscoding/aurelia-slickgrid/wiki/Download-and-Install-it)
+    * [CSS / SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling)
 * Interfaces/Models
-    * [Grid Options](/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/models/gridOption.interface.ts)
+    * [Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/gridOption.interface.ts)
 * Column Functionalities
-    * [Editors](/ghiscoding/Angular-Slickgrid/wiki/Editors)
-    * [Formatters](/ghiscoding/Angular-Slickgrid/wiki/Formatters)
-    * [Sorting](/ghiscoding/Angular-Slickgrid/wiki/Sorting)
+    * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
+    * [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
+    * [Sorting](/ghiscoding/aurelia-slickgrid/wiki/Sorting)
 * Grid Functionalities
-    * [Grid Menu (hamburger)](/ghiscoding/Angular-Slickgrid/wiki/Grid-Menu)
-    * [On Events](/ghiscoding/Angular-Slickgrid/wiki/Grid-&-DataView-Events)
-    * [SlickGrid Controls & Plugins](/ghiscoding/Angular-Slickgrid/wiki/SlickGrid-Controls-&-Plugins)
+    * [Grid Menu (hamburger)](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu)
+    * [On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
+    * [SlickGrid Controls & Plugins](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Controls-&-Plugins)
 * Backend Services
-    * [OData](/ghiscoding/Angular-Slickgrid/wiki/OData)
-    * [GraphQL](/ghiscoding/Angular-Slickgrid/wiki/GraphQL)
-      * [Filtering Schema](/ghiscoding/Angular-Slickgrid/wiki/GraphQL-Filtering)
-      * [Pagination Schema](/ghiscoding/Angular-Slickgrid/wiki/GraphQL-Pagination)
-      * [Sorting Schema](/ghiscoding/Angular-Slickgrid/wiki/GraphQL-Sorting)
+    * [OData](/ghiscoding/aurelia-slickgrid/wiki/OData)
+    * [GraphQL](/ghiscoding/aurelia-slickgrid/wiki/GraphQL)
+      * [Filtering Schema](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Filtering)
+      * [Pagination Schema](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Pagination)
+      * [Sorting Schema](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Sorting)
