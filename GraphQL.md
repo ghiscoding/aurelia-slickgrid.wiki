@@ -78,7 +78,7 @@ export class Example {
 
   // Web API call
   getCustomerApiCall(graphqlQuery) {
-    return this.http.get(`/api/getCustomers?${graphqlQuery}`);
+    return this.http.createRequest(`/api/getCustomers?${graphqlQuery}`).asGet().send();
   }
 ```
 
