@@ -67,10 +67,10 @@ Default compiled `css` (if you use the plain Bootstrap Theme CSS, you could simp
 ##### Aurelia-CLI
 ```html
 <link rel="stylesheet" type="text/css" href="scripts/css/font-awesome.min.css">
-  <link rel="stylesheet" type="text/css" href="../node_modules/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" type="text/css" href="../node_modules/flatpickr/dist/flatpickr.min.css">
 
-  <!-- Slickgrid Bootstrap theme, unless you use SASS import -->
-  <link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css">
+<!-- Slickgrid Bootstrap theme, unless you use SASS import -->
+<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css">
 ```
 ##### WebPack
 ```javascript
