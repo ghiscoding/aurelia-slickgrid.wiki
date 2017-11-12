@@ -58,7 +58,7 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
 
 <a name="step3"></a>
 ### 3. CSS / SASS Styles
-Load the default Bootstrap theme style and/or customize it to your taste (customization requires SASS)
+Load the default Bootstrap theme style or scroll down for SASS customization.
 
 #### CSS
 Default compiled `css` (if you use the plain Bootstrap Theme CSS, you could simply add it to your `index.html` file and be done with it).
