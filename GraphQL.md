@@ -19,28 +19,6 @@ onBackendEventApi: {
 ```
 As you can see, you mainly need to define which service to use (GridODataService or GraphQLService) and finally add the `process` and `postProcess` callback. 
 
-
-#### App Module
-Modify your `app.module.ts` to include the `GraphqlService`
-```javascript
-import { AureliaSlickgridModule, GraphqlService } from 'aurelia-slickgrid';
-// ...
-
-@NgModule({
-  declarations: [
-    AppComponent,
-    // ...
-  ],
-  imports: [
-    AppRoutingRoutingModule,
-    // ...
-    AureliaSlickgridModule
-  ],
-  providers: [GraphqlService],
-  bootstrap: [AppComponent]
-})
-export class AppModule { }
-```
 #### Grid Definition & call of `onBackendEventApi`
 ##### Notes
 - Pagination is optional and if not defined, it will use what is set in the  [Aurelia-Slickgrid - Global Options](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/app/modules/aurelia-slickgrid/global-grid-options.ts)
@@ -52,19 +30,27 @@ export class AppModule { }
 
 ##### Code
 ```javascript
-import { Component, Injectable, OnInit } from '@aurelia/core';
+import { inject } from 'aurelia-framework';
+import { HttpClient } from 'aurelia-http-client';
 import { GraphqlService } from 'aurelia-slickgrid';
 
-@Injectable()
-
-export class MyComponent implements OnInit {
+@inject(HttpClient, GridOdataService)
+export class Example {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset = [];
+  http;
+  odataService;
 
-  constructor(private http: HttpClient, private graphqlService: GraphqlService) {
+  constructor(http, odataService) {
+    this.http = http;
+    this.odataService = odataService;
+
+    // define the grid options & columns and then create the grid itself
+    this.defineGrid();
   }
-  ngOnInit(): void {
+
+  defineGrid() {
     this.columnDefinitions = [
       // your column definitions
     ];
