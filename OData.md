@@ -31,22 +31,31 @@ As you can see, you mainly need to define which service to use (GridODataService
 ##### Code
 ```javascript
 import { inject } from 'aurelia-framework';
+import { HttpClient } from 'aurelia-http-client';
 import { GridOdataService } from 'aurelia-slickgrid';
 
-@Injectable()
-
-export class MyComponent implements OnInit {
+@inject(HttpClient, GridOdataService)
+export class Example {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset = [];
+  http;
+  odataService;
 
-  constructor(private http: HttpClient, private odataService: GridOdataService) {
+  constructor(http, odataService) {
+    this.http = http;
+    this.odataService = odataService;
+
+    // initialize some options, we can choose how the WebAPI will return it's value (camelCase or PascalCase)
     this.odataService.initOptions({
       caseType: CaseType.pascalCase,
       top: defaultPageSize
     });
+
+    // define the grid options & columns and then create the grid itself
+    this.defineGrid();
   }
-  ngOnInit(): void {
+  defineGrid() {
     this.columnDefinitions = [
       // your column definitions
     ];
