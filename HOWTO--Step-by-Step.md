@@ -7,8 +7,7 @@ npm install --save aurelia-slickgrid jquery bootstrap font-awesome
 ```
 
 <a name="step2"></a>
-### 2. For `Aurelia-CLI`, modify the `aurelia.json` file 
-#### For WebPack, scroll to step 3
+### 2. For `Aurelia-CLI`, modify the `aurelia.json` file (for `WebPack`, scroll to step 3)
 With `Aurelia-CLI`, some may try to import the packages with `au import [packageName]` or simply add the following to your `aurelia.json` file.
 ```json
 "jquery",
@@ -185,4 +184,4 @@ The last step is really to explore all the pages that are available in this Wiki
 - all the `Grid Options` you can take a look at, [Wiki - Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/dev/src/aurelia-slickgrid/models/gridOption.interface.ts)
 - [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
 - [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
-... and more, check the index (sidebar)
+- ... and more, check the index (sidebar)
