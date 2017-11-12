@@ -4,7 +4,7 @@ OData Backend Service to get data from a backend server with the help of OData.
 To connect a backend service into `Aurelia-Slickgrid`, you simply need to modify your `gridOptions` and add a declaration of `onBackendEventApi` and pass it the `service`. See below for the signature and an example further down below.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-Slickgrid/#/odata) / [Demo Component](https://github.com/ghiscoding/aurelia-Slickgrid/blob/master/src/app/examples/grid-odata.component.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example5) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/dev/src/examples/slickgrid/example5.ts)
 
 ### TypeScript Signature
 ```javascript
