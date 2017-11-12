@@ -7,23 +7,52 @@ npm install --save aurelia-slickgrid jquery bootstrap font-awesome
 ```
 
 <a name="step2"></a>
-### 2. Modify the `.aurelia-cli.json` file
-Then modify your `.aurelia-cli.json` file with the following Styles and Scripts:
-
-**Note:** The `Scripts` section includes every single controls/plugins, however if you wish to exclude some of them since you might never use some functionalities then just don't include them (for example if you never want to use the column picker, then just delete the `slick.columnpicker.js` file from the `Scripts` list).
-
+### 2. For `Aurelia-CLI`, modify the `aurelia.json` file 
+#### For WebPack, scroll to step 3
+With `Aurelia-CLI`, some may try to import the packages with `au import [packageName]` or simply add the following to your `aurelia.json` file.
 ```json
-"styles": [
-    "../node_modules/bootstrap/dist/css/bootstrap.css",
-    "../node_modules/font-awesome/css/font-awesome.css",
-    "styles.css"
-],
-"scripts": [
-    "../node_modules/jquery/dist/jquery.js",
-    "../node_modules/bootstrap/dist/js/bootstrap.js",
-    "../node_modules/slickgrid/lib/jquery-ui-1.11.3.js",
-    "../node_modules/slickgrid/lib/jquery.event.drag-2.3.0.js"
-],
+"jquery",
+"moment",
+{
+  "name": "aurelia-slickgrid",
+  "path": "../node_modules/aurelia-slickgrid/dist/amd",
+  "main": "index",
+  "resources": ["**/*.{css,html}"]
+},
+{
+  "name": "bootstrap",
+  "path": "../node_modules/bootstrap/dist",
+  "main": "js/bootstrap.min",
+  "deps": ["jquery"],
+  "exports": "$",
+  "resources": ["css/bootstrap.css"]
+},
+{
+  "name": "flatpickr",
+  "path": "../node_modules/flatpickr/dist",
+  "main": "flatpickr.min",
+  "resources": ["flatpickr.min.css"]
+},
+{
+  "name": "jquery-event",
+  "path": "../node_modules/slickgrid/lib",
+  "main": "jquery.event.drag-2.3.0"
+},
+{
+  "name": "jquery-ui",
+  "path": "../node_modules/slickgrid/lib",
+  "main": "jquery-ui-1.11.3.min"
+},
+{
+  "name": "slickgrid",
+  "main": "slick.grid",
+  "path": "../node_modules/slickgrid",
+  "deps": [
+    "jquery",
+    "jquery-event",
+    "jquery-ui"
+  ]
+}
 ```
 
 <a name="step3"></a>
@@ -31,98 +60,113 @@ Then modify your `.aurelia-cli.json` file with the following Styles and Scripts:
 Load the default Bootstrap theme style and/or customize it to your taste (customization requires SASS)
 
 #### CSS
-Default compiled `css` (if you use the plain Bootstrap Theme CSS, you could simply add it to your `.aurelia-cli.json` file and be done with it).
+Default compiled `css` (if you use the plain Bootstrap Theme CSS, you could simply add it to your `index.html` file and be done with it).
 
-**Note:** If you are also using `Bootstrap-SASS`, then there is no need to include the `bootstrap.css` in the `styles: []` section.
+##### Aurelia-CLI
+```html
+<link rel="stylesheet" type="text/css" href="scripts/css/font-awesome.min.css">
+  <link rel="stylesheet" type="text/css" href="../node_modules/flatpickr/dist/flatpickr.min.css">
 
-```json
-"styles": [
-    "../node_modules/bootstrap/dist/css/bootstrap.css",
-    "../node_modules/font-awesome/css/font-awesome.css",
-    "styles.css",
-    "../node_modules/aurelia-slickgrid/styles/css/slickgrid-theme-bootstrap.css"
-],
+  <!-- Slickgrid Bootstrap theme, unless you use SASS import -->
+  <link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css">
+```
+##### Aurelia-CLI
+```javascript
+import 'bootstrap/dist/css/bootstrap.css';
+import 'font-awesome/css/font-awesome.css';
+import 'flatpickr/dist/flatpickr.min.css';
+
+// if you use CSS instead of SASS
+import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css';
 ```
 
 #### SASS (scss)
-You could also compile the SASS files with your own customization, for that simply take any of the [_variables.scss](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/dist/styles/sass/_variables.scss) (without the `!default` flag) variable file and make sure to import the Bootstrap Theme afterward. For example, you could modify your `style.scss` with the following changes:
+You could also compile the SASS files with your own customization, for that simply take any of the [_variables.scss](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/dev/src/aurelia-slickgrid/styles/_variables.scss) (without the `!default` flag) variable from the file and make sure to import the Bootstrap Theme afterward. For example, you could modify your `style.scss` with the following changes:
 
 ```scss
 /* for example, let's change the mouse hover color */
 $cell-odd-background-color: lightyellow;
-$selected-hover-color: lightgreen;
+$row-mouse-hover-color: lightgreen;
 
 /* make sure to add the @import the SlickGrid Bootstrap Theme AFTER the variables changes */
-@import '../node_modules/aurelia-slickgrid/styles/sass/slickgrid-theme-bootstrap.scss';
+@import '../node_modules/aurelia-slickgrid/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 ```
 
 <a name="step4"></a>
-### 4. Include it in your App Module
+### 4. Include it in your App
+#### Aurelia `main.js` or `main.ts`
+Make the plugin available globally in your `main.js` file.
 
-Include `AureliaSlickgridModule` in your App Module (app.module.ts)
+##### Aurelia-CLI
 ```javascript
-import { AureliaSlickgridModule } from 'aurelia-slickgrid';
-
-@NgModule({
-  declarations: [AppComponent],
-  imports: [AureliaSlickgridModule],
-  bootstrap: [AppComponent]
-})
-export class AppModule { }
+export function configure(aurelia) {
+  aurelia.use.plugin('aurelia-slickgrid');
+  aurelia.start().then(() => aurelia.setRoot());
+}
 ```
-And finally use it your code, for example let's create a `grid-basic.component.html` example.
-```html
-<div class="container">
-  <aurelia-slickgrid gridId="grid1"
-            [columnDefinitions]="columnDefinitions"
-            [gridOptions]="gridOptions"
-            [dataset]="dataset">
-  </aurelia-slickgrid>
-</div>
+##### WebPack (add the `PLATFORM.moduleName`)
+```javascript
+export function configure(aurelia) {
+  aurelia.use.plugin(PLATFORM.moduleName('aurelia-slickgrid'));
+  aurelia.start().then(() => aurelia.setRoot());
+}
 ```
-
 <a name="step5"></a>
 ### 5. Create a basic grid
-and then configure the Column Definitions, Grid Options and pass a Dataset to the grid:
+#### View
+```html
+<aurelia-slickgrid 
+    grid-id="grid1" 
+    column-definitions.bind="columnDefinitions" 
+    grid-options.bind="gridOptions" 
+    dataset.bind="dataset"
+    grid-height="400" 
+    grid-width="800">
+</aurelia-slickgrid>
+```
+#### ViewModel
 ```javascript
-import { Component, OnInit } from '@aurelia/core';
-import { Column, GridOption } from 'aurelia-slickgrid';
+export class Example1 {
+  gridOptions;
+  columnDefinitions;
+  dataset = [];
 
-@Component({
-  templateUrl: './grid-basic.component.html'
-})
-export class GridBasicComponent implements OnInit {
-  columnDefinitions: Column[];
-  gridOptions: GridOption;
-  dataset: any[];
+  constructor() {
+    // define the grid options & columns and then create the grid itself
+    this.defineGrid();
+  }
 
-  ngOnInit(): void {
+  attached() {
+    // populate the dataset once the grid is ready
+    this.getData();
+  }
+
+  /* Define grid Options and Columns */
+  defineGrid() {
     this.columnDefinitions = [
-      { id: 'title', name: 'Title', field: 'title', sortable: true },
-      { id: 'duration', name: 'Duration (days)', field: 'duration', sortable: true },
-      { id: '%', name: '% Complete', field: 'percentComplete', sortable: true },
-      { id: 'start', name: 'Start', field: 'start' },
-      { id: 'finish', name: 'Finish', field: 'finish' },
-      { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', sortable: true }
+      { id: 'title', name: 'Title', field: 'title', sortable: true, minWidth: 100 },
+      { id: 'duration', name: 'Duration (days)', field: 'duration', sortable: true, minWidth: 100 },
+      { id: '%', name: '% Complete', field: 'percentComplete', sortable: true, minWidth: 100 },
+      { id: 'start', name: 'Start', field: 'start', minWidth: 100 },
+      { id: 'finish', name: 'Finish', field: 'finish', minWidth: 100 },
+      { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', sortable: true, minWidth: 100 }
     ];
     this.gridOptions = {
-      enableAutoResize: true,       // true by default
-      enableCellNavigation: true
+      enableAutoResize: false
     };
+  }
 
-    // fill the dataset with your data
-    // VERY IMPORTANT, Aurelia-Slickgrid uses Slickgrid DataView which REQUIRES a unique "id" and it has to be lowercase "id" and be part of the dataset
+  getData() {
+    // mock a dataset
     this.dataset = [];
-
-    // for demo purpose, let's mock a 1000 lines of data
     for (let i = 0; i < 1000; i++) {
       const randomYear = 2000 + Math.floor(Math.random() * 10);
       const randomMonth = Math.floor(Math.random() * 11);
-      const randomDay = Math.floor((Math.random() * 28));
+      const randomDay = Math.floor((Math.random() * 29));
       const randomPercent = Math.round(Math.random() * 100);
 
       this.dataset[i] = {
-        id: i, // again VERY IMPORTANT to fill the "id" with unique values
+        id: i,
         title: 'Task ' + i,
         duration: Math.round(Math.random() * 100) + '',
         percentComplete: randomPercent,
@@ -138,7 +182,7 @@ export class GridBasicComponent implements OnInit {
 <a name="step6"></a>
 ### 6. Explore the Wiki page content
 The last step is really to explore all the pages that are available in this Wiki, all the documentation will be place in here and so you should visit it often. For example a good starter is to look at the following
-- all the `Grid Options` you can take a look at, [Wiki - Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/gridOption.interface.ts)
-- [Formatters](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters)
-
-... and more to come
+- all the `Grid Options` you can take a look at, [Wiki - Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/dev/src/aurelia-slickgrid/models/gridOption.interface.ts)
+- [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
+- [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
+... and more, check the index (sidebar)
