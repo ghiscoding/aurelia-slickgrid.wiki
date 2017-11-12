@@ -16,7 +16,6 @@ this.columnDefinitions = [
 ```
 
 ### Perform an action after inline edit
-`version 0.5.1+`
 #### Not the recommended way
 To perform an action after the item changed, you can call the `onCellChange`. This is not the recommended way since it would require to add a `onCellChange` to every every single column definition. 
 
