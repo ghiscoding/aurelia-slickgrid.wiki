@@ -34,17 +34,17 @@ import { inject } from 'aurelia-framework';
 import { HttpClient } from 'aurelia-http-client';
 import { GraphqlService } from 'aurelia-slickgrid';
 
-@inject(HttpClient, GridOdataService)
+@inject(HttpClient, GraphqlService)
 export class Example {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset = [];
   http;
-  odataService;
+  graphqlService;
 
-  constructor(http, odataService) {
+  constructor(http, graphqlService) {
     this.http = http;
-    this.odataService = odataService;
+    this.graphqlService = graphqlService;
 
     // define the grid options & columns and then create the grid itself
     this.defineGrid();
