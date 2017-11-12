@@ -19,28 +19,6 @@ onBackendEventApi: {
 ```
 As you can see, you mainly need to define which service to use (GridODataService or GraphQLService) and finally add the `process` and `postProcess` callback. 
 
-#### App Module
-Modify your `app.module.ts` to include the `GridOdataService`
-```javascript
-import { AureliaSlickgridModule, GridOdataService } from 'aurelia-slickgrid';
-// ...
-
-@NgModule({
-  declarations: [
-    AppComponent,
-    // ...
-  ],
-  imports: [
-    AppRoutingRoutingModule,
-    // ...
-    AureliaSlickgridModule
-  ],
-  providers: [GridOdataService],
-  bootstrap: [AppComponent]
-})
-export class AppModule { }
-```
-
 #### Grid Definition & call of `onBackendEventApi`
 ##### Notes
 - Pagination is optional and if not defined, it will use what is set in the  [Aurelia-Slickgrid - Global Options](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/app/modules/aurelia-slickgrid/global-grid-options.ts)
