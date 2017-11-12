@@ -1,6 +1,6 @@
 <a name="step1"></a>
 ### 1. Install NPM Package
-Install the `Aurelia-Slickgrid`, `Slickgrid`, `Bootstrap 3.x`, `Font-Awesome` and `jQuery 3.x` NPM packages with
+Install the `Aurelia-Slickgrid`, `Bootstrap 3.x`, `Font-Awesome` and `jQuery 3.x` NPM packages with
 ```bash
 npm install --save aurelia-slickgrid jquery bootstrap font-awesome
 # or with yarn add
