@@ -83,7 +83,7 @@ export class Example {
 
   // Web API call
   getCustomerApiCall(odataQuery) {
-    return this.http.get(`/api/getCustomers?${odataQuery}`).toPromise();
+    return this.http.createRequest(`/api/getCustomers?${odataQuery}`).asGet().send();
   }
 ```
 
