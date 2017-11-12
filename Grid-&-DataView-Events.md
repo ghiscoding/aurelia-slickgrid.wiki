@@ -7,9 +7,9 @@ Bind `dataview.bind` and `grid.bind`
   gridId="grid2" 
   dataview.bind="dataviewObj" 
   grid.bind="gridObj"
-  [columnDefinitions]="columnDefinitions" 
-  [gridOptions]="gridOptions" 
-  [dataset]="dataset">
+  columnDefinitions.bind="columnDefinitions" 
+  gridOptions.bind="gridOptions" 
+  dataset.bind="dataset">
 </aurelia-slickgrid>
 ```
 
