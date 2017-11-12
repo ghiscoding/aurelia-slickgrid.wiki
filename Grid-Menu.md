@@ -67,4 +67,5 @@ You can disable the Grid Menu, by calling `enableGridMenu: false` from the Grid 
 ```javascript
 this.gridOptions = {
    enableGridMenu: false,
+};
 ```
