@@ -2,7 +2,7 @@
 `Aurelia-Slickgrid` ships with a few default inline editors (checkbox, float, integer, text, longText). You can see the full list [here](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/src/app/modules/aurelia-slickgrid/editors), however the `dateEditor` is causing some issues at library build and is not yet available for that reason. 
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/editor) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/app/examples/grid-editor.component.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/editor) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/dev/src/examples/slickgrid/example3.ts)
 
 ### How to use Inline Editors
 Simply call the `editor` in your column definition with the `Editors` you want, as for example (`editor: Editors.text`). Here is an example with a full column definition: 
