@@ -3,14 +3,14 @@ SlickGrid has nice amount of [Grid Events](https://github.com/6pac/SlickGrid/wik
 ### View
 Bind `(dataviewChanged)` and `(gridChanged)`
 ```html
-<angular-slickgrid 
+<aurelia-slickgrid 
   gridId="grid2" 
-  (dataviewChanged)="dataviewReady($event)" 
-  (gridChanged)="gridReady($event)"
+  dataview.bind="dataviewObj" 
+  grid.bind="gridObj"
   [columnDefinitions]="columnDefinitions" 
   [gridOptions]="gridOptions" 
   [dataset]="dataset">
-</angular-slickgrid>
+</aurelia-slickgrid>
 ```
 
 ### Component
