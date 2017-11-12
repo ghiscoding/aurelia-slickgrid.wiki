@@ -34,12 +34,17 @@ To use any of them, you need to import `Formatters` from `Aurelia-Slickgrid` and
 ```javascript
 import { Formatters } from 'aurelia-slickgrid';
 
-export class GridBasicComponent implements OnInit {
+export class Example {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];
 
-  ngOnInit(): void {
+  constructor() {
+    // define the grid options & columns and then create the grid itself
+    this.defineGrid();
+  }
+
+  defineGrid() {
     this.columnDefinitions = [
       { id: 'title', name: 'Title', field: 'title' },
       { id: 'duration', name: 'Duration (days)', field: 'duration' },
