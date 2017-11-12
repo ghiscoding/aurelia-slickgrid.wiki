@@ -27,6 +27,8 @@ For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scro
 - `percentCompleteBar` : same as `percentComplete` but uses [Bootstrap - Progress Bar with label](https://getbootstrap.com/docs/3.3/components/#progress-label).
 - `yesNo` : from a `boolean` value, it will display `Yes` or `No` as text
 
+**Note:** The list might not always be up to date, you can refer to the [Formatters export](/ghiscoding/aurelia-slickgrid/blob/master/dev/src/aurelia-slickgrid/formatters/index.ts) to know exactly which ones are available.
+
 #### Usage
 To use any of them, you need to import `Formatters` from `Aurelia-Slickgrid` and add a `formatter: ...` in your column definitions as shown below:
 ```javascript
