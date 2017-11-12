@@ -13,26 +13,28 @@ Bind `dataview.bind` and `grid.bind`
 </aurelia-slickgrid>
 ```
 
-### Component
-Once the `Grid` and `DataView` are ready, you can subscribe to any [SlickGrid Events (click to see the full list)](https://github.com/6pac/SlickGrid/wiki/Grid-Events). See below for the `gridReady(grid)` and `dataviewReady(dataview)` functions. 
+### ViewModel
+Once the `Grid` and `DataView` are ready (via `changed` bindable events), you can subscribe to any [SlickGrid Events (click to see the full list)](https://github.com/6pac/SlickGrid/wiki/Grid-Events). See below for the `gridChanged(grid)` and `dataviewChanged(dataview)` functions. 
 - The `GridExtraUtils` is to bring easy access to common functionality like getting a `column` from it's `row` and `cell` index.
 - The example shown below is subscribing to `onClick` and ask the user to confirm a delete, then will delete it from the `DataView`. 
 ```javascript
-import { Component, Input, OnInit } from '@angular/core';
+import { inject, bindable } from 'aurelia-framework';
 import { Editors, Formatters, GridExtraUtils } from 'angular-slickgrid';
 
-@Component({
-  templateUrl: './grid-editor.component.html'
-})
 export class GridEditorComponent implements OnInit {
+  @bindable() gridObj: any;
+  @bindable() dataviewObj: any;
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];  
   dataviewObj: any;
 
-  constructor() {}
+  constructor(private controlService: ControlAndPluginService) {
+    // define the grid options & columns and then create the grid itself
+    this.defineGrid();
+  }
 
-  ngOnInit(): void {
+  defineGrid() {
     this.columnDefinitions = [
       { id: 'delete', field: 'id', formatter: Formatters.deleteIcon, maxWidth: 30 }
       // ...
@@ -45,7 +47,7 @@ export class GridEditorComponent implements OnInit {
     };
   }
 
-  gridReady(grid) {
+  gridObjChanged(grid) {
     grid.onCellChange.subscribe((e, args) => {
       console.log('onCellChange', args);
       // for example, CRUD with WebAPI calls
@@ -62,7 +64,7 @@ export class GridEditorComponent implements OnInit {
     });
 
   }
-  dataviewReady(dataview) {
+  dataviewObjChanged(dataview) {
     this.dataviewObj = dataview;
   }
 }
