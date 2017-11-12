@@ -71,7 +71,7 @@ Default compiled `css` (if you use the plain Bootstrap Theme CSS, you could simp
   <!-- Slickgrid Bootstrap theme, unless you use SASS import -->
   <link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css">
 ```
-##### Aurelia-CLI
+##### WebPack
 ```javascript
 import 'bootstrap/dist/css/bootstrap.css';
 import 'font-awesome/css/font-awesome.css';
