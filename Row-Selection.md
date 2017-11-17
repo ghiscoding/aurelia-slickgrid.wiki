@@ -8,17 +8,15 @@ For a single row selection, you need to `enableCellNavigation` and `enableRowSel
 
 #### View
 ```html
-<angular-slickgrid gridId="grid4"
-      (gridChanged)="gridReady($event)"
-      [columnDefinitions]="columnDefinitions"
-      [gridOptions]="gridOptions"
-      [dataset]="dataset">
-</angular-slickgrid>
+<aurelia-slickgrid gridId="grid4"
+    grid.bind="gridObj"
+    columnDefinitions.bind="columnDefinitions" 
+    gridOptions.bind="gridOptions" 
+    dataset.bind="dataset">
+</aurelia-slickgrid>
 ```
 
-#### Component
-gridObj: any;
-
+#### ViewModel
 ```javascript
 this.gridOptions = {
   enableAutoResize: true,
@@ -26,9 +24,7 @@ this.gridOptions = {
   enableRowSelection: true
 }
 
-gridReady(grid) {
-  this.gridObj = grid;
-
+gridObjChanged(grid) {
   grid.onSelectedRowsChanged.subscribe((e, args) => {
     if (Array.isArray(args.rows)) {
       this.selectedObjects = args.rows.map(idx => {
@@ -45,17 +41,15 @@ As for multiple row selections, you need to disable `enableCellNavigation` and e
 
 #### View
 ```html
-<angular-slickgrid gridId="grid4"
-      (gridChanged)="gridReady($event)"
-      [columnDefinitions]="columnDefinitions"
-      [gridOptions]="gridOptions"
-      [dataset]="dataset">
-</angular-slickgrid>
+<aurelia-slickgrid gridId="grid4"
+    grid.bind="gridObj"
+    columnDefinitions.bind="columnDefinitions" 
+    gridOptions.bind="gridOptions" 
+    dataset.bind="dataset">
+</aurelia-slickgrid>
 ```
 
-#### Component
-gridObj: any;
-
+#### ViewModel
 ```javascript
 this.gridOptions = {
   enableAutoResize: true,
@@ -64,9 +58,7 @@ this.gridOptions = {
   enableRowSelection: true
 }
 
-gridReady(grid) {
-  this.gridObj = grid;
-
+gridObjChanged(grid) {
   grid.onSelectedRowsChanged.subscribe((e, args) => {
     if (Array.isArray(args.rows)) {
       this.selectedObjects = args.rows.map(idx => {
