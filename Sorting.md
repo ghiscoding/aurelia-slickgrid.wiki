@@ -3,16 +3,21 @@ Sorting on the client side is really easy, you simply need to enable `sortable` 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/dev/src/examples/slickgrid/example4.ts)
 #### Usage
-To use any of them, you need to import `FieldType` from `Angular-Slickgrid` as shown below. Also please note that `FieldType.string` is the default and you don't necessarily need to define it, though you could if you wish to see it in your column definition.
+To use any of them, you need to import `FieldType` from `Aurelia-Slickgrid` as shown below. Also please note that `FieldType.string` is the default and you don't necessarily need to define it, though you could if you wish to see it in your column definition.
 ```javascript
-import { FieldType } from 'angular-slickgrid';
+import { FieldType } from 'aurelia-slickgrid';
 
-export class GridBasicComponent implements OnInit {
+export class Example {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];
 
-  ngOnInit(): void {
+  constructor() {
+    // define the grid options & columns and then create the grid itself
+    this.defineGrid();
+  }
+
+  defineGrid() {
     this.columnDefinitions = [
       { id: 'title', name: 'Title', field: 'title', sortable: true },
       { id: 'duration', name: 'Duration (days)', field: 'duration', sortable: true, type: FieldType.number },
