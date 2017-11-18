@@ -6,7 +6,7 @@ A good example of a `Formatter` could be a column name `isActive` which is a `bo
 For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scroll down below.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example2) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/dev/src/examples/slickgrid/example2.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example2) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/dev/src/examples/slickgrid/example2.ts)
 
 ### Provided Formatters
 `Aurelia-Slickgrid` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/src/app/modules/aurelia-slickgrid/formatters). 
