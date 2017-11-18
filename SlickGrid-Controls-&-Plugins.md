@@ -14,7 +14,7 @@ this.gridOptions = {
 }
 ```
 #### Sample
-![Column Picker](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/column-picker.png)
+![Column Picker](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/columnPicker.png)
 
 ## Row Selection
 Provide a way to do row selection and do actions with an Event callback function.
