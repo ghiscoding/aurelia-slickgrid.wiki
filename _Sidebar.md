@@ -14,8 +14,9 @@
 * Grid Functionalities
     * [Grid Menu (hamburger)](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu)
     * [On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
-    * [SlickGrid Controls & Plugins](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Controls-&-Plugins)
-    * SlickGrid Plugins
+    * SlickGrid Controls
+      * [Column Picker](/ghiscoding/aurelia-slickgrid/wiki/Column-Picker)
+    * [SlickGrid Plugins](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Controls-&-Plugins)
       * [Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
 * Backend Services
     * [OData](/ghiscoding/aurelia-slickgrid/wiki/OData)
