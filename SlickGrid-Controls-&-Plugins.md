@@ -1,5 +1,5 @@
 #### Index
-- [Row Selection](ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
+- [Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
 - [Register a Plugin](ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Controls-&-Plugins#register-a-plugin)
 
 #### Event
