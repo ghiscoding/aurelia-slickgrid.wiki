@@ -4,7 +4,7 @@ GraphQL Backend Service to get data from a backend server with the help of Graph
 To connect a backend service into `Aurelia-Slickgrid`, you simply need to modify your `gridOptions` and add a declaration of `onBackendEventChanged`. See below for the signature and an example further down below.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/dev/src/examples/slickgrid/example6.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/dev/src/examples/slickgrid/example6.ts)
 
 ### TypeScript Signature
 ```javascript
