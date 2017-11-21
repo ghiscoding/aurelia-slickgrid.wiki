@@ -32,7 +32,8 @@ This is a work in progress, but so far here are some of the features that `aurel
 - Easier use of SlickGrid within `Aurelia` as it is just a component (simply pass a column definitions and a dataset and you're good to go)
 - Bootstrap Theme with SASS variables for extra customization (if you create a theme, then please make a PR)
 - Auto-resize (boolean flag), will resize the datagrid viewport with available space, that includes when browser resize (basically takes available space from it's parent container)
-- Support all SlickGrid Plugins.
+- Support all the SlickGrid [Controls](https://github.com/6pac/SlickGrid/tree/master/controls) and [Plugins](https://github.com/6pac/SlickGrid/tree/master/plugins)
+- Row(s) Selection
 - Server side (backend) Services (filtering, sorting, pagination)
     - [GraphQL](https://github.com/ghiscoding/aurelia-slickgrid/wiki/GraphQL)
     - [OData](https://github.com/ghiscoding/aurelia-slickgrid/wiki/OData)
@@ -46,5 +47,7 @@ This is a work in progress, but so far here are some of the features that `aurel
   - All the [SlickGrid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) are supported, see the [Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 
 ## Missing features (planned items, not necessarily in order of execution)
-The following are SlickGrid features which are not yet included in this library but will be in the upcoming future.
+The following are SlickGrid features which are not yet included in this library
+- Export to CSV
+- Support of Locale with `ngx-translate`
 - Filters to support multi-select dropdown and eventually custom filters
