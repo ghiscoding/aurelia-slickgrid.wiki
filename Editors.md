@@ -16,11 +16,11 @@ this.columnDefinitions = [
 ```
 
 ### Perform an action after inline edit
-#### Not the recommended way
-To perform an action after the item changed, you can call the `onCellChange`. This is not the recommended way since it would require to add a `onCellChange` to every every single column definition. 
-
 #### Recommended way
 What is ideal is to bind to a SlickGrid Event, for that you can take a look at this [Wiki - On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
+
+#### Not the recommended way
+You could also, perform an action after the item changed event with `onCellChange`. However, this is not the recommended way, since it would require to add a `onCellChange` on every every single column definition. 
 
 ## Inline OnClick Editor (icon click)
 Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters)). 
