@@ -40,7 +40,7 @@ This is a work in progress, but so far here are some of the features that `aurel
 - Some features of SlickGrid itself which are working out of the gate
   - Sort/Multi-Sort (client/server side)
   - Header Row with Filters (currently support `Input` and `Select` dropdown, multi-select is planned)
-  - Inline Editors (a few defaults were added, and you can easily create custom ones too)
+  - Inline Editors (number, float, text, longText, date, ... you can also create your own custom ones)
   - Formatters (this as well includes some defaults and they are customizable)
   - Optimized DataView which brings a lot of functionalities (sort, grouping, and more)
     - even server side data is saved back into a SlickGrid DataView to use these functionalities (e.g grouping)
