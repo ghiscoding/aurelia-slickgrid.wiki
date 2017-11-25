@@ -9,19 +9,16 @@ When working with the grid, you might want to Add / Update or Hightlight an item
 Please note that you need to provide the `id` by yourself and remember that it has to be **unique**, else the `Slickgrid DataView` will throw you an error in the console.
 ### Component
 ```javascript
-import { Component, OnInit, Injectable } from '@angular/core';
-import { GridExtraService } from 'angular-slickgrid';
+import { autoinject } from 'aurelia-framework';
+import { GridExtraService } from 'aurelia-slickgrid';
 
-@Injectable()
-export class GridBasicComponent implements OnInit {
+@autoinject ()
+export class GridBasicComponent {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];
 
-  constructor(private gridExtraService: GridExtraService){}
-
-  ngOnInit(): void {
-    this.columnDefinitions = [];
+  constructor(private gridExtraService: GridExtraService) {
   }
 
   addNewItem() {
@@ -40,20 +37,16 @@ export class GridBasicComponent implements OnInit {
 Updating an item is very similar to adding an item. It does not require you to know the row number, it will try to find it by itself (it uses the "id" for that). 
 ### Component
 ```javascript
-import { Component, OnInit, Injectable } from '@angular/core';
-import { GridExtraService } from 'angular-slickgrid';
+import { autoinject } from 'aurelia-framework';
+import { GridExtraService } from 'aurelia-slickgrid';
 
-@Injectable()
-export class GridBasicComponent implements OnInit {
+@autoinject ()
+export class GridBasicComponent {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];
 
-  constructor(private gridExtraService: GridExtraService){}
-
-  ngOnInit(): void {
-    this.columnDefinitions = [];
-  }
+  constructor(private gridExtraService: GridExtraService) {}
 
   updateItem(upItem) {
     this.gridExtraService.updateDataGridItem(upItem);
@@ -66,20 +59,16 @@ Highlighting a row is customizable with SASS, you can change the highlighted col
 Take a look at all the available [SASS variables](https://github.com/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/styles/_variables.scss).
 ### Component
 ```javascript
-import { Component, OnInit, Injectable } from '@angular/core';
-import { GridExtraService } from 'angular-slickgrid';
+import { autoinject } from 'aurelia-framework';
+import { GridExtraService } from 'aurelia-slickgrid';
 
-@Injectable()
-export class GridBasicComponent implements OnInit {
+@autoinject ()
+export class GridBasicComponent {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];
 
-  constructor(private gridExtraService: GridExtraService){}
-
-  ngOnInit(): void {
-    this.columnDefinitions = [];
-  }
+  constructor(private gridExtraService: GridExtraService) {}
 
   updateItem(rowNumber) {
     const fadingDelay = 2000; // in milliseconds
