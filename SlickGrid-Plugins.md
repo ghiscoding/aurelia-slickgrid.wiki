@@ -1,6 +1,6 @@
 #### Index
 - [Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
-- [Register a Plugin](ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Controls-&-Plugins#register-a-plugin)
+- [Register a Plugin](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Plugins#register-a-plugin)
 
 #### Event
 You can `subscribe` to a SlickGrid Event (not an `Observable`) named `onSelectedRowsChanged` and hook a callback function to it. 
