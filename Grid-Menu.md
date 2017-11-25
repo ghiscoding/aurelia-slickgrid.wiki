@@ -5,7 +5,7 @@ The `Grid Menu` (also known as the `Hamburger Menu`) is now part of `Aurelia-Sli
 Technically, it's enable by default and so you don't have anything to do to enjoy it. However if you want to customize the content of the Grid Menu, then continue reading.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example9) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/dev/src/examples/slickgrid/example9.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example9) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example9.ts)
 
 ## Customization 
 ### Column Picker
