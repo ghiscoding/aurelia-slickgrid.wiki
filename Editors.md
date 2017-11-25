@@ -15,6 +15,14 @@ this.columnDefinitions = [
     ];
 ```
 
+#### Editor Output Type
+You could also define an `outputType` to an inline editor. The only built-in Editor with this functionality for now is the `dateEditor`. For example, on a date field, we can call this `outputType: fieldType.dateIso` (by default it uses `dateUtc` as the output):
+```javascript
+this.columnDefinitions = [  
+ { id: 'start', name: 'Start', field: 'start', type: FieldType.date, editor: Editors.date, outputType: fieldType.dateIso }
+];
+```
+
 ### Perform an action after inline edit
 #### Recommended way
 What is ideal is to bind to a SlickGrid Event, for that you can take a look at this [Wiki - On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
