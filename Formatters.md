@@ -9,7 +9,7 @@ For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scro
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example2) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example2.ts)
 
 ### Provided Formatters
-`Aurelia-Slickgrid` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/src/app/modules/aurelia-slickgrid/formatters). 
+`Aurelia-Slickgrid` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters). 
 
 #### List of provided `Formatters`
 - `arrayToCsv` : takes an array of text and returns it as CSV string
