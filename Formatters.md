@@ -73,7 +73,7 @@ const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: 
   value ? `<i class="fa fa-fire" aria-hidden="true"></i>` : '<i class="fa fa-snowflake-o" aria-hidden="true"></i>';
 ```
 #### More Complex Example
-If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
+If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/percentCompleteFormatter.ts) `Formatter` for more inspiration.
 
 ## UI Sample
 ![Default Slickgrid Example](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/formatters.png)
