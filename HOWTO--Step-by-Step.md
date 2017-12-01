@@ -185,7 +185,7 @@ export class Example1 {
 ### 6. Explore the Wiki page content
 The last step is really to explore all the pages that are available in this Wiki, all the documentation will be place in here and so you should visit it often. For example a good starter is to look at the following
 
-- all the `Grid Options` you can take a look at, [Wiki - Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts)
+- for all the `Grid Options`, take a look at [Wiki - Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts)
 - [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
 - [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
 - ... and more, check the index (sidebar)
