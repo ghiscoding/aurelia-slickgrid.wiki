@@ -38,7 +38,7 @@ this.columnDefinitions = [
 - `editIcon`: add an edit icon using Font Awesome (`fa-pencil`), you can change the color via the CSS class `edit-icon`.
 - `hyperlink`: format a link into a clickable hyperlink url
 - `lowercase`: to lowercase the cell value text
-- `multiple`: you pipe multiple formatters (note that they are executed in sequence), use `params` to pass the list of formatters.
+- `multiple`: pipe multiple formatters (executed in sequence), use `params` to pass the list of formatters.
    - example: `{ field: 'title', formatter: Formatters.multiple, params: { formatters: [ Formatters.lowercase, Formatters.uppercase ] }`
 - `percentComplete` : takes a percentage value (0-100%), displays a bar following this logic:
    - `red`: < 30%, `grey`: < 70%, `green`: >= 70%
