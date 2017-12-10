@@ -11,6 +11,17 @@ For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scro
 ### Provided Formatters
 `Aurelia-Slickgrid` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters). 
 
+### Extra Arguuments/Params
+What if you want to pass extra arguments that you want to use within the Formatter? You would use `params` for that. For example, let say you want to pass the `i18n` service to the translate formatter, you could do this:
+```javascript
+this.columnDefinitions = [
+      { id: 'title', field: 'title',
+        headerTranslate: 'TITLE', 
+        formatter: Formatters.translate,
+        params: { i18n: this.i18n }
+      },
+```
+
 #### List of provided `Formatters`
 - `arrayToCsv` : takes an array of text and returns it as CSV string
 - `checkbox` : a simple HTML checkbox (it's preferable to use `checkmark` for a better UI)
@@ -22,9 +33,13 @@ For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scro
 - `dateTimeUs` : represents a Date in ISO format & time in 24hrs (MM/DD/YYYY h:mm:ss) 
 - `dateTimeUsAmPm` : represents a Date in ISO format & time am/pm (MM/DD/YYYY h:mm:ss a) 
 - `hyperlink`: format a link into a clickable hyperlink url
+- `lowercase`: to lowercase the cell value text
+- `multiple`: you pipe multiple formatters (note that they are executed in sequence), use `params` to pass the list of formatters.
+   - example: `{ field: 'title', formatter: Formatters.multiple, params: { formatters: [ Formatters.lowercase, Formatters.uppercase ] }`
 - `percentComplete` : takes a percentage value (0-100%), displays a bar following this logic:
    - `red`: < 30%, `grey`: < 70%, `green`: >= 70%
 - `percentCompleteBar` : same as `percentComplete` but uses [Bootstrap - Progress Bar with label](https://getbootstrap.com/docs/3.3/components/#progress-label).
+- `uppercase`: to uppercase the cell value text
 - `yesNo` : from a `boolean` value, it will display `Yes` or `No` as text
 
 **Note:** The list might not always be up to date, you can refer to the [Formatters export](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/index.ts) to know exactly which ones are available.
@@ -59,6 +74,35 @@ export class Example {
 
 ## Custom Formatter
 You could also create your own custom `Formatter` by simply following the structure shown below.
+
+## PostRender Formatter
+SlickGrid also support Post Render Formatter (asynchronously) via the Column property `asyncPostRender` (you will also need to enable in the grid options via `enableAsyncPostRender`). When would you want to use this? It's useful if your formatter is expected to take a while to render, like showing a graph with Sparklines, and you don't want to delay rendering your grid, the Post Render will happen after all the grid is loaded.
+
+To see it in action, from the 6pac samples, click [here](http://6pac.github.io/SlickGrid/examples/example10-async-post-render.html)
+Code example:
+```javascript
+const renderSparklineFormatter: Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) => {
+    var vals = [
+      dataContext["n1"],
+      dataContext["n2"],
+      dataContext["n3"],
+      dataContext["n4"],
+      dataContext["n5"]
+    ];
+    $(cellNode).empty().sparkline(vals, {width: "100%"});
+  }
+
+ defineGrid() {
+   this.columnDefinitions = [
+      { id: 'title', name: 'Title', field: 'title' },
+      { id: "chart", name: "Chart", sortable: false, width: 60, 
+         formatter: waitingFormatter, 
+         rerenderOnResize: true, 
+         asyncPostRender: renderSparklineFormatter
+      }
+    ];
+ }
+```
 
 #### TypeScript function signature
 ```javascript
