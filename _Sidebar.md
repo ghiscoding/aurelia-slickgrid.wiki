@@ -19,7 +19,7 @@
       * [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu)
     * [SlickGrid Plugins](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Plugins)
       * [Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
-* Backend Services
+* Pagination Backend Services
     * [OData](/ghiscoding/aurelia-slickgrid/wiki/OData)
     * [GraphQL](/ghiscoding/aurelia-slickgrid/wiki/GraphQL)
       * [Filtering Schema](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Filtering)
