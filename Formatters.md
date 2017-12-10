@@ -32,6 +32,8 @@ this.columnDefinitions = [
 - `dateUs` : represents a Date in US format (MM/DD/YYYY)
 - `dateTimeUs` : represents a Date in ISO format & time in 24hrs (MM/DD/YYYY h:mm:ss) 
 - `dateTimeUsAmPm` : represents a Date in ISO format & time am/pm (MM/DD/YYYY h:mm:ss a) 
+- `deleteIcon`: add an delete icon using Font Awesome (`fa-trash`), you can change the color via the CSS class `delete-icon`.
+- `editIcon`: add an edit icon using Font Awesome (`fa-pencil`), you can change the color via the CSS class `edit-icon`.
 - `hyperlink`: format a link into a clickable hyperlink url
 - `lowercase`: to lowercase the cell value text
 - `multiple`: you pipe multiple formatters (note that they are executed in sequence), use `params` to pass the list of formatters.
