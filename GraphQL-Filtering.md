@@ -31,3 +31,30 @@ For example, a filter that would search for a firstName that starts with "John"
     }
   }
 ```
+
+### Complex Objects
+Dealing with complex objects are a little bit more involving. Because of some limitation with our [GraphQL for .Net](https://github.com/graphql-dotnet/graphql-dotnet) implementation, we decided to leave `field` as regular strings and keep the dot notation within. For example, given a field (defined in the Column Definition) that is `field: "billing.street"` will give this GraphQL query (if you have a way to bypass this limitation, please [open a ticket](https://github.com/ghiscoding/aurelia-slickgrid/issues/new) and reach out to me).
+
+```javascript
+// the orderBy or filterBy field keeps the dot notation while nodes is exploded
+{
+  users(first: 20, offset: 0, orderBy: [{field: "billing.address.street", direction: ASC}]) {
+    totalCount,
+    pageInfo {
+      hasNextPage
+    },
+    nodes {
+      name,
+      company,
+      billing {
+        address {
+          street,
+          zip
+        }
+      }
+    }
+  }
+}
+```
+
+From the previous example, you can see that the `orderBy` keeps the (.) dot notation, while the `nodes` is exploded as it should `billing { street }}`. So keep this in mind while building your backend GraphQL service.
