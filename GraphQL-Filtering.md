@@ -33,17 +33,31 @@ For example, a filter that would search for a firstName that starts with "John"
 ```
 
 ### Complex Objects
-Dealing with complex objects are a little bit more involving. Because of some limitation with our [GraphQL for .Net](https://github.com/graphql-dotnet/graphql-dotnet) implementation, we decided to leave `field` as regular strings and keep the dot notation within. For example, given a field (defined in the Column Definition) that is `field: "billing.street"` will give this GraphQL query (if you have a way to bypass this limitation, please [open a ticket](https://github.com/ghiscoding/aurelia-slickgrid/issues/new) and reach out to me).
+Dealing with complex objects are a little bit more involving. Because of some limitation with our [GraphQL for .Net](https://github.com/graphql-dotnet/graphql-dotnet) implementation, we decided to leave `field` as regular strings and keep the dot notation within the string. For that behavior to work, a new `keepArgumentFieldDoubleQuotes` property was added that can be passed to the GraphQL `initOptions()` function. For example, given a complex object field (defined in the Column Definition) that is `field: "billing.street"` will give this GraphQL query (if you have `keepArgumentFieldDoubleQuotes` set to True).
 
 ##### Grid Definition example
 ```javascript
-this.columnDefinitions = [
+import { autoinject } from 'aurelia-framework';
+import { GraphqlService } from 'aurelia-slickgrid';
+
+@autoinject()
+export class Sample {
+  constructor(private graphqlService: GraphqlService ) {
+    this.columnDefinitions = [
       { id: 'name', name: 'Name', field: 'name', filterable: true, sortable: true },
-      { id: 'gender', name: 'Gender', field: 'gender', filterable: true, sortable: true },
       { id: 'company', name: 'Company', field: 'company', filterable: true },
       { id: 'billingStreet', name: 'Billing Address Street', field: 'billing.address.street', filterable: true, sortable: true },
       { id: 'billingZip', name: 'Billing Address Zip', field: 'billing.address.zip', filterable: true, sortable: true },
     ];
+
+    const columnIds = Array.isArray(this.columnDefinitions) ? this.columnDefinitions.map((column) => column.field) : [];
+    this.graphqlService.initOptions({
+      datasetName: 'users',
+      dataFilters: columnIds,
+      keepArgumentFieldDoubleQuotes: true
+    });
+}
+
 ```
 ##### GraphQL Query
 ```javascript
