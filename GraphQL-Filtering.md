@@ -43,18 +43,20 @@ import { GraphqlService } from 'aurelia-slickgrid';
 @autoinject()
 export class Sample {
   constructor(private graphqlService: GraphqlService ) {
+    this.graphqlService.initOptions({
+      datasetName: 'users',
+      columnDefinitions: this.columnDefinitions,
+      keepArgumentFieldDoubleQuotes: true // FALSE by default
+    });
+
+  prepareDatagrid(private graphqlService: GraphqlService ) {
     this.columnDefinitions = [
       { id: 'name', name: 'Name', field: 'name', filterable: true, sortable: true },
       { id: 'company', name: 'Company', field: 'company', filterable: true },
       { id: 'billingStreet', name: 'Billing Address Street', field: 'billing.address.street', filterable: true, sortable: true },
       { id: 'billingZip', name: 'Billing Address Zip', field: 'billing.address.zip', filterable: true, sortable: true },
     ];
-
-    this.graphqlService.initOptions({
-      datasetName: 'users',
-      columnDefinitions: this.columnDefinitions,
-      keepArgumentFieldDoubleQuotes: true
-    });
+  }
 }
 
 ```
