@@ -44,6 +44,7 @@ export class Sample {
       columnDefinitions: this.columnDefinitions,
       keepArgumentFieldDoubleQuotes: true // FALSE by default
     });
+  }
 
   prepareDatagrid(private graphqlService: GraphqlService ) {
     this.columnDefinitions = [
