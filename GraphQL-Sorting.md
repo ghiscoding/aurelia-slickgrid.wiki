@@ -46,10 +46,9 @@ export class Sample {
       { id: 'billingZip', name: 'Billing Address Zip', field: 'billing.address.zip', filterable: true, sortable: true },
     ];
 
-    const columnIds = Array.isArray(this.columnDefinitions) ? this.columnDefinitions.map((column) => column.field) : [];
     this.graphqlService.initOptions({
       datasetName: 'users',
-      dataFilters: columnIds,
+      columnDefinitions: this.columnDefinitions,
       keepArgumentFieldDoubleQuotes: true
     });
 }
@@ -66,19 +65,6 @@ export class Sample {
     },
     nodes {
       name,
-      company,
-      billing {
-        address {
-          street,
-          zip
-        }
-      }
-    }
-  }
-}
-```
-
-From the previous example, you can see that the `orderBy` keeps the (.) dot notation, while the `nodes` is exploded as it should `billing { street }}`. So keep this in mind while building your backend GraphQL service.
       company,
       billing {
         address {
