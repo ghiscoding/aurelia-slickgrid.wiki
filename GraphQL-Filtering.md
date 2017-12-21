@@ -50,7 +50,6 @@ export class Sample {
       { id: 'billingZip', name: 'Billing Address Zip', field: 'billing.address.zip', filterable: true, sortable: true },
     ];
 
-    const columnIds = Array.isArray(this.columnDefinitions) ? this.columnDefinitions.map((column) => column.field) : [];
     this.graphqlService.initOptions({
       datasetName: 'users',
       columnDefinitions: this.columnDefinitions,
