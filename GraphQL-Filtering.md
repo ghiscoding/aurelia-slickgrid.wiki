@@ -53,7 +53,7 @@ export class Sample {
     const columnIds = Array.isArray(this.columnDefinitions) ? this.columnDefinitions.map((column) => column.field) : [];
     this.graphqlService.initOptions({
       datasetName: 'users',
-      dataFilters: columnIds,
+      columnDefinitions: this.columnDefinitions,
       keepArgumentFieldDoubleQuotes: true
     });
 }
