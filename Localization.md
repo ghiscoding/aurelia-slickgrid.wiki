@@ -41,7 +41,7 @@ export function configure(aurelia: Aurelia) {
 ```
 
 #### Class sample
-
+You need to add a translation key via the property `headerKey` to each column definition, for example: `headerKey: 'TITLE'`
 ```javascript
 import { autoinject } from 'aurelia-framework';
 import { I18N } from 'aurelia-i18n';
