@@ -134,7 +134,7 @@ The final step is of course the actual translations. There's multiple ways to co
 1. Manually copy the translation keys/values
 2. Manually copy the JSON files to your `assets` folder
 2. For Aurelia-CLI, you can modify `aurelia.json` file to copy the JSON files to your `assets` folder via a copy scripts.
-   - You can implement something like the [following](https://stackoverflow.com/a/43733694/1212166), I did not test this one, please report back if this is not accurate/
+   - You can implement something like the [following](https://stackoverflow.com/a/43733694/1212166) (I did not test this one, please report back if this is not accurate)
 ```json
 "copyFiles": {
   "node_modules/aurelia-slickgrid/i18n/*.json": "assets"
