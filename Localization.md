@@ -114,7 +114,7 @@ this.columnDefinitions = [
 The final step is that you need the actual translations. Note that `ngx-translate` does not support multiple files, with that in mind see below for the following options that you have.
 1. Manually copy the translation keys/values
 2. Manually copy the JSON files to your `assets` folder
-2. Modify `aurelia.json` file to copy the JSON files to your `assets` folder via a copy scripts.
+2. For Aurelia-CLI, you can modify `aurelia.json` file to copy the JSON files to your `assets` folder via a copy scripts.
    - You can implement something like the [following](https://stackoverflow.com/a/43733694/1212166)
 3. Or modify your `package.json` and add a script to copy the JSON files to your `assets` folder
    - install NPM packages `cross-env` and `copyfiles` (`npm install copy-files cross-env`)
