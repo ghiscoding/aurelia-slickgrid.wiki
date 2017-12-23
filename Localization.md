@@ -1,6 +1,9 @@
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example12.ts)
 
+### i18n General Documentation
+For more information about `i18n`, you can read this [article](http://blog.aurelia.io/2016/08/22/aurelia-i18n-update-and-cli-tutorial/) and the official Aurelia [documentation](http://aurelia.io/docs/plugins/i18n/)
+
 ### Installation
 Install the `aurelia-i18n` library with a backend loader, typically `i18next-xhr-backend`
 ##### Install NPM package
