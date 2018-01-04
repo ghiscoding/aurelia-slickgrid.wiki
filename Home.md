@@ -45,9 +45,9 @@ This is a work in progress, but so far here are some of the features that `aurel
   - Optimized DataView which brings a lot of functionalities (sort, grouping, and more)
     - even server side data is saved back into a SlickGrid DataView to use these functionalities (e.g grouping)
   - All the [SlickGrid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) are supported, see the [Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
+- Localization support with [Aurelia i18n](http://aurelia.io/docs/plugins/i18n), please read the [Wiki - Localization](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization)
 
 ## Missing features (planned items, not necessarily in order of execution)
 The following are SlickGrid features which are not yet included in this library
 - Export to CSV
-- Support of Locale with `ngx-translate`
 - Filters to support multi-select dropdown and eventually custom filters
