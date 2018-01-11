@@ -64,6 +64,10 @@ export function configure(aurelia: Aurelia) {
 
 #### Class sample
 You need to add a translation key via the property `headerKey` to each column definition, for example: `headerKey: 'TITLE'`
+
+##### Note
+For the `Select` Filter, you will use `labelKey` instead of `label`. Anytime a translation key will come in play, we will add the word `key` to the end (hence `headerKey`, `labelKey`, more to come...)
+
 ```javascript
 import { autoinject } from 'aurelia-framework';
 import { I18N } from 'aurelia-i18n';
