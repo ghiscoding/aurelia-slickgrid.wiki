@@ -5,7 +5,7 @@ export function configure(aurelia) {
   aurelia.use.standardConfiguration().developmentLogging();
 
   aurelia.use.plugin('aurelia-slickgrid', config => {
-    // change any of the default options
+    // change any of the default global options
     // for example we can change the Grid Menu (hamburger menu) default icon 
     config.options.gridMenu.iconCssClass = 'fa fa-ellipsis-v';
   });
@@ -19,7 +19,7 @@ export function configure(aurelia) {
   aurelia.use.standardConfiguration().developmentLogging();
 
   aurelia.use.plugin(PLATFORM.moduleName('aurelia-slickgrid'), config => {
-    // change any of the default options
+    // change any of the default global options
     // for example we can change the Grid Menu (hamburger menu) default icon 
     config.options.gridMenu.iconCssClass = 'fa fa-ellipsis-v';
   });
