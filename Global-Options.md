@@ -10,7 +10,7 @@ export function configure(aurelia) {
     config.options.gridMenu.iconCssClass = 'fa fa-ellipsis-v';
   });
 
-  aurelia.start().then(() => aurelia.setRoot(PLATFORM.moduleName('app')));
+  aurelia.start().then(() => aurelia.setRoot('app'));
 }
 ```
 ##### or with aurelia-webpack-plugin 2.0 :
