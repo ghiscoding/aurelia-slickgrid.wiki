@@ -1,0 +1,30 @@
+You can change any of the global options directly in the `main.js` (or `main.ts`) through a config as shown below:
+
+```javascript
+export function configure(aurelia) {
+  aurelia.use.standardConfiguration().developmentLogging();
+
+  aurelia.use.plugin('aurelia-slickgrid', config => {
+    // change any of the default options
+    // for example we can change the Grid Menu (hamburger menu) default icon 
+    config.options.gridMenu.iconCssClass = 'fa fa-ellipsis-v';
+  });
+
+  aurelia.start().then(() => aurelia.setRoot(PLATFORM.moduleName('app')));
+}
+```
+##### or with aurelia-webpack-plugin 2.0 :
+```javascript
+export function configure(aurelia) {
+  aurelia.use.standardConfiguration().developmentLogging();
+
+  aurelia.use.plugin(PLATFORM.moduleName('aurelia-slickgrid'), config => {
+    // change any of the default options
+    // for example we can change the Grid Menu (hamburger menu) default icon 
+    config.options.gridMenu.iconCssClass = 'fa fa-ellipsis-v';
+  });
+
+  aurelia.start().then(() => aurelia.setRoot(PLATFORM.moduleName('app')));
+}
+```
+For the complete list of available Grid Option, you can take a look at the [global-grid-options](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/global-grid-options.ts) file. 
