@@ -1,4 +1,4 @@
-You can change any of the global options directly in the `main.js` (or `main.ts`) through a config as shown below:
+You might find yourself re-using the same configurations over and over, in that case we got you covered. You can change any of the global options directly in the `main.js` (or `main.ts`) through a config as shown below:
 
 ```javascript
 export function configure(aurelia) {
