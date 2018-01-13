@@ -12,6 +12,7 @@
     * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
     * [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
     * [Sorting](/ghiscoding/aurelia-slickgrid/wiki/Sorting)
+* [Global Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Global-Options)
 * [Localization](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization)
 * Grid Functionalities
     * [On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
