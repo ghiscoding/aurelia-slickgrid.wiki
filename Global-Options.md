@@ -27,4 +27,4 @@ export function configure(aurelia) {
   aurelia.start().then(() => aurelia.setRoot(PLATFORM.moduleName('app')));
 }
 ```
-For the complete list of available Grid Option, you can take a look at the [global-grid-options](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/global-grid-options.ts) file. 
+For the complete list of available Grid Option, you can take a look at the [Default Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/global-grid-options.ts) file and/or technically any of the options from the [grid options - interface](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts) is configurable. 
