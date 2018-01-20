@@ -1,5 +1,13 @@
 SlickGrid has nice amount of [Grid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events) which you can use by simply hooking a `subscribe` to them (the `subscribe` is a custom `SlickGrid Event` and is **not** an `Observable` type function similarly). To get access to all these events, you will have to bind to the `Grid` and the `DataView` objects which are exposed in `Angular-Slickgrid` with `EventEmitter` (`Angular-Slickgrid` uses `emit` after the `Grid` and `DataView` becomes ready). Once these are called, it basically mean that the `Grid` and `DataView` are ready and we can `subscribe` to any of the [SlickGrid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events). 
 
+### Event Emitter
+Angular-Slickgrid (starting with version `0.7.10`) have the following Event Emitters that you can hook to
+- `onDataviewCreated`
+- `onGridCreated`
+- `onBeforeGridCreate`
+- `onBeforeGridDestroy`
+- `onGridDestroyed`
+
 ### View
 Bind `dataview.bind` and `grid.bind`
 ```html
