@@ -14,6 +14,7 @@ constructor(private ea: EventAggregator) {
   ea.subscribe('onBeforeGridDestroy', (resp) => {
     console.log('onBeforeGridDestroy', resp);
   });
+}
 ```
 
 ### View
