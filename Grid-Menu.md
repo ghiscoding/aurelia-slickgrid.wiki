@@ -13,8 +13,8 @@ The Grid Menu comes, by default, with a `Column Picker`. This brings an easy way
 
 ### Custom Commands
 The Grid Menu also comes, by default, with a list of custom commands
-- Clear all Filters 
-- Toggle the Filter Row
+- Clear all Filters (you can hide it with `showClearAllFiltersCommand: false`)
+- Toggle the Filter Row (you can hide it with `showToggleFilterCommand: false`)
 - _Export to CSV_ (**not yet... but soon**)
 
 This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `customItems` and define `onGridMenuCommand` callback) in your Grid Options. For example, `Aurelia-Slickgrid` is configured by default with these settings (you can overwrite any one of them): 
