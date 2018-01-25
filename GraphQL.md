@@ -27,7 +27,7 @@ onBackendEventApi: {
   // Backend Service instance (could be OData or GraphQL Service)
   service: BackendService;
 
-  // How long to wait until we start querying backend to avoid sending too many requests to backend server. Default to 750ms
+  // Throttle the amount of requests sent to the backend. Default to 750ms
   filterTypingDebounce?: number;
 }
 ```
