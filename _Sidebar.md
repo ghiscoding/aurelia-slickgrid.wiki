@@ -13,7 +13,7 @@
     * [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
     * [Sorting](/ghiscoding/aurelia-slickgrid/wiki/Sorting)
 * Filters
-    * [Input Filter (dropdown)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter)
+    * [Input Filter](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter)
     * [Select Filter (dropdown)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
 * [Global Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Global-Options)
 * [Localization](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization)
