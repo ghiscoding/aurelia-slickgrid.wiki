@@ -1,4 +1,4 @@
-SlickGrid has nice amount of [Grid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events) which you can use by simply hooking a `subscribe` to them (the `subscribe` is a custom `SlickGrid Event` and is **not** an `Observable` type function similarly). To get access to all these events, you will have to bind to the `Grid` and the `DataView` objects which are exposed in `Angular-Slickgrid` with `EventEmitter` (`Angular-Slickgrid` uses `emit` after the `Grid` and `DataView` becomes ready). Once these are called, it basically mean that the `Grid` and `DataView` are ready and we can `subscribe` to any of the [SlickGrid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events). 
+SlickGrid has nice amount of [Grid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events) which you can use by simply hooking a `subscribe` to them (the `subscribe` is a custom `SlickGrid Event` and is **not** an `Observable` type function similarly). To get access to all these events, you will have to bind to the `Grid` and the `DataView` objects which are exposed in `Aurelia-Slickgrid` with `EventEmitter` (`Aurelia-Slickgrid` uses `emit` after the `Grid` and `DataView` becomes ready). Once these are called, it basically mean that the `Grid` and `DataView` are ready and we can `subscribe` to any of the [SlickGrid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events). 
 
 ### Event Aggregator
 Aurelia-Slickgrid (starting with version `1.3.x`) have the following Events that you can subscribe to with an Event Aggregator:
@@ -38,7 +38,7 @@ Once the `Grid` and `DataView` are ready (via `changed` bindable events), you ca
 
 ```javascript
 import { inject, bindable } from 'aurelia-framework';
-import { Editors, Formatters, GridExtraUtils } from 'angular-slickgrid';
+import { Editors, Formatters, GridExtraUtils } from 'aurelia-slickgrid';
 
 export class GridEditorComponent implements OnInit {
   @bindable() gridObj: any;
