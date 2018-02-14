@@ -207,4 +207,9 @@ The last step is really to explore all the pages that are available in this Wiki
 - for all the `Grid Options`, take a look at [Wiki - Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts)
 - [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
 - [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
-- ... and more, check the index (sidebar)
+- [Filters](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
+- [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu)
+... and much more, just explorer the Wikis through the sidebar index (on your right)
+
+### 8. Missing Features? (fear not)
+What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid`? Fear not and directly use the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-Slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-Slickgrid/wiki/Grid-&-DataView-Events)
