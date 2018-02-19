@@ -54,6 +54,8 @@ Once the `Grid` and `DataView` are ready (via `changed` bindable events), you ca
 - The example shown below is subscribing to `onClick` and ask the user to confirm a delete, then will delete it from the `DataView`. 
 - Technically, the `Grid` and `DataView` are created at the same time by `Aurelia-Slickgrid`, so it's ok to call the `dataViewObj` within some code of the `gridObjChanged()` function since `DataView` object will already be available at that time.
 
+**Note** The example below is demonstrated with `bind` with event `Changed` hook on the `grid` and `dataview` objects. However you can also use the `EventAggregator` as shown earlier. It's really up to you to choose the way you want to call these objects.
+
 ```javascript
 import { inject, bindable } from 'aurelia-framework';
 import { Editors, Formatters, GridExtraUtils } from 'aurelia-slickgrid';
@@ -84,11 +86,23 @@ export class GridEditorComponent implements OnInit {
     };
   }
 
+  // with bindable Dataview and Changed event
+  dataviewObjChanged(dataview) {
+    this.dataviewObj = dataview;
+  }
+
+  // with bindable Grid and Changed event
   gridObjChanged(grid) {
+    this.gridObj = grid;
+    this.subscribeToSomeGridEvents(grid);
+  }
+
+  subscribeToSomeGridEvents(grid) {
     grid.onCellChange.subscribe((e, args) => {
       console.log('onCellChange', args);
       // for example, CRUD with WebAPI calls
     });
+
     grid.onClick.subscribe((e, args) => {
       const column = GridExtraUtils.getColumnDefinitionAndData(args);
 
@@ -99,10 +113,6 @@ export class GridEditorComponent implements OnInit {
         }
       }
     });
-
-  }
-  dataviewObjChanged(dataview) {
-    this.dataviewObj = dataview;
   }
 }
 ```
