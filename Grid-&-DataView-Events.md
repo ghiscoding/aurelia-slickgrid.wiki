@@ -1,6 +1,10 @@
-SlickGrid has nice amount of [Grid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events) which you can use by simply hooking a `subscribe` to them (the `subscribe` is a custom `SlickGrid Event` and is **NOT** an `RxJS Observable` type but is very similar). To get access to all these events, you will have to bind to the `Grid` and the `DataView` objects which are exposed in `Aurelia-Slickgrid` with `EventEmitter` (`Aurelia-Slickgrid` uses `emit` after the `Grid` and `DataView` becomes ready). Once these are called, it basically mean that the `Grid` and `DataView` are ready and we can `subscribe` to any of the [SlickGrid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events). 
+SlickGrid has a nice amount of [Grid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events) which you can use by simply hook a `subscribe` to them (the `subscribe` are a custom `SlickGrid Event` and are **NOT** an `RxJS Observable` type but they very similar). To get access to all these events, you will have to get access to the `Grid` and the `DataView` objects which are exposed in `Aurelia-Slickgrid` through 2 ways:
+1- with `bindable` values, so you can just call `gridChanged` and/or `dataviewChanged`
+2- with `EventAggregator` has multiple event aggregators available (`Aurelia-Slickgrid` uses `publish` when the `Grid` and `DataView` becomes ready). 
 
-### Event Aggregator
+Once you can the `grid` and/or `dataview` objects, you can then hook to any of the [SlickGrid Grid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) and/or [SlickGrid DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events). 
+
+### Example with Event Aggregators
 Aurelia-Slickgrid (starting with version `1.3.x`) have the following Events that you can subscribe to with an Event Aggregator:
 - `onDataviewCreated`
 - `onGridCreated`
@@ -11,13 +15,17 @@ Aurelia-Slickgrid (starting with version `1.3.x`) have the following Events that
 ###### Example
 ```javascript
 constructor(private ea: EventAggregator) {
+  ea.subscribe('onGridCreated', (grid) => {
+    this.gridObj = grid;
+  });
   ea.subscribe('onBeforeGridDestroy', (resp) => {
     console.log('onBeforeGridDestroy', resp);
   });
 }
 ```
 
-### View
+### Example with Bindable Grid/Dataview
+##### View
 Bind `dataview.bind` and `grid.bind`
 ```html
 <aurelia-slickgrid 
@@ -30,7 +38,17 @@ Bind `dataview.bind` and `grid.bind`
 </aurelia-slickgrid>
 ```
 
-### ViewModel
+##### ViewModel
+Hook yourself to the `Changed` event of the bindable `grid` object.
+```javascript
+export class GridEditorComponent implements OnInit {
+  gridObjChanged(grid) {
+    this.gridObj = grid;
+  }
+}
+```
+
+### How to use Grid/Dataview Events
 Once the `Grid` and `DataView` are ready (via `changed` bindable events), you can subscribe to any [SlickGrid Events (click to see the full list)](https://github.com/6pac/SlickGrid/wiki/Grid-Events). See below for the `gridChanged(grid)` and `dataviewChanged(dataview)` functions. 
 - The `GridExtraUtils` is to bring easy access to common functionality like getting a `column` from it's `row` and `cell` index.
 - The example shown below is subscribing to `onClick` and ask the user to confirm a delete, then will delete it from the `DataView`. 
