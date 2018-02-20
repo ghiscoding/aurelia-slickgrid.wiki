@@ -1,5 +1,14 @@
+### index
+
 ### Description
-Select (dropdown) filter is useful when we want to filter the grid with 1 defined selection.
+Multiple Select (dropdown) filter is useful when we want to filter the grid 1 or more search term value.
+
+#### Note
+For this filter to work you will need to add [Multiple-Select.js](http://wenzhixin.net.cn/p/multiple-select) to your project. This is a customized version of the original (thought all the original [lib options](http://wenzhixin.net.cn/p/multiple-select/docs/) are available so you can still consult the original site for all options). Couple of small options were added to suit Angular-SlickGrid needs, which is why it points to `angular-slickgrid/lib` folder. This lib is required if you plan to use `multipleSelect` or `singleSelect` Filters. What was customized to (compare to the original)
+- `okButton` option was added to add an OK button for simpler closing of the dropdown after selecting multiple options.
+  - `okButtonText` was also added for locale (i18n)
+- `offsetLeft` option was added to make it possible to offset the dropdown. By default it is set to 0 and is aligned to the left of the select element. This option is particularly helpful when used as the last right column, not to fall off the screen.
+- `autoDropWidth` option was added to automatically resize the dropdown with the same width as the select filter element.
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
@@ -117,4 +126,19 @@ this.columnDefinitions = [
       ]
    }
 ];
+```
+
+### Installation 
+##### WebPack installation
+- Modify your `main.ts`to include the custom `multiple-select` CSS and javascript files
+```javascript
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
+```
+
+##### CLI installation
+- include the necessary import in your `aurelia.json` file, see the [HOWTO - CLI](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#for-webpack-scroll-to-step-3) for more info.
+- modify your `index.html` to include the proper CSS file
+```html
+<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
 ```
