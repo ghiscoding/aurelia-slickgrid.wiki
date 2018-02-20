@@ -103,6 +103,8 @@ Default compiled `css` (if you use the plain Bootstrap Theme CSS, you could simp
 import 'bootstrap/dist/css/bootstrap.css';
 import 'font-awesome/css/font-awesome.css';
 import 'flatpickr/dist/flatpickr.min.css';
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
 
 // if you use CSS instead of SASS
 import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css';
