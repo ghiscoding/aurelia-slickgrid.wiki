@@ -1,9 +1,10 @@
 ### index
 - [demo](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#demo)
 - [SASS styling](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#sass-styling)
-- [default search terms](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-use-select-filter)
-- [how to add translation](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-add-translation)
-- installation 
+- [How to use Select Filter](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-use-select-filter)
+- [Default Search Terms](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#default-search-terms)
+- [How to add Translation](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-add-translation)
+- Installation 
   - [CLI](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli)
   - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
 
