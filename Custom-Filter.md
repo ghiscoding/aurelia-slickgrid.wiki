@@ -74,7 +74,7 @@ By default a `collection` uses the `label/value` pair without translation or `la
 ```javascript
 this.columnDef.filter.collection.forEach((option: SelectOption) => {
   // translate label      
-  const textLabel = (option.labelKey && typeof this.translate.instant === 'function') ? this.translate.instant(option.labelKey || ' ') : option.labelKey;
+  const textLabel = (option.labelKey && typeof this.i18n.tr === 'function') ? this.i18n.tr(option.labelKey || ' ') : option.labelKey;
 
   // use the option value & translated label
   options += `<option value="${option.value}">${textLabel}</option>`;
