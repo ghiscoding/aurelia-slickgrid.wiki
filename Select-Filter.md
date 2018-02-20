@@ -157,6 +157,21 @@ this.columnDefinitions = [
 ];
 ```
 
+### Installation 
+#### WebPack
+- modify your `main.ts` file to include the custom version of `multiple-select`
+```javascript
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
+```
+
+#### CLI
+- modify your `aurelia.json` file and import the necessary files, please review the [HOWTO - CLI](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#2-for-aurelia-cli-modify-the-aureliajson-file) for more info
+- modify your `index.html` file and include the proper styling for the custom version of `multiple-select`
+```html
+<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
+```
+
 #### UI Sample
 ##### FilterType.multipleSelect
 ![Multiple-Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/multipleSelectFilter.png)
