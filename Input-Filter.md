@@ -58,6 +58,6 @@ this.gridOptions = {
 
 // using a custom translate Formatter OR translateFormatter
 taskTranslateFormatter: Formatter = (row, cell, value, columnDef, dataContext) => {
-  return this.translate.instant('TASK_X', { x: value });
+  return this.i18n.tr('TASK_X', { x: value });
 }
 ```
