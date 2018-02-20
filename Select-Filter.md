@@ -1,4 +1,7 @@
 ### index
+- installation 
+  - [CLI](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli-installation)
+  - [WebPack](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack-installation)
 
 ### Description
 Multiple Select (dropdown) filter is useful when we want to filter the grid 1 or more search term value.
@@ -16,6 +19,21 @@ For this filter to work you will need to add [Multiple-Select.js](http://wenzhix
 ##### Demo with Localization 
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example12.ts)
 
+##### UI Sample
+Scroll down below to see the [UI Print Screens](/ghiscoding/Angular-Slickgrid/wiki/Select-Filter#ui-sample-1)
+
+### Types
+There are 3 types of select filter
+1. `FilterType.singleSelect` which will filter the dataset with 1 value (uses `EQ` internally) with checkbox icons.
+2. `FilterType.multipleSelect` which will do a search with 1 or more values (uses `IN` internally) with radio icons.
+
+##### Less recommended
+3. `FilterType.select` which will filter the dataset with 1 value (uses `EQ` internally), same as `singleSelect` but uses styling from the browser setup.
+  - this one is less recommended, it is a simple and plain select dropdown. There are no styling applied and will be different in every browser. If you want a more consistent visual UI, it's suggested to use the other 2 filters (`multipleSelect` or `singleSelect`)
+
+### SASS Styling
+You can change the `multipleSelect` and `singleSelect` styling with SASS [variables](https://github.com/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/styles/_variables.scss#L124) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](https://github.com/ghiscoding/Angular-Slickgrid/wiki/Styling)
+
 ### How to use Select Filter
 Simply set the flag `filterable` to True and and enable the filters in the Grid Options. Here is an example with a full column definition: 
 ```javascript 
@@ -24,13 +42,18 @@ this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
   { id: 'description', name: 'Description', field: 'description', filterable: true },
   { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
-    formatter: Formatters.checkmark, 
     type: FieldType.boolean,
     filterable: true,
     filter: {
-       searchTerm: '', // default selection
-       type: FormElementType.select,
-       selectOptions: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ]
+       collection: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
+       type: FilterType.multipleSelect,
+       searchTerms: [], // default selection
+
+       // you can add "multiple-select" plugin options like styling the first row
+       filterOptions: {
+          offsetLeft: 14,
+          width: 100
+       },
    }
 ];
 
@@ -39,6 +62,13 @@ this.gridOptions = {
    enableFiltering: true
 };
 ```
+
+### Default Search Term(s)
+If you want to load the grid with certain default filter(s), you can use the following optional properties:
+- `searchTerm` (single value) with `singleSelect` or `select`
+- `searchTerms` (array of values) with `multipleSelect`
+
+It is preferable to use this property only when intending to have default search term(s) when loading the grid.
 
 ### How to add Translation?
 #### LabelKey
@@ -51,9 +81,9 @@ this.columnDefinitions = [
     type: FieldType.boolean,
     filterable: true,
     filter: {
+       collection: [ { value: '', label: '' }, { value: true, labelKey: 'TRUE' }, { value: false, label: 'FALSE' } ],
+       type: FilterType.singleSelect,
        searchTerm: '', // default selection
-       type: FormElementType.select,
-       selectOptions: [ { value: '', label: '' }, { value: true, labelKey: 'TRUE' }, { value: false, label: 'FALSE' } ]
    }
 ];
 ```
@@ -68,10 +98,9 @@ this.columnDefinitions = [
     type: FieldType.boolean,
     filterable: true,
     filter: {
-       enableTranslateLabel: true,
-       searchTerm: '', // default selection
-       type: FormElementType.select,
-       selectOptions: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ]
+       collection: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
+       type: FilterType.singleSelect,
+       enableTranslateLabel: true
    }
 ];
 ```
@@ -86,17 +115,17 @@ this.columnDefinitions = [
     type: FieldType.boolean,
     filterable: true,
     filter: {
+       collection: [
+         { customValue: '', customLabel: '' }, 
+         { customValue: true, customLabel: 'true' }, 
+         { customValue: false, customLabel: 'false' } 
+       ],
        customStructure: {
          label: 'customLabel',
          value: 'customValue'
        },
+       type: FilterType.multipleSelect,
        searchTerm: '', // default selection
-       type: FormElementType.select,
-       selectOptions: [
-         { customValue: '', customLabel: '' }, 
-         { customValue: true, customLabel: 'true' }, 
-         { customValue: false, customLabel: 'false' } 
-      ]
    }
 ];
 ```
@@ -112,33 +141,30 @@ this.columnDefinitions = [
     type: FieldType.boolean,
     filterable: true,
     filter: {
+       collection: [
+         { customValue: '', customLabel: '' }, 
+         { customValue: true, customLabel: 'TRUE' }, 
+         { customValue: false, customLabel: 'FALSE' } 
+       ],
        customStructure: {
          label: 'customLabel',
          value: 'customValue'
        },
        enableTranslateLabel: true,
        searchTerm: '', // default selection
-       type: FormElementType.select,
-       selectOptions: [
-         { customValue: '', customLabel: '' }, 
-         { customValue: true, customLabel: 'TRUE' }, 
-         { customValue: false, customLabel: 'FALSE' } 
-      ]
+       type: FilterType.multipleSelect,
    }
 ];
 ```
 
-### Installation 
-##### WebPack installation
-- Modify your `main.ts`to include the custom `multiple-select` CSS and javascript files
-```javascript
-import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
-import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
-```
+#### UI Sample
+##### FilterType.multipleSelect
+![Multiple-Select](/ghiscoding/Angular-Slickgrid/blob/master/screenshots/multipleSelectFilter.png)
 
-##### CLI installation
-- include the necessary import in your `aurelia.json` file, see the [HOWTO - CLI](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#for-webpack-scroll-to-step-3) for more info.
-- modify your `index.html` to include the proper CSS file
-```html
-<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
-```
+##### FilterType.singleSelect
+![Single-Select](/ghiscoding/Angular-Slickgrid/blob/master/screenshots/singleFilter.png)
+
+##### FilterType.select (regular dropdown select)
+This one is less recommended, it is a plain and simple select dropdown. Depending on your browser, the styling is expected to be different. If you want a more consistent styling, then it's suggested to use the other 2 filters (`multipleSelect` or `singleSelect`)
+
+![Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/selectFilter.png)
