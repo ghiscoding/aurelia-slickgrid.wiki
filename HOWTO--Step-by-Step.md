@@ -36,6 +36,12 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
   "resources": ["flatpickr.min.css"]
 },
 {
+  "name": "multiple-select",
+  "path": "../node_modules/aurelia-slickgrid/dist/lib/multiple-select",
+  "main": "multiple-select",
+  "resources": ["multiple-select.css"]
+},
+{
   "name": "jquery-event",
   "path": "../node_modules/slickgrid/lib",
   "main": "jquery.event.drag-2.3.0"
@@ -87,6 +93,7 @@ Default compiled `css` (if you use the plain Bootstrap Theme CSS, you could simp
 ```html
 <link rel="stylesheet" type="text/css" href="scripts/css/font-awesome.min.css">
 <link rel="stylesheet" type="text/css" href="../node_modules/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
 
 <!-- Slickgrid Bootstrap theme, unless you use SASS import -->
 <link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css">
