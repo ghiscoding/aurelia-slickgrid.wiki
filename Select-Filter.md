@@ -1,4 +1,5 @@
 ### index
+- [demo](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#demo)
 - installation 
   - [CLI](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli)
   - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
