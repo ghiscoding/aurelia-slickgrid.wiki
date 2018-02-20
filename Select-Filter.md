@@ -1,7 +1,7 @@
 ### index
 - installation 
-  - [CLI](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli-installation)
-  - [WebPack](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack-installation)
+  - [CLI](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#CLI)
+  - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
 
 ### Description
 Multiple Select (dropdown) filter is useful when we want to filter the grid 1 or more search term value.
