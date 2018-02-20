@@ -12,6 +12,10 @@
     * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
     * [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
     * [Sorting](/ghiscoding/aurelia-slickgrid/wiki/Sorting)
+    * Filters
+        * [Input Filter (default)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter)
+        * [Select Filter (dropdown)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
+        * [Custom Filter](/ghiscoding/aurelia-slickgrid/wiki/Custom-Filter)
 * Filters
     * [Input Filter](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter)
     * [Select Filter (dropdown)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
