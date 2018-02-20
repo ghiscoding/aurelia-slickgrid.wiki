@@ -20,7 +20,7 @@ For this filter to work you will need to add [Multiple-Select.js](http://wenzhix
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example12.ts)
 
 ##### UI Sample
-Scroll down below to see the [UI Print Screens](/ghiscoding/Angular-Slickgrid/wiki/Select-Filter#ui-sample-1)
+Scroll down below to see the [UI Print Screens](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#ui-sample-1)
 
 ### Types
 There are 3 types of select filter
