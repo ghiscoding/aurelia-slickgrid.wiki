@@ -11,6 +11,9 @@ Here's a quick list (might not be up to date) of what libraries could be exclude
 
 #### How to exclude
 
+##### CLI
+For CLI, it should be fairly easy, just don't include the libraries that you don't want from the [HOWTO Wiki - Aurelia-CLI](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#2-for-aurelia-cli-modify-the-aureliajson-file) from your `aurelia.json` file.
+
 ##### WebPack
 Use the `entry: { vendor [] }` to include/exclude the libraries you care about. For example
 ```javascript
