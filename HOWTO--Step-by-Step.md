@@ -229,8 +229,8 @@ The last step is really to explore all the pages that are available in this Wiki
 What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid`? Fear not and directly use the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-Slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-Slickgrid/wiki/Grid-&-DataView-Events)
 
 ### 9. Having some issues?
-After reading all this HOW TO, what if you have issues with the grid? 
-You can first, search any [issues](/ghiscoding/aurelia-slickgrid/issues) that might be similar to yours. If you can't find anything in the issues log and, and you made sure to you search through the [wiki](/ghiscoding/aurelia-slickgrid/wiki) as well then go ahead and fill in a [new issue](/ghiscoding/aurelia-slickgrid/issues/new).
+After reading all this HOW TO, what if you have an issue with the grid? 
+Please start by searching any related [issues](/ghiscoding/aurelia-slickgrid/issues). If you can't find anything in the issues log and you made sure to also look through the multiple [wiki](/ghiscoding/aurelia-slickgrid/wiki) pages as well, then go ahead and fill in a [new issue](/ghiscoding/aurelia-slickgrid/issues/new) and we'll try to help.
 
 ### Final word
-This project is Open Source and is, for the most part done, in spare time. So please be respectful when creating issues and we will try to help you out. If you like my work, you can also [buy me a coffee](https://ko-fi.com/N4N679OT)... Thank you!
+This project is Open Source and is, for the most part, done in spare time (no money involved). So please be respectful when creating issues and we will try to help you out. If you like my work, you can also [buy me a coffee](https://ko-fi.com/N4N679OT), some part of the code happens when I'm StarBucks... Thank you!
