@@ -6,7 +6,7 @@ npm install --save aurelia-slickgrid slickgrid jquery bootstrap font-awesome
 ```
 
 ### 2. For `Aurelia-CLI`, modify the `aurelia.json` file
-#### For `WebPack` users, you can skip this step and continue at step 3.
+#### For `WebPack` users, you can skip this step and continue at [step 3](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#3-css--sass-styles).
 With `Aurelia-CLI`, some may try to import the packages with `au import [packageName]` or simply add the following to your `aurelia.json` file. 
 
 **Note:** I can assure you that the last 3 are not going to work with `au import`, so you better off copying them from below.
@@ -223,10 +223,11 @@ The last step is really to explore all the pages that are available in this Wiki
 - [Filters](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
 - [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu)
 ... and much more, just explorer the Wikis through the sidebar index (on your right)
+  - it gets updated very frequently, we usually mention any new/updated wikis in any new version release
 
 ### 8. Missing Features? (fear not)
 What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid`? Fear not and directly use the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-Slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-Slickgrid/wiki/Grid-&-DataView-Events)
 
 ### 9. Having some issues?
 After reading all this HOW TO, what if you have issues with the grid? 
-You can first, search any [issues](https://github.com/ghiscoding/aurelia-slickgrid/issues) that might be similar to yours. If you can't find anything in the issues log and, and you made sure to you search through the [wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki) as well then go ahead and fill in a [new issue](https://github.com/ghiscoding/aurelia-slickgrid/issues/new).
+You can first, search any [issues](/ghiscoding/aurelia-slickgrid/issues) that might be similar to yours. If you can't find anything in the issues log and, and you made sure to you search through the [wiki](/ghiscoding/aurelia-slickgrid/wiki) as well then go ahead and fill in a [new issue](/ghiscoding/aurelia-slickgrid/issues/new).
