@@ -15,6 +15,7 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
 ```json
 "jquery",
 "moment",
+"text-encoding-utf-8",
 {
   "name": "aurelia-slickgrid",
   "path": "../node_modules/aurelia-slickgrid/dist/amd",
