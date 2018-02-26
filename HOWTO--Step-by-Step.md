@@ -1,4 +1,3 @@
-<a name="step1"></a>
 ### 1. Install NPM Package
 Install the `Aurelia-Slickgrid`, `Slickgrid`, `Bootstrap 3.x`, `Font-Awesome` and `jQuery 3.x` NPM packages with
 ```bash
@@ -6,7 +5,6 @@ npm install --save aurelia-slickgrid slickgrid jquery bootstrap font-awesome
 # or with yarn add
 ```
 
-<a name="step2"></a>
 ### 2. For `Aurelia-CLI`, modify the `aurelia.json` file
 #### For `WebPack`, scroll to step 3.
 With `Aurelia-CLI`, some may try to import the packages with `au import [packageName]` or simply add the following to your `aurelia.json` file. 
@@ -83,7 +81,6 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
 },
 ```
 
-<a name="step3"></a>
 ### 3. CSS / SASS Styles
 Load the default Bootstrap theme style or scroll down for SASS customization.
 
@@ -123,7 +120,6 @@ $row-mouse-hover-color: lightgreen;
 @import '../node_modules/aurelia-slickgrid/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 ```
 
-<a name="step4"></a>
 ### 4. Include it in your App
 #### Aurelia `main.js` or `main.ts`
 Make the plugin available globally in your `main.js` file.
@@ -142,7 +138,7 @@ export function configure(aurelia) {
   aurelia.start().then(() => aurelia.setRoot());
 }
 ```
-<a name="step5"></a>
+
 ### 5. Create a basic grid
 #### View
 ```html
@@ -210,8 +206,13 @@ export class Example1 {
 }
 ```
 
-<a name="step6"></a>
-### 6. Explore the Wiki page content
+
+### 6. Client samples
+To help you get started, we included a few `client` samples to demo a variety of bundlers that you can choose from. 
+- [Client-CLI](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/client-cli) with RequireJS bundler
+- [doc/github-demo](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/doc/github-demo) which is using TypeScript and WebPack bundler. The name as it suggests is what we use to create the [Github Demo page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid)
+
+### 7. Explore the Wiki page content
 The last step is really to explore all the pages that are available in this Wiki, all the documentation will be place in here and so you should visit it often. For example a good starter is to look at the following
 
 - for all the `Grid Options`, take a look at [Wiki - Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts)
@@ -223,3 +224,7 @@ The last step is really to explore all the pages that are available in this Wiki
 
 ### 8. Missing Features? (fear not)
 What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid`? Fear not and directly use the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-Slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-Slickgrid/wiki/Grid-&-DataView-Events)
+
+### 9. Issues?
+After reading all this HOW TO, what if you have issues with the grid? 
+You can first, search any [issues](https://github.com/ghiscoding/aurelia-slickgrid/issues) that might be similar to yours. If you can't find anything in the issues log and, and you made sure to you search through the [wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki) as well then go ahead and fill in a [new issue](https://github.com/ghiscoding/aurelia-slickgrid/issues/new).
