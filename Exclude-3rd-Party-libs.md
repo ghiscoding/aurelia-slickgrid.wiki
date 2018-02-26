@@ -6,8 +6,6 @@ Here's a quick list (might not be up to date) of what libraries could be exclude
   - used by the Inline Editor `editor: date`
 - `Multiple-Select`
   - used by these Filters: `filter: { type: FilterType.multipleSelect }` or `FilterType.singleSelect`
-- `Text-Encoding-UTF-8`
-  - used by the `ExportService` for "Export to File" feature.
 
 #### How to exclude
 
