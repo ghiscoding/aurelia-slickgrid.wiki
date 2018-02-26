@@ -6,7 +6,7 @@ npm install --save aurelia-slickgrid slickgrid jquery bootstrap font-awesome
 ```
 
 ### 2. For `Aurelia-CLI`, modify the `aurelia.json` file
-#### For `WebPack`, scroll to step 3.
+#### For `WebPack` users, you can skip this step and continue at step 3.
 With `Aurelia-CLI`, some may try to import the packages with `au import [packageName]` or simply add the following to your `aurelia.json` file. 
 
 **Note:** I can assure you that the last 3 are not going to work with `au import`, so you better off copying them from below.
