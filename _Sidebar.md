@@ -6,6 +6,7 @@
     * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
     * [NPM Package](/ghiscoding/aurelia-slickgrid/wiki/Download-and-Install-it)
     * [CSS / SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling)
+    * [Exclude 3rd party libs](/ghiscoding/aurelia-slickgrid/wiki/Exclude-3rd-Party-libs
 * Interfaces/Models
     * [Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts)
 * Column Functionalities
