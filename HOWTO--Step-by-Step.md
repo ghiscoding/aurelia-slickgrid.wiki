@@ -222,7 +222,7 @@ The last step is really to explore all the pages that are available in this Wiki
 - [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
 - [Filters](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
 - [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu)
-... and much more, just explorer the Wikis through the sidebar index (on your right)
+- ... and much more, just explorer the Wikis through the sidebar index (on your right)
   - it gets updated very frequently, we usually mention any new/updated wikis in any new version release
 
 ### 8. Missing Features? (fear not)
@@ -231,3 +231,6 @@ What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid
 ### 9. Having some issues?
 After reading all this HOW TO, what if you have issues with the grid? 
 You can first, search any [issues](/ghiscoding/aurelia-slickgrid/issues) that might be similar to yours. If you can't find anything in the issues log and, and you made sure to you search through the [wiki](/ghiscoding/aurelia-slickgrid/wiki) as well then go ahead and fill in a [new issue](/ghiscoding/aurelia-slickgrid/issues/new).
+
+### Final word
+This project is Open Source is for the most part done in spare time. Since all our time are precious, please be respectful. If you like my work, you can also [buy me a coffee](https://ko-fi.com/N4N679OT)... Thank you!
