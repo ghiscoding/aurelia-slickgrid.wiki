@@ -24,6 +24,7 @@
 * Grid Functionalities
     * [On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
     * [Add/Update/Highlight item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item)
+    * [Export to File](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#ui-sample)
     * SlickGrid Controls
       * [Column Picker](/ghiscoding/aurelia-slickgrid/wiki/Column-Picker)
       * [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu)
