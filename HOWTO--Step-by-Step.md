@@ -225,6 +225,6 @@ The last step is really to explore all the pages that are available in this Wiki
 ### 8. Missing Features? (fear not)
 What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid`? Fear not and directly use the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-Slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-Slickgrid/wiki/Grid-&-DataView-Events)
 
-### 9. Issues?
+### 9. Having some issues?
 After reading all this HOW TO, what if you have issues with the grid? 
 You can first, search any [issues](https://github.com/ghiscoding/aurelia-slickgrid/issues) that might be similar to yours. If you can't find anything in the issues log and, and you made sure to you search through the [wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki) as well then go ahead and fill in a [new issue](https://github.com/ghiscoding/aurelia-slickgrid/issues/new).
