@@ -1,5 +1,5 @@
 #### index
-- [Grid Options](/ghiscoding/Angular-Slickgrid/wiki/Export-to-File#grid-options)
+- [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-options)
 - [Column Definition & Options](/ghiscoding/Angular-Slickgrid/wiki/Export-to-File#column-definition-and-options)
 - [Export from Button Click](/ghiscoding/Angular-Slickgrid/wiki/Export-to-File#export-from-a-button-click-event)
 - [UI Sample](/ghiscoding/Angular-Slickgrid/wiki/Export-to-File#ui-sample)
