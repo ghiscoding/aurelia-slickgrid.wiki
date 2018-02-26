@@ -209,7 +209,7 @@ export class Example1 {
 
 ### 6. Client samples
 To help you get started, we included a few `client` samples to demo a variety of bundlers that you can choose from. 
-- [Client-CLI](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/client-cli) with RequireJS bundler
+- [Client-CLI](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/client-cli) which uses the RequireJS bundler
 - [doc/github-demo](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/doc/github-demo) which is using TypeScript and WebPack bundler. The name as it suggests is what we use to create the [Github Demo page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid)
 
 ### 7. Explore the Wiki page content
