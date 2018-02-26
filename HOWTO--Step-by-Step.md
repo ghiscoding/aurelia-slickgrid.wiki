@@ -233,4 +233,4 @@ After reading all this HOW TO, what if you have issues with the grid?
 You can first, search any [issues](/ghiscoding/aurelia-slickgrid/issues) that might be similar to yours. If you can't find anything in the issues log and, and you made sure to you search through the [wiki](/ghiscoding/aurelia-slickgrid/wiki) as well then go ahead and fill in a [new issue](/ghiscoding/aurelia-slickgrid/issues/new).
 
 ### Final word
-This project is Open Source is for the most part done in spare time. Since all our time are precious, please be respectful. If you like my work, you can also [buy me a coffee](https://ko-fi.com/N4N679OT)... Thank you!
+This project is Open Source and is, for the most part done, in spare time. So please be respectful when creating issues and we will try to help you out. If you like my work, you can also [buy me a coffee](https://ko-fi.com/N4N679OT)... Thank you!
