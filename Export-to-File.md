@@ -2,7 +2,7 @@
 - [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-options)
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#column-definition-and-options)
 - [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#export-from-a-button-click-event)
-- [UI Sample](/ghiscoding/Angular-Slickgrid/wiki/Export-to-File#ui-sample)
+- [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#ui-sample)
 
 ### Description
 You can Export to File in multiple formats, the following format are currently supported
@@ -10,7 +10,7 @@ You can Export to File in multiple formats, the following format are currently s
 - Export to Text file with a delimiter of your choice (Tab delimited is a good one to use)
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/localization) / [Demo Component](/ghiscoding/Angular-Slickgrid/blob/master/src/app/examples/grid-localization.component.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example12.ts)
 
 ### Grid Menu (hamburger menu)
 The Grid Menu already has the "Export to CSV" enabled by default, so you will see it automatically in your Grid Menu. You still have the options to show or hide the 2 types of export
@@ -43,7 +43,7 @@ Inside the column definition there are couple of flags you can set and also some
 
 #### Behaviors
 - If you have a `headerKey` defined (for Translate (i18n)), it will use the translated value as the Header Title
-- The file will automatically have the UTF-8 BOM encoding so that it works with Latin and even Unicode characters (see [UI Sample](/ghiscoding/Angular-Slickgrid/wiki/Export-to-File#ui-sample).
+- The file will automatically have the UTF-8 BOM encoding so that it works with Latin and even Unicode characters (see [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#ui-sample).
 > The UTF-8 BOM is a sequence of bytes (EF BB BF) that allows the reader to identify a file as being encoded in UTF-8.
 
 ```javascript
@@ -102,4 +102,4 @@ exportToFile(type = 'csv') {
 
 ### UI Sample
 The Export to File handles all characters well, from Latin, to Unicode, to even Unicorn emoji, it all works with all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to other versions apart from that). Here's a demo 
-![export-to-file](https://github.com/ghiscoding/Angular-Slickgrid/blob/master/screenshots/export-to-file.png)
+![export-to-file](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)
