@@ -2,7 +2,7 @@
 * [How to Use Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
 * [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
 * [Inline onClick Action Editor (icon click)](/ghiscoding/aurelia-slickgrid/wiki/Editors#inline-onclick-editor-icon-click)
-* Custom Editor, simply follow the [SlickGrid Custom Editor](https://github.com/6pac/SlickGrid/wiki/Writing-custom-cell-editors)
+* Custom Editor, simply follow the [SlickGrid Custom Editor](https://github.com/6pac/SlickGrid/wiki/Writing-custom-cell-editors) and 
 
 ## Inline Editors
 `Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/editors). 
