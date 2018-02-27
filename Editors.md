@@ -2,7 +2,7 @@
 * [How to Use Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
 * [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
 * [Inline onClick Action Editor (icon click)](/ghiscoding/aurelia-slickgrid/wiki/Editors#inline-onclick-editor-icon-click)
-* Custom Editor, simply follow the [SlickGrid Custom Editor](https://github.com/6pac/SlickGrid/wiki/Writing-custom-cell-editors) and reference it with `editor: myCustomEditor`
+* [Custom Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-editor)
 
 ## Inline Editors
 `Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/editors). 
@@ -63,7 +63,7 @@ The `args` returned to the `onCellClick` callback is of type `OnEventArgs` which
 }
 ```
 
-#### Custom Editor
+### Custom Editor
 To create a Custom Editor, simply a `class` following the [Editor interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts). For an example, you can take a look at the built-in [textEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/textEditor.ts) or for an example with a 3rd party library take a look at the [dateEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/dateEditor.ts). You can also take a look at the official [SlickGrid Custom Editor](https://github.com/6pac/SlickGrid/wiki/Writing-custom-cell-editors) documentation. 
 
 Once you are done with the class, just reference it's class name as the `editor`, for example:
