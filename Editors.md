@@ -1,6 +1,7 @@
 #### index
 * [How to Use Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
 * [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
+* [Inline onClick Action Editor (icon click)](/ghiscoding/aurelia-slickgrid/wiki/Editors#inline-onclick-editor-icon-click)
 * Custom Editor, simply follow the [SlickGrid Custom Editor](https://github.com/6pac/SlickGrid/wiki/Writing-custom-cell-editors)
 
 ## Inline Editors
@@ -35,7 +36,7 @@ What is ideal is to bind to a SlickGrid Event, for that you can take a look at t
 #### Not the recommended way
 You could also, perform an action after the item changed event with `onCellChange`. However, this is not the recommended way, since it would require to add a `onCellChange` on every every single column definition. 
 
-## Inline OnClick Editor (icon click)
+## Inline OnClick Action Editor (icon click)
 Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters)). 
 - The `Formatters.editIcon` will give you a pen icon, while a `Formatters.deleteIcon` is an "x" icon
 ```javascript
