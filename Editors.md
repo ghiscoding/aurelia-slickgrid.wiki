@@ -1,5 +1,6 @@
 #### index
 * [How to Use Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
+* [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
 * Custom Editor, simply follow the [SlickGrid Custom Editor](https://github.com/6pac/SlickGrid/wiki/Writing-custom-cell-editors)
 
 ## Inline Editors
@@ -27,7 +28,7 @@ this.columnDefinitions = [
 ];
 ```
 
-### Perform an action after inline edit
+### Perform an action After Inline Edit
 #### Recommended way
 What is ideal is to bind to a SlickGrid Event, for that you can take a look at this [Wiki - On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 
