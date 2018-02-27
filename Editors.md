@@ -1,4 +1,5 @@
-### index
+#### index
+* [How to Use Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
 * Custom Editor, simply follow the [SlickGrid Custom Editor](https://github.com/6pac/SlickGrid/wiki/Writing-custom-cell-editors)
 
 ## Inline Editors
