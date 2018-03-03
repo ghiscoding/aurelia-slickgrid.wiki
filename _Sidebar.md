@@ -35,6 +35,7 @@
 * Pagination Backend Services
     * [OData](/ghiscoding/aurelia-slickgrid/wiki/OData)
     * [GraphQL](/ghiscoding/aurelia-slickgrid/wiki/GraphQL)
+      * [JSON Result Structure](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-JSON-Result)
       * [Filtering Schema](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Filtering)
       * [Pagination Schema](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Pagination)
       * [Sorting Schema](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Sorting)
