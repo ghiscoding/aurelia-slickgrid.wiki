@@ -74,7 +74,7 @@ Once the `Grid` and `DataView` are ready (via `changed` bindable events), you ca
 import { inject, bindable } from 'aurelia-framework';
 import { Editors, Formatters, GridExtraUtils } from 'aurelia-slickgrid';
 
-export class GridEditorComponent implements OnInit {
+export class GridEditorComponent {
   @bindable() gridObj: any;
   @bindable() dataviewObj: any;
   columnDefinitions: Column[];
