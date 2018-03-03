@@ -55,7 +55,7 @@ Bind `dataview.bind` and `grid.bind`
 ##### ViewModel
 Hook yourself to the `Changed` event of the bindable `grid` object.
 ```javascript
-export class GridEditorComponent implements OnInit {
+export class GridEditorComponent {
   gridObjChanged(grid) {
     this.gridObj = grid;
   }
