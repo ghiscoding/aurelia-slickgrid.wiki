@@ -77,7 +77,7 @@ export class Example {
         pageSize: defaultPageSize,
         totalItems: 0
       },
-      onBackendEventApi: {
+      backendServiceApi: {
         preProcess: () => this.displaySpinner(true),
         process: (query) => this.getCustomerApiCall(query),
         postProcess: (response) => {
