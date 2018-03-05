@@ -19,6 +19,15 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
 </aurelia-slickgrid>
 ```
 
+#### ViewModel
+```javascript
+export class Example1 {
+  handleRowSelection(event, args) {
+    console.log(event, args);
+  }
+}
+```
+
 ### 2. with SlickGrid object & onEvent
 It's preferable to use the `with delegate`, but if you really wish, you can also use directly the SlickGrid event that you can subscribe to. However, don't forget to unsubscribe to a SlickGrid event.
 #### ViewModel
@@ -56,6 +65,15 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
     sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
 </aurelia-slickgrid>
 ```
+#### ViewModel
+```javascript
+export class Example1 {
+  handleRowSelection(event, args) {
+    console.log(event, args);
+  }
+}
+```
+
 ### 2. with SlickGrid object & onEvent
 It's preferable to use the `with delegate`, but if you really wish, you can also use directly the SlickGrid event that you can subscribe to. However, don't forget to unsubscribe to a SlickGrid event.
 #### ViewModel
