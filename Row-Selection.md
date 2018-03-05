@@ -99,6 +99,7 @@ gridObjChanged(grid) {
 
 ## Mixing Multiple Row Selections & Single Row Selection
 SlickGrid is so powerful and customizable, you could if you wish mix the multiple row selections (cell column 1) and single row selection (any other cell click). For that though, you will need to use 2 SlickGrid Events (`onClick` and `onSelectedRowsChanged`). For example with a `delegate` we can do it this way:
+
 #### View
 ```html
 <aurelia-slickgrid gridId="grid4"
