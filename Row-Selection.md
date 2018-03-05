@@ -6,8 +6,21 @@ For row selection, you can simply play with couple of grid options (see below) a
 ## Single Row Selection
 For a single row selection, you need to `enableCellNavigation` and `enableRowSelection` to `True` and as describe earlier, subscribe to `onSelectedRowsChanged` (for that you need to bind to `(gridChanged)`). 
 
-### with SlickGrid object & onEvent
+### with Delegate
+You can also do it through a `delegate` since all SlickGrid events are exposed as `delegate`. For more info see [Wiki - OnEvents - `3. delegate`](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
+#### View
+```html
+<aurelia-slickgrid gridId="grid4"
+    grid.bind="gridObj"
+    columnDefinitions.bind="columnDefinitions" 
+    gridOptions.bind="gridOptions" 
+    dataset.bind="dataset"
+    sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
+</aurelia-slickgrid>
+```
 
+### or with SlickGrid object & onEvent
+It's preferable to use the `with delegate`, but if you really wish, you can also use directly the SlickGrid event that you can subscribe to. However, don't forget to unsubscribe to a SlickGrid event.
 #### ViewModel
 ```javascript
 this.gridOptions = {
@@ -27,7 +40,11 @@ gridObjChanged(grid) {
   });
 }
 ```
-### with Delegate
+
+## Multiple Row Selections
+As for multiple row selections, you need to disable `enableCellNavigation` and enable `enableCheckboxSelector` and `enableRowSelection`. Then as describe earlier, you will subscribe to `onSelectedRowsChanged` (for that you need to bind to `(gridChanged)`). 
+
+### or with Delegate
 You can also do it through a `delegate` since all SlickGrid events are exposed as `delegate`. For more info see [Wiki - OnEvents - `3. delegate`](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 #### View
 ```html
@@ -39,11 +56,8 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
     sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
 </aurelia-slickgrid>
 ```
-
-## Multiple Row Selections
-As for multiple row selections, you need to disable `enableCellNavigation` and enable `enableCheckboxSelector` and `enableRowSelection`. Then as describe earlier, you will subscribe to `onSelectedRowsChanged` (for that you need to bind to `(gridChanged)`). 
-
 ### with SlickGrid object & onEvent
+It's preferable to use the `with delegate`, but if you really wish, you can also use directly the SlickGrid event that you can subscribe to. However, don't forget to unsubscribe to a SlickGrid event.
 #### ViewModel
 ```javascript
 this.gridOptions = {
@@ -63,17 +77,4 @@ gridObjChanged(grid) {
     }
   });
 }
-```
-
-### with Delegate
-You can also do it through a `delegate` since all SlickGrid events are exposed as `delegate`. For more info see [Wiki - OnEvents - `3. delegate`](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
-#### View
-```html
-<aurelia-slickgrid gridId="grid4"
-    grid.bind="gridObj"
-    columnDefinitions.bind="columnDefinitions" 
-    gridOptions.bind="gridOptions" 
-    dataset.bind="dataset"
-    sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
-</aurelia-slickgrid>
 ```
