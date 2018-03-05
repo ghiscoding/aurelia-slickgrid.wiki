@@ -11,32 +11,30 @@ It currently does not hold the `columns` (order position with show/hide flags), 
 
 ### Demo
 #### Regular grid
-[Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/clientside) / [Demo Component](/ghiscoding/Angular-Slickgrid/blob/master/src/app/examples/grid-clientside.component.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/clientside) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/app/examples/grid-clientside.component.ts)
 
 #### with Backend Service
-[Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/gridgraphql) / [Demo Component](/ghiscoding/Angular-Slickgrid/blob/master/src/app/examples/grid-graphql.component.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/gridgraphql) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/app/examples/grid-graphql.component.ts)
 
 ## Grid State
 You can get the `Grid State` at any point in time. However if you wish to save the grid state before leaving the page and store that in Local Storage, then the best way is to use the `onBeforeGridDestroy` Event Emitter.
 
 **Template**
 ```html
-<angular-slickgrid gridId="grid1"
+<aurelia-slickgrid gridId="grid1"
             [columnDefinitions]="columnDefinitions"
             [gridOptions]="gridOptions"
             [dataset]="dataset"
             (onBeforeGridDestroy)="saveCurrentGridState($event)">
-  </angular-slickgrid>
+  </aurelia-slickgrid>
 ```
 
 **Component**
 ```javascript
-import { GridState, GridStateService } from 'angular-slickgrid';
+import { autoinject } from 'aurelia-framework';
+import { GridState, GridStateService } from 'aurelia-slickgrid';
 
-@Component({
-  templateUrl: './grid-demo.component.html'
-})
-@Injectable()
+@autoinject()
 export class GridDemoComponent {
   constructor(private gridStateService: GridStateService) { }
 
@@ -49,7 +47,7 @@ export class GridDemoComponent {
 ```
 
 ### Using Grid Presets & Filter SearchTerm(s)
-What happens when we use the grid `presets` and a [Filter Default SearchTerm](/ghiscoding/Angular-Slickgrid/wiki/Select-Filter#default-search-terms)? In this case, the `presets` will win over filter searchTerm(s). The cascading order of priorities is the following
+What happens when we use the grid `presets` and a [Filter Default SearchTerm](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#default-search-terms)? In this case, the `presets` will win over filter searchTerm(s). The cascading order of priorities is the following
 1. Do we have any `presets`? Yes use them, else go to step 2
 2. Do we have any `Filter searchTerm(s)`? Yes use them, else go to step 3
 3. No `presets` and no `searchTerm(s)`, load grid with default grid & column definitions
@@ -82,7 +80,7 @@ export interface GridState {
 For example, we can set `presets` on a grid like so:
 **Component**
 ```javascript
-import { GridState, GridStateService } from 'angular-slickgrid';
+import { GridState, GridStateService } from 'aurelia-slickgrid';
 
 @Component({
   templateUrl: './grid-demo.component.html'
