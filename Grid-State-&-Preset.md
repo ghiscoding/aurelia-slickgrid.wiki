@@ -19,17 +19,7 @@ It currently does not hold the `columns` (order position with show/hide flags), 
 ## Grid State
 You can get the `Grid State` at any point in time. However if you wish to save the grid state before leaving the page and store that in Local Storage, then the best way is to use the `onBeforeGridDestroy` Event Emitter.
 
-**Template**
-```html
-<aurelia-slickgrid gridId="grid1"
-            [columnDefinitions]="columnDefinitions"
-            [gridOptions]="gridOptions"
-            [dataset]="dataset"
-            (onBeforeGridDestroy)="saveCurrentGridState($event)">
-  </aurelia-slickgrid>
-```
-
-**Component**
+**ViewModel**
 ```javascript
 import { autoinject } from 'aurelia-framework';
 import { GridState, GridStateService } from 'aurelia-slickgrid';
@@ -38,8 +28,12 @@ import { GridState, GridStateService } from 'aurelia-slickgrid';
 export class GridDemoComponent {
   constructor(private gridStateService: GridStateService) { }
 
+  detached() {
+    this.saveCurrentGridState()
+  }
+
   // you can save it to Local Storage of DB in this call
-  saveCurrentGridState(grid) {
+  saveCurrentGridState() {
     const gridState: GridState = this.gridStateService.getCurrentGridState();
     console.log('Leaving page with current grid state', gridState);
   }
