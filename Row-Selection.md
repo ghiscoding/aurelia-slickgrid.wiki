@@ -96,3 +96,35 @@ gridObjChanged(grid) {
   });
 }
 ```
+
+## Mixing Multiple Row Selections & Single Row Selection
+SlickGrid is so powerful and customizable, you could if you wish mix the multiple row selections (cell column 1) and single row selection (any other cell click). For that though, you will need to use 2 SlickGrid Events (`onClick` and `onSelectedRowsChanged`). For example with a `delegate` we can do it this way:
+#### View
+```html
+<aurelia-slickgrid gridId="grid4"
+    grid.bind="gridObj"
+    columnDefinitions.bind="columnDefinitions" 
+    gridOptions.bind="gridOptions" 
+    dataset.bind="dataset"
+    sg-on-click.delegate="handleSingleRowClick($event.detail.eventData, $event.detail.args)"
+    sg-on-selected-rows-changed.delegate="handleMultipleRowSelections($event.detail.eventData, $event.detail.args)">
+</aurelia-slickgrid>
+```
+#### ViewModel
+```javascript
+export class Example1 {
+  handleMultipleRowSelections(event, args) {
+    console.log('multiple row checkbox selected', event, args);
+  }
+
+  handleSingleRowClick(event, args) {
+    console.log('multiple row checkbox selected', event, args);
+   
+    // when clicking on any cell, we will make it the new selected row
+    // however, we don't want to interfere with multiple row selection checkbox which is on 1st column cell
+    if (args.cell !== 0) {
+      grid.setSelectedRows([args.row]);
+    }
+  }
+}
+```
