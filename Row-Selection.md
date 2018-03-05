@@ -6,6 +6,8 @@ For row selection, you can simply play with couple of grid options (see below) a
 ## Single Row Selection
 For a single row selection, you need to `enableCellNavigation` and `enableRowSelection` to `True` and as describe earlier, subscribe to `onSelectedRowsChanged` (for that you need to bind to `(gridChanged)`). 
 
+### with SlickGrid object & onEvent
+
 #### ViewModel
 ```javascript
 this.gridOptions = {
@@ -25,7 +27,7 @@ gridObjChanged(grid) {
   });
 }
 ```
-### With Delegate
+### with Delegate
 You can also do it through a `delegate` since all SlickGrid events are exposed as `delegate`. For more info see [Wiki - OnEvents - `3. delegate`](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 #### View
 ```html
@@ -34,24 +36,14 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
     columnDefinitions.bind="columnDefinitions" 
     gridOptions.bind="gridOptions" 
     dataset.bind="dataset"
-    sg-on-selected-rows-changed.delegate="handleClick($event.detail.eventData, $event.detail.args)">
+    sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
 </aurelia-slickgrid>
 ```
 
 ## Multiple Row Selections
 As for multiple row selections, you need to disable `enableCellNavigation` and enable `enableCheckboxSelector` and `enableRowSelection`. Then as describe earlier, you will subscribe to `onSelectedRowsChanged` (for that you need to bind to `(gridChanged)`). 
 
-#### View
-```html
-<aurelia-slickgrid gridId="grid4"
-    grid.bind="gridObj"
-    columnDefinitions.bind="columnDefinitions" 
-    gridOptions.bind="gridOptions" 
-    dataset.bind="dataset"
-    sg-on-selected-rows-changed.delegate="handleClick($event.detail.eventData, $event.detail.args)">
-</aurelia-slickgrid>
-```
-
+### with SlickGrid object & onEvent
 #### ViewModel
 ```javascript
 this.gridOptions = {
@@ -71,4 +63,17 @@ gridObjChanged(grid) {
     }
   });
 }
+```
+
+### with Delegate
+You can also do it through a `delegate` since all SlickGrid events are exposed as `delegate`. For more info see [Wiki - OnEvents - `3. delegate`](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
+#### View
+```html
+<aurelia-slickgrid gridId="grid4"
+    grid.bind="gridObj"
+    columnDefinitions.bind="columnDefinitions" 
+    gridOptions.bind="gridOptions" 
+    dataset.bind="dataset"
+    sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
+</aurelia-slickgrid>
 ```
