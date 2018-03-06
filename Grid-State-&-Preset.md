@@ -77,7 +77,7 @@ export interface GridState {
 #### Example
 For example, we can set `presets` on a grid like so:
 
-**Component**
+**ViewModel**
 ```javascript
 import { autoinject } from 'aurelia-framework';
 import { GridState, GridStateService } from 'aurelia-slickgrid';
