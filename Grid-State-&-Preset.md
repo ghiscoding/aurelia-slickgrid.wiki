@@ -11,10 +11,10 @@ It currently does not hold the `columns` (order position with show/hide flags), 
 
 ### Demo
 #### Regular grid
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/clientside) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/app/examples/grid-clientside.component.ts)
+[Demo Page](/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
 
 #### with Backend Service
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/gridgraphql) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/app/examples/grid-graphql.component.ts)
+[Demo Page](/aurelia-slickgrid/#/slickgrid/example6) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example6.ts)
 
 ## Grid State
 You can get the `Grid State` at any point in time. However if you wish to save the grid state before leaving the page and store that in Local Storage, then the best way is to use the `onBeforeGridDestroy` Event Emitter.
