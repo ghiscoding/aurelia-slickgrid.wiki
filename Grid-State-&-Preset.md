@@ -28,6 +28,10 @@ import { GridState, GridStateService } from 'aurelia-slickgrid';
 export class GridDemoComponent {
   constructor(private gridStateService: GridStateService) { }
 
+  attached() {
+    // populate the grid
+  }
+
   detached() {
     this.saveCurrentGridState()
   }
