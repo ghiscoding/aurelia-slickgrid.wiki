@@ -1,3 +1,10 @@
+#### index
+- [Single Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#single-row-selection)
+- [Unsubscribe Events](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#unsubscribe)
+- [Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#multiple-row-selections)
+- [Mixing Single & Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#mixing-multiple-row-selections--single-row-selection)
+
+### Description
 For row selection, you can simply play with couple of grid options (see below) and subscribe to `onSelectedRowsChanged` (a SlickGrid Event that is, it's not an Observable). However please note that `onSelectedRowsChanged` is a function available on the `Grid` object and you will need bind to `(gridChanged)` to get the object when grid is ready. There are 2 types of row selection(s) which you can do.
 
 ### Demo
@@ -97,7 +104,7 @@ gridObjChanged(grid) {
 }
 ```
 
-## Mixing Multiple Row Selections & Single Row Selection
+## Mixing Single & Multiple Row Selections
 SlickGrid is so powerful and customizable, you could if you wish mix the multiple row selections (cell column 1) and single row selection (any other cell click). For that though, you will need to use 2 SlickGrid Events (`onClick` and `onSelectedRowsChanged`). For example with a `delegate` we can do it this way:
 
 #### View
