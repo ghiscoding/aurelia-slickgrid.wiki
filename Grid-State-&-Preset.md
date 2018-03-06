@@ -78,16 +78,14 @@ export interface GridState {
 For example, we can set `presets` on a grid like so:
 **Component**
 ```javascript
+import { autoinject } from 'aurelia-framework';
 import { GridState, GridStateService } from 'aurelia-slickgrid';
 
-@Component({
-  templateUrl: './grid-demo.component.html'
-})
-@Injectable()
+@autoinject()
 export class GridDemoComponent {
   constructor(private gridStateService: GridStateService) { }
 
-  ngOnInit(): void {
+  attached() {
     this.columnDefinitions = [
       { id: 'name', name: 'Name', field: 'name', filterable: true, sortable: true, sortable: true },
       { id: 'duration', name: 'Duration', field: 'duration', filterable: true, sortable: true },
