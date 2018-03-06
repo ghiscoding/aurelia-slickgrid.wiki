@@ -136,6 +136,15 @@ this.columnDefinitions = [
     ];
 ```
 
+#### Passing `i18n` in the Grid Options
+The best and quick way to pass the `i18n` service is to pass it through the generic `params` grid option. However make sure that you use the following structure: `params: { i18n: this.i18n } `. 
+```javascript
+this.gridOptions = {
+   enableTranslate: true,
+   params: { i18n: this.i18n } // provide the `i18n instance through the params.i18n property
+};
+```
+
 #### Locales 
 The final step is of course the actual translations. There's multiple ways to copy them to your `assets` folder. See below for a few ways:
 1. Manually copy the translation keys/values
