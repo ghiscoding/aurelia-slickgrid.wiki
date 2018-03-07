@@ -17,19 +17,6 @@ For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scro
 ### Provided Formatters
 `Aurelia-Slickgrid` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters). 
 
-### Extra Arguments/Params
-What if you want to pass extra arguments that you want to use within the Formatter? You can use `params` for that. For example, let say you have a custom formatter to build a select list (dropdown), you could do it this way:
-```javascript
-let optionList = ['True', 'False'];
-
-this.columnDefinitions = [
-      { id: 'title', field: 'title',
-        headerTranslate: 'TITLE', 
-        formatter: myCustomSelectFormatter,
-        params: { options: optionList }
-      },
-```
-
 #### List of provided `Formatters`
 - `arrayToCsv` : takes an array of text and returns it as CSV string
 - `checkbox` : a simple HTML checkbox (it's preferable to use `checkmark` for a better UI)
@@ -83,6 +70,19 @@ export class Example {
     ];
   }
 }
+```
+
+### Extra Arguments/Params
+What if you want to pass extra arguments that you want to use within the Formatter? You can use `params` for that. For example, let say you have a custom formatter to build a select list (dropdown), you could do it this way:
+```javascript
+let optionList = ['True', 'False'];
+
+this.columnDefinitions = [
+      { id: 'title', field: 'title',
+        headerTranslate: 'TITLE', 
+        formatter: myCustomSelectFormatter,
+        params: { options: optionList }
+      },
 ```
 
 ## Custom Formatter
