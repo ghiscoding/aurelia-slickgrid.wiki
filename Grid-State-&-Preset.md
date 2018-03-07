@@ -3,7 +3,7 @@
 - [Grid State](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-state-1)
 - [Grid Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-presets)
 
-### Demo
+## Demo
 Look at your developer console before leaving the page
 #### Regular grid
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
