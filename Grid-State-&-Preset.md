@@ -10,6 +10,7 @@ So basically, the idea is to save the `Grid State` in Local Storage (or DB) befo
 It currently does not hold the `columns` (order position with show/hide flags), but there are a plan to also add them in the future. If you wish to help and/or contribute, please reach out by opening a new issue. 
 
 ### Demo
+Look at your developer console before leaving the page
 #### Regular grid
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
 
