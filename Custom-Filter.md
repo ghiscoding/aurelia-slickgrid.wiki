@@ -33,7 +33,7 @@ You can also create your own Custom Filter with any html/css you want and/or jQu
       enableFiltering: true
    };
    ```
-   2. Register your filter with the aurelia container in the startup file using the `FILTER_PLUGIN_NAME` the library exposes to register all of its filters. This registration is usually in `main.ts` or `main.js`. Then in your view model pass your custom filter's `filterType` property value to `columnDefinition.filter.type` property as a string. Here is that example:
+   2. Register your filter with the `registerTransient` method on the aurelia container in the startup file using the `FILTER_PLUGIN_NAME` the library exposes to register all of its filters. This registration is usually in `main.ts` or `main.js`. Then in your view model pass your custom filter's `filterType` property value to `columnDefinition.filter.type` property as a string. Here is that example:
 
    **myCustomFilter.ts**
    ```typescript
@@ -68,7 +68,7 @@ You can also create your own Custom Filter with any html/css you want and/or jQu
    
    
      // this can be registered before or after the plugin
-     aurelia.container.registerSingleton(FILTER_PLUGIN_NAME, MyCustomFilter);
+     aurelia.container.registerTransient(FILTER_PLUGIN_NAME, MyCustomFilter);
      aurelia.start().then(() => aurelia.setRoot(PLATFORM.moduleName('app')));
    }
    ```
@@ -91,6 +91,18 @@ You can also create your own Custom Filter with any html/css you want and/or jQu
       enableFiltering: true
    };
    ```
+
+### Default Filter Type
+By default, the library uses the [inputFilter](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/filters/inputFilter.ts) when none is specified. However, you can override this value with any filter you like during the startup/configuration of your Aurelia application:
+
+**main.ts**
+```typescript
+  aurelia.use.feature(PLATFORM.moduleName('aurelia-slickgrid/index'), config => {
+    // change any of the default global options
+    config.options.defaultFilterType = 'myCustomFilter' // or you can use another library Filter
+});
+```
+
 
 ### Default Search Term(s)
 If you want to load the grid with certain default filter(s), you can use the following optional properties:
