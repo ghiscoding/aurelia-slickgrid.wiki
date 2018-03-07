@@ -1,5 +1,5 @@
 #### index
-- [Description](/ghiscoding/Angular-Slickgrid/wiki/Grid-State-&-Preset#descriptions)
+- [Description](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#descriptions)
 - [Grid State](/ghiscoding/Angular-Slickgrid/wiki/Grid-State-&-Preset#grid-state-1)
 - [Grid Presets](/ghiscoding/Angular-Slickgrid/wiki/Grid-State-&-Preset#grid-presets)
 
