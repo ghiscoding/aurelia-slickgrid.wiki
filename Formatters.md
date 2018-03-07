@@ -28,6 +28,8 @@ this.columnDefinitions = [
 - `arrayToCsv` : takes an array of text and returns it as CSV string
 - `checkbox` : a simple HTML checkbox (it's preferable to use `checkmark` for a better UI)
 - `checkmark` : uses Font-Awesome [(fa-check)](http://fontawesome.io/icon/check/)
+- `complexObject`: takes a complex object (with a `field` that has a `.` notation) and pull correct value
+  - e.g.: `field: 'user.firstName', formatter: Formatters.complexObject`, will display the user's first name
 - `dateIso` : represents a Date in ISO format (YYYY-MM-DD)
 - `dateTimeIso` : represents a Date in ISO format & time in 24hrs (YYYY-MM-DD h:mm:ss) 
 - `dateTimeIsoAmPm` : represents a Date in ISO format & time am/pm (YYYY-MM-DD h:mm:ss a) 
@@ -36,10 +38,11 @@ this.columnDefinitions = [
 - `dateTimeUsAmPm` : represents a Date in ISO format & time am/pm (MM/DD/YYYY h:mm:ss a) 
 - `deleteIcon`: add an delete icon using Font Awesome (`fa-trash`), you can change the color via the CSS class `delete-icon`.
 - `editIcon`: add an edit icon using Font Awesome (`fa-pencil`), you can change the color via the CSS class `edit-icon`.
-- `hyperlink`: format a link into a clickable hyperlink url
+- `hyperlink`: takes a URL cell value and wraps it into a clickable hyperlink `<a href="value">value</a>`
+- `hyperlinkUriPrefix`: format a URI prefix into an hyperlink 
 - `lowercase`: to lowercase the cell value text
 - `multiple`: pipe multiple formatters (executed in sequence), use `params` to pass the list of formatters.
-   - example: `{ field: 'title', formatter: Formatters.multiple, params: { formatters: [ Formatters.lowercase, Formatters.uppercase ] }`
+   - example: `{ field: 'title', formatter: Formatters.multiple, params: { formatters: [ Formatters.lowercase, `Formatters.uppercase ] }`
 - `percentComplete` : takes a percentage value (0-100%), displays a bar following this logic:
    - `red`: < 30%, `grey`: < 70%, `green`: >= 70%
 - `percentCompleteBar` : same as `percentComplete` but uses [Bootstrap - Progress Bar with label](https://getbootstrap.com/docs/3.3/components/#progress-label).
