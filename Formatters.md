@@ -1,5 +1,6 @@
 ### Index
 - [Built-in Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#list-of-provided-formatters)
+- [Extra Params/Arguments](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters#extra-argumentsparams)
 - [Custom Formatter](/ghiscoding/Angular-Slickgrid/wiki/Formatters#custom-formatter)
 
 ### Demo
