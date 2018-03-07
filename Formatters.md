@@ -1,7 +1,8 @@
 ### Index
 - [Built-in Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#list-of-provided-formatters)
-- [Extra Params/Arguments](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters#extra-argumentsparams)
-- [Custom Formatter](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters#custom-formatter)
+- [Extra Params/Arguments](/ghiscoding/aurelia-slickgrid/wiki/Formatters#extra-argumentsparams)
+- [Custom Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#custom-formatter)
+- [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example2) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example2.ts)
