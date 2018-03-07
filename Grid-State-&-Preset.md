@@ -1,7 +1,7 @@
 #### index
-- [Description](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#descriptions)
-- [Grid State](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-state-1)
-- [Grid Presets](/ghiscoding/Angular-Slickgrid/wiki/Grid-State-&-Preset#grid-presets)
+- [Description](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#descriptions)
+- [Grid State](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-state-1)
+- [Grid Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-presets)
 
 ### Demo
 Look at your developer console before leaving the page
