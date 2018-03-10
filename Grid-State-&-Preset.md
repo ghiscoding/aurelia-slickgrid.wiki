@@ -2,6 +2,7 @@
 - [Description](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#descriptions)
 - [Grid State](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-state-1)
 - [Grid Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-presets)
+- [Grid State Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-state-events)
 
 ## Demo
 Look at your developer console before leaving the page
