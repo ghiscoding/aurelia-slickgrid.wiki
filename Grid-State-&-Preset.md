@@ -127,8 +127,8 @@ There are 2 ways of subscribing to GridState Service event changed.
 2. Through `gridStateService:changed` Event Aggregator 
 
 Examples
-1. `on-grid-state-service-changed` dispatched event
-#### View
+#### 1. `on-grid-state-service-changed` dispatched event
+##### View
 ```html
 <aurelia-slickgrid grid-id="grid1" dataview.bind="dataview" grid.bind="gridObj" 
     dataset.bind="dataset"
@@ -137,7 +137,7 @@ Examples
     on-grid-state-service-changed.delegate="gridStateChanged($event.detail)">
   </aurelia-slickgrid>
 ```
-#### ViewModel
+##### ViewModel
 ```javascript
 export class Example {
   gridStateChanged(gridState) {
@@ -146,8 +146,8 @@ export class Example {
 }
 ```
 
-2. Through `gridStateService:changed` Event Aggregator 
-#### ViewModel
+#### 2. Through `gridStateService:changed` Event Aggregator 
+##### ViewModel
 ```javascript
 import { Subscription, EventAggregator } from 'aurelia-event-aggregator';
 
