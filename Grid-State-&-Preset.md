@@ -150,13 +150,17 @@ export class Example {
 #### ViewModel
 ```javascript
 import { Subscription, EventAggregator } from 'aurelia-event-aggregator';
+
 export class Example {
+  subscriber: Subscription;
+
   constructor(private ea: EventAggregator, private gridStateService: GridStateService) {
-    this.eaSubscription = this.ea.subscribe('gridStateService:changed', (data) => console.log(data));
+    this.subscriber = this.ea.subscribe('gridStateService:changed', (data) => console.log(data));
   }
 
-  gridStateChanged(gridState) {
-    console.log(gridState);
+  detached() {
+    // don't forget to dispose the subscriber
+    this.subscriber.dispose();
   }
 }
 ```
