@@ -124,18 +124,18 @@ export class GridDemoComponent {
 ### Grid State Events
 #### will be available in version `1.8.0`
 There are 2 ways of subscribing to GridState Service event changed.
-1. Through `on-grid-state-service-changed` dispatched event
+1. Through `asg-on-grid-state-service-changed` dispatched event
 2. Through `gridStateService:changed` Event Aggregator 
 
 Examples
-#### 1. `on-grid-state-service-changed` dispatched event
+#### 1. `asg-on-grid-state-service-changed` dispatched event
 ##### View
 ```html
 <aurelia-slickgrid grid-id="grid1" dataview.bind="dataview" grid.bind="gridObj" 
     dataset.bind="dataset"
     grid-options.bind="gridOptions" 
     column-definitions.bind="columnDefinitions"
-    on-grid-state-service-changed.delegate="gridStateChanged($event.detail)">
+    asg-on-grid-state-service-changed.delegate="gridStateChanged($event.detail)">
   </aurelia-slickgrid>
 ```
 ##### ViewModel
