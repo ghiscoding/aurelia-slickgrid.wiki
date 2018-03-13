@@ -35,7 +35,7 @@ For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scro
 - `hyperlinkUriPrefix`: format a URI prefix into an hyperlink 
 - `lowercase`: to lowercase the cell value text
 - `multiple`: pipe multiple formatters (executed in sequence), use `params` to pass the list of formatters.
-   - example: `{ field: 'title', formatter: Formatters.multiple, params: { formatters: [ Formatters.lowercase, `Formatters.uppercase ] }`
+   - example: `{ field: 'title', formatter: Formatters.multiple, params: { formatters: [ Formatters.lowercase, Formatters.uppercase ] }`
 - `percentComplete` : takes a percentage value (0-100%), displays a bar following this logic:
    - `red`: < 30%, `grey`: < 70%, `green`: >= 70%
 - `percentCompleteBar` : same as `percentComplete` but uses [Bootstrap - Progress Bar with label](https://getbootstrap.com/docs/3.3/components/#progress-label).
