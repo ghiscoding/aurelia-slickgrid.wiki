@@ -122,7 +122,6 @@ export class GridDemoComponent {
 ```
 
 ### Grid State Events
-#### will be available in version `1.8.0`
 There are 2 ways of subscribing to GridState Service event changed.
 1. Through `asg-on-grid-state-service-changed` dispatched event
 2. Through `gridStateService:changed` Event Aggregator 
