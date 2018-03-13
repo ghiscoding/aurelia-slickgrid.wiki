@@ -2,6 +2,7 @@
 * [How to Use Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
 * [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
 * [Inline onClick Action Editor (icon click)](/ghiscoding/aurelia-slickgrid/wiki/Editors#inline-onclick-editor-icon-click)
+* [Select (single/multi) Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#select-editors)
 * [Custom Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-editor)
 
 ## Inline Editors
