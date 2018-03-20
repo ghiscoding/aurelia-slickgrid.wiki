@@ -1,0 +1,105 @@
+### Description
+Compound filters are a combination of 2 elements (Operator Select + Input Filter) used as a filter on a column. This is very useful to make it obvious to the user that there are Operator available and even more useful with a date picker (`Flatpickr`). 
+
+### Demo
+[Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/clientside) / [Demo Component](https://github.com/ghiscoding/Angular-Slickgrid/blob/master/src/app/examples/grid-clientside.component.ts)
+
+### Types Available
+There are 2 types of compound filters available
+1. `FilterType.compoundInput` adds an Operator combine to an Input Filter.
+2. `FilterType.compoundDate` adds an Operator combine to a Date Picker (flatpickr).
+
+### SASS Styling
+You can change the `$flatpickr-bgcolor` and any of the `$compound-filter-X` SASS [variables](https://github.com/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/styles/_variables.scss#L125) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](https://github.com/ghiscoding/Angular-Slickgrid/wiki/Styling)
+
+### How to use CompoundInput Filter
+Simply set the flag `filterable` to True and use the filter type `FilterType.compoundInput`. Here is an example with a full column definition: 
+```javascript 
+// define you columns, in this demo Effort Driven will use a Select Filter
+this.columnDefinitions = [      
+  { id: 'title', name: 'Title', field: 'title' },
+  { id: 'description', name: 'Description', field: 'description', filterable: true },
+  { id: 'complete', name: '% Complete', field: 'percentComplete', 
+    formatter: Formatters.percentCompleteBar, 
+    type: FieldType.number, 
+    filterable: true, 
+    filter: { type: FilterType.compoundInput }
+  }
+];
+
+// you also need to enable the filters in the Grid Options
+this.gridOptions = {
+   enableFiltering: true
+};
+```
+#### Notes
+The column definition `type` will affect the list of Operators shown, for example if you have `type: FieldType.string`, it will display the operators (`=`, `a*`, `*z`) where `a*` means StartsWith and `*z` means EndsWith. The current logic implemented is that any types that are not String, will display the list of Operators (` `, `=`, `<`, `<=`, `>`, `>=`, `<>`)
+
+
+### How to use CompoundDate Filter
+Again set the column definition flag `filterable: true` and use the filter type `FilterType.compoundDate`. Here is an example with a full column definition: 
+```javascript 
+// define you columns, in this demo Effort Driven will use a Select Filter
+this.columnDefinitions = [      
+  { id: 'title', name: 'Title', field: 'title' },
+  { id: 'description', name: 'Description', field: 'description', filterable: true },
+  { id: 'usDateShort', name: 'US Date Short', field: 'usDateShort', 
+    type: FieldType.dateUsShort, 
+    filterable: true, 
+    filter: { type: FilterType.compoundDate }
+  }
+];
+
+// you also need to enable the filters in the Grid Options
+this.gridOptions = {
+   enableFiltering: true
+};
+```
+#### Dealing with different input/ouput dates (example: UTC)
+What if your date input (from your dataset) has a different output on the screen (UI)? 
+In that case, you will most probably have a Formatter and type representing the input type, we also provided an `outputType` that can be used to deal with that case. 
+
+For example, we an input date in UTC format and we want to display a Date ISO format to the screen (UI) and the date picker. 
+
+```javascript 
+// define you columns, in this demo Effort Driven will use a Select Filter
+this.columnDefinitions = [      
+  { id: 'title', name: 'Title', field: 'title' },
+  { id: 'description', name: 'Description', field: 'description', filterable: true },
+  { id: 'utcDate', name: 'UTC Date', field: 'utcDate', 
+    type: FieldType.dateUtc, 
+    formatter: Formatters.dateTimeIso,     
+    outputType: FieldType.dateTimeIso, 
+    filterable: true, filter: { type: FilterType.compoundDate } 
+  }
+];
+
+// you also need to enable the filters in the Grid Options
+this.gridOptions = {
+   enableFiltering: true
+};
+```
+
+#### Date and Time
+The date picker will automatically detect if the `type` or `outputType` has time inside, if it does then it will add a time picker at the bottom of the date picker. 
+
+For example, if we have an input date in UTC format and we want to display a Date ISO format with time to the screen (UI) and the date picker. 
+
+```javascript 
+// define you columns, in this demo Effort Driven will use a Select Filter
+this.columnDefinitions = [      
+  { id: 'title', name: 'Title', field: 'title' },
+  { id: 'description', name: 'Description', field: 'description', filterable: true },
+  { id: 'utcDate', name: 'UTC Date', field: 'utcDate', 
+    type: FieldType.dateUtc, 
+    formatter: Formatters.dateTimeIsoAmPm, 
+    outputType: FieldType.dateTimeIsoAmPm, 
+    filterable: true, filter: { type: FilterType.compoundDate } 
+  }
+];
+
+// you also need to enable the filters in the Grid Options
+this.gridOptions = {
+   enableFiltering: true
+};
+```
