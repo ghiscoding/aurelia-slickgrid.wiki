@@ -46,9 +46,9 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
   "main": "jquery.event.drag-2.3.0"
 },
 {
-  "name": "jquery-ui",
-  "path": "../node_modules/slickgrid/lib",
-  "main": "jquery-ui-1.11.3.min"
+   "name": "jquery-ui-dist",
+   "path": "../node_modules/jquery-ui-dist",
+   "main": "jquery-ui"
 },
 {
   "name": "slickgrid",
@@ -57,7 +57,7 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
   "deps": [
     "jquery",
     "jquery-event",
-    "jquery-ui"
+    "jquery-ui-dist"
   ]
 }
 ```
