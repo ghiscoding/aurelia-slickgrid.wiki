@@ -10,7 +10,7 @@ There are 2 types of compound filters available
 2. `FilterType.compoundDate` adds an Operator combine to a Date Picker (flatpickr).
 
 ### SASS Styling
-You can change the `$flatpickr-bgcolor` and any of the `$compound-filter-X` SASS [variables](https://github.com/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/styles/_variables.scss#L125) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](https://github.com/ghiscoding/Angular-Slickgrid/wiki/Styling)
+You can change the `$flatpickr-bgcolor` and any of the `$compound-filter-X` SASS [variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss#L126) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Styling)
 
 ### How to use CompoundInput Filter
 Simply set the flag `filterable` to True and use the filter type `FilterType.compoundInput`. Here is an example with a full column definition: 
