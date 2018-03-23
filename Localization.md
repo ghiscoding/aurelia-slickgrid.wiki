@@ -136,7 +136,7 @@ this.columnDefinitions = [
     ];
 ```
 
-#### Passing `i18n` in the Grid Options for Formatter or Editors
+#### Passing `i18n` in the Grid Options for Formatter
 The best and quick way to pass the `i18n` service is to pass it through the generic `params` grid option. However make sure that you use the following structure: `params: { i18n: this.i18n } `. 
 ```javascript
 this.gridOptions = {
