@@ -14,8 +14,11 @@ The Grid Menu comes, by default, with a `Column Picker`. This brings an easy way
 ### Custom Commands
 The Grid Menu also comes, by default, with a list of custom commands
 - Clear all Filters (you can hide it with `showClearAllFiltersCommand: false`)
+- Clear all Sorting (you can hide it with `showClearAllSortingCommand: false`)
 - Toggle the Filter Row (you can hide it with `showToggleFilterCommand: false`)
-- _Export to CSV_ (**not yet... but soon**)
+- _Export to CSV_ (you can hide it with `showExportCsvCommand: false`)
+- _Export to Text Delimited (you can hide it with `showExportTextDelimitedCommand: false`)
+- _Refresh Dataset_, only shown when using Backend Service API (you can hide it with `showRefreshDatasetCommand: false`)
 
 This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `customItems` and define `onGridMenuCommand` callback) in your Grid Options. For example, `Aurelia-Slickgrid` is configured by default with these settings (you can overwrite any one of them): 
 ```javascript
@@ -61,6 +64,17 @@ There are 3 callback hooks which are accessible in the Grid Options
 - onGridMenuClose
 
 For more info on all the available properties of the custom commands, you can read refer to the doc written in the Grid Menu [implementation](https://github.com/6pac/SlickGrid/blob/master/controls/slick.gridmenu.js) itself.
+
+### How to change an icon of all default commands?
+You can change any of the default command icon(s) by changing the `icon[X-command]`, for example
+```javascript
+this.gridOptions = {
+   enableGridMenu: true,
+   gridMenu: {
+     iconClearAllFiltersCommand: 'fa fa-filter text-primary'
+   },
+};
+```
 
 ### How to Disable the Grid Menu?
 You can disable the Grid Menu, by calling `enableGridMenu: false` from the Grid Options.
