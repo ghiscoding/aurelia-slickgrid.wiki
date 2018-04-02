@@ -66,12 +66,17 @@ There are 3 callback hooks which are accessible in the Grid Options
 For more info on all the available properties of the custom commands, you can read refer to the doc written in the Grid Menu [implementation](https://github.com/6pac/SlickGrid/blob/master/controls/slick.gridmenu.js) itself.
 
 ### How to change an icon of all default commands?
-You can change any of the default command icon(s) by changing the `icon[X-command]`, for example
+You can change any of the default command icon(s) by changing the `icon[X-command]`, for example, see below for the defaults.
 ```javascript
 this.gridOptions = {
    enableGridMenu: true,
    gridMenu: {
-     iconClearAllFiltersCommand: 'fa fa-filter text-primary'
+     iconClearAllFiltersCommand: 'fa fa-filter text-danger'
+     iconClearAllSortingCommand: 'fa fa-unsorted text-danger',
+     iconExportCsvCommand: 'fa fa-download',
+     iconExportTextDelimitedCommand: 'fa fa-download',
+     iconRefreshDatasetCommand: 'fa fa-refresh',
+     iconToggleFilterCommand: 'fa fa-random',
    },
 };
 ```
