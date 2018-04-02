@@ -59,9 +59,9 @@ this.gridOptions = {
 ```
 #### Callback Hooks
 There are 3 callback hooks which are accessible in the Grid Options
-- onGridMenuBeforeShow
-- onGridMenuCommand
-- onGridMenuClose
+- `onGridMenuBeforeShow`
+- `onGridMenuCommand`
+- `onGridMenuClose`
 
 For more info on all the available properties of the custom commands, you can read refer to the doc written in the Grid Menu [implementation](https://github.com/6pac/SlickGrid/blob/master/controls/slick.gridmenu.js) itself.
 
