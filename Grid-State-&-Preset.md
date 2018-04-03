@@ -21,7 +21,7 @@ Presets can be used to preset a grid with certain `Filters` / `Sorters` / `Pagin
 So basically, the idea is to save the `Grid State` in Local Storage (or DB) before the grid gets destroyed and once we come back to that same page we can preset the grid with the exact same state as it was before leaving the page (just like if we were doing a forward/back button with browser history).
 
 **Note**
-It currently does not hold the `columns` (order position with show/hide flags), but there are a plan to also add them in the future. If you wish to help and/or contribute, please reach out by opening a new issue. 
+It currently does not hold the `columns` (order position with show/hide flags), but there are plans to also add them in the future. If you wish to help and/or contribute, please reach out by opening a new issue. 
 
 ## Grid State
 You can get the `Grid State` at any point in time. However if you wish to save the grid state before leaving the page and store that in Local Storage, then the best way is to use the `detached()` of your ViewModel.
