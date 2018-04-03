@@ -91,6 +91,15 @@ We can also pass prefix and/or suffix to each `groupTotalsFormatter` by adding t
 
 **Note** prefix/suffix are concatenated without spaces, if you require a space then make sure to add it in accordingly.
 
+##### ViewModel
+```javascript
+{
+  id: 'cost', name: 'Cost', field: 'cost',
+  groupTotalsFormatter: GroupTotalFormatters.sumTotalsDollar,
+  params: { groupFormatterPrefix: '<b>Total</b>: ', groupFormatterSuffix: ' USD' }
+}
+```
+
 ### Custom groupFormatter
 You can also create a custom 
 
@@ -111,15 +120,6 @@ sumTotalsFormatter(totals, columnDef) {
     return 'total: ' + ((Math.round(parseFloat(val) * 100) / 100));
   }
   return '';
-}
-```
-
-##### ViewModel
-```javascript
-{
-  id: 'cost', name: 'Cost', field: 'cost',
-  groupTotalsFormatter: GroupTotalFormatters.sumTotalsDollar,
-  params: { groupFormatterPrefix: '<b>Total</b>: ', groupFormatterSuffix: ' USD' }
 }
 ```
 
