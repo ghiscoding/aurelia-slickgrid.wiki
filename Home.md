@@ -1,5 +1,3 @@
-Welcome to the Aurelia-Slickgrid wiki!
-
 # Aurelia-Slickgrid
 One of the best javascript datagrid [SlickGrid](https://github.com/mleibman/SlickGrid) which was originally developed by @mleibman is now available to Aurelia. I have tried and used a few datagrids and SlickGrid beats most of them in terms of functionalities and performance (it can easily deal with even a million row).
 
