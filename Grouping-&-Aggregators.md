@@ -191,7 +191,7 @@ $icon-group-width:                      14px;
 
 /* Grouping Totals Formatter */
 $group-totals-formatter-color:          gray;
-$group-totals-formatter-bgcolor:        #fff;
+$group-totals-formatter-bgcolor:        #ffffff;
 $group-totals-formatter-font-size:      14px;
 ```
 
