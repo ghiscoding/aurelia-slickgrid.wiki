@@ -1,6 +1,6 @@
 #### index
-- [Description]()
 - [Demo](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#demo)
+- [Description](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#description)
 - [Setup](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#setup)
 
 ## Demo
