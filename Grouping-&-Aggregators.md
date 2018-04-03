@@ -104,8 +104,8 @@ We can also pass prefix and/or suffix to each `groupTotalsFormatter` by adding t
 }
 ```
 
-### Custom groupFormatter
-You can also create a custom 
+### Custom `groupTotalsFormatter`
+You can also create a custom `groupTotalsFormatter` similarly to a Formatter, just a create a function that will return a string, for example:
 
 ##### ViewModel
 ```javascript
@@ -125,6 +125,34 @@ sumTotalsFormatter(totals, columnDef) {
   }
   return '';
 }
+```
+
+### Set a Grouping 
+Once you have added a `groupTotalsFormatter` and defined which aggregate you want to use, you will want to create a grouping function. If we take again our example of a grid with multiple task and we want to group our task by duration and calculate the duration average and the cost total sum, we can write the following function
+
+##### ViewModel
+```javascript
+groupByDuration() {
+    this.dataviewObj.setGrouping({
+      getter: 'duration',  // the column `field` to group by
+      formatter: (g) => {
+        // (required) what will be displayed on top of each group
+        return `Duration:  ${g.value} <span style="color:green">(${g.count} items)</span>`;
+      },
+      comparer: (a, b) => {
+        // (optional) comparer is helpful to sort the grouped data
+        // code below will sort the grouped value in ascending order
+        return Sorters.numeric(a.value, b.value, SortDirectionNumber.asc);
+      },
+      aggregators: [
+        // (required), what aggregators (accumulator) to use and on which field to do so
+        new Aggregators.Avg('percentComplete'),
+        new Aggregators.Sum('cost')
+      ],
+      aggregateCollapsed: false,  // (optional), do we want our aggregator to be collapsed?
+      lazyTotalsCalculation: true // (optional), do we want to lazily calculate the totals? True is commonly used
+    });
+  }
 ```
 
 ### Clear Grouping / Collapse All / Expand All
