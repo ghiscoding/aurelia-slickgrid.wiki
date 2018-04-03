@@ -17,7 +17,8 @@ These 2 steps go hands in hands, a `groupTotalsFormatter` would have nothing to 
 
 ### Setup
 One of the very first thing that you need to do is to provide the `SlickGrid DataView` object to your `ViewModel`. The `DataView` is where we will define all of our Grouping. There are multiple ways to provide the `DataView` (for more info, see [Grid & DataView Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)), we will go with the easiest way, which is to use the delegate binding of `sg-on-dataview-created`:
-#### View
+
+##### View
 ```html
 <aurelia-slickgrid 
    grid-id="grid1" 
@@ -26,7 +27,7 @@ One of the very first thing that you need to do is to provide the `SlickGrid Dat
    sg-on-dataview-created.delegate="onDataviewCreated($event.detail)">
 </aurelia-slickgrid>
 ```
-#### ViewModel
+##### ViewModel
 
 ```javascript
 
@@ -53,6 +54,7 @@ The available built-in `Aggregators` are
 
 ### Group Totals Formatter
 When defining your column definitions, you will need to decide which of the column will have an aggregate. Once that decision is made, you will add a `groupTotalsFormatter` to that column definition in question (a Formatter for the group total). For example, let say that we have a cost and we want a total sum grouped by a duration, the code would look like this:
+
 ```javascript
 export class Example {
   this.columnDefinitions = [
