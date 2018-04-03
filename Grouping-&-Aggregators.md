@@ -6,6 +6,14 @@
 ### Description
 Fully dynamic and interactive multi-level grouping with filtering and aggregates that is achieved with the help of the `DataView` object in `SlickGrid`. Each grouping level can have its own aggregates (over child rows, child groups, or all descendant rows). An aggregate can be seen as sub-totals, totals, average, ... or any defined group(s).
 
+How does it work in `SlickGrid`? 
+The important thing to understand while working with `SlickGrid` is that Grouping requires you to provide 2 things, if you omit 1 of them, it will simply not work. The 2 things are
+1. You will need to define which type of aggregate (accumulator) you want to use
+   - Aurelia-Slickgrid provides the following built-in `Aggregators`: `Avg`, `Min`, `Max`, `Sum`
+2. You need to add a `groupTotalsFormatter` on the column definition you want it to be calculated
+   - this is very similar to a Formatter, except that they are designed to show aggregate results, e.g:: `Total: 142.50$`
+These 2 steps go hands in hands, a `groupTotalsFormatter` would have nothing to show if it does not have an `Aggregator`.
+
 ### Group Totals Formatter
 The first thing you will need is to create your column definitions and decide which of the column will have an aggregate. Once that decision is made, you will add a `groupTotalsFormatter` to that column definition in question. For example, let say that we have a cost and we want a total sum grouped by a duration, the code would look like this:
 ```javascript
