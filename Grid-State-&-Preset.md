@@ -4,7 +4,7 @@
 - [Grid Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-presets)
 - [Grid State Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-state-events)
 
-## Demo
+### Demo
 Look at your developer console before leaving the page
 #### Regular grid
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
@@ -12,7 +12,7 @@ Look at your developer console before leaving the page
 #### with Backend Service
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example6.ts)
 
-## Descriptions
+### Descriptions
 #### Grid State
 The `Grid State` are what we defined as the currently used `Filters` / `Sorters` / `Pagination` of the actual grid (pagination is only returned when used in combo with the Backend Service API). 
 #### Presets
