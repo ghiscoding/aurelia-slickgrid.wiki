@@ -55,6 +55,7 @@ The available built-in `Aggregators` are
 ### Group Totals Formatter
 When defining your column definitions, you will need to decide which of the column will have an aggregate. Once that decision is made, you will add a `groupTotalsFormatter` to that column definition in question (a Formatter for the group total). For example, let say that we have a cost and we want a total sum grouped by a duration, the code would look like this:
 
+##### ViewModel
 ```javascript
 export class Example {
   this.columnDefinitions = [
@@ -93,7 +94,7 @@ We can also pass prefix and/or suffix to each `groupTotalsFormatter` by adding t
 ### Custom groupFormatter
 You can also create a custom 
 
-#### ViewModel
+##### ViewModel
 ```javascript
 defineGrid() {
   this.columnDefinitions = [
@@ -113,7 +114,7 @@ sumTotalsFormatter(totals, columnDef) {
 }
 ```
 
-#### ViewModel
+##### ViewModel
 ```javascript
 {
   id: 'cost', name: 'Cost', field: 'cost',
@@ -125,7 +126,7 @@ sumTotalsFormatter(totals, columnDef) {
 ### Clear Grouping / Collapse All / Expand All
 To "Clear all Grouping", "Collapse all Groups" and "Expand all Groups", we can simply call the associated `DataView` function, like so:
 
-#### ViewModel
+##### ViewModel
 ```javascript
   clearGrouping() {
     this.dataviewObj.setGrouping([]);
