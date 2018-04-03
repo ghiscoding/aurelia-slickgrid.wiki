@@ -52,12 +52,11 @@ This is a work in progress, but so far here are some of the features that `aurel
     - even server side data is saved back into a SlickGrid DataView to use these functionalities (e.g grouping)
   - All the [SlickGrid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) are supported, see the [Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 - Localization support with [Aurelia i18n](http://aurelia.io/docs/plugins/i18n), please read the [Wiki - Localization](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization)
-
-## Missing features (planned items)
-The following are SlickGrid features which are not yet included in this library
 - Export to CSV
-- Reload a grid with certain preset (could be filters or sorts that we want to reload)
+- Reload a grid with certain preset, that is Filters/Orders/Pagination (for more info, see [Grid State & Preset](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset))
 - Grouping
 
-**NOTE** 
-What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid`? Fear not and directly use the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
+## Missing features
+What if `Angular-Slickgrid` is missing feature(s) versus the original `SlickGrid`?
+
+Fear not and simply use directly the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
