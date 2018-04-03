@@ -100,6 +100,30 @@ exportToFile(type = 'csv') {
 }
 ```
 
+### Event Aggregators
+We added some Event Aggregators that could be helpful when starting an export to file. For example, user might want to display a spinner while exporting, to cover exactly, we added the following events: 
+- `asg:onBeforeExportToFile`
+- `asg:onAfterExportToFile`
+
+#### ViewModel
+```javascript
+export class Example13 {
+  subOnBeforeExport: Subscription;
+  subOnAfterExport: Subscription;
+
+  constructor(private ea: EventAggregator) {}
+
+  attached() {
+    this.subOnBeforeExport = this.ea.subscribe('asg:onBeforeExportToFile', () => this.processing = true);
+    this.subOnAfterExport = this.ea.subscribe('asg:onAfterExportToFile', () => this.processing = false);
+  }
+
+  detached() {
+    this.subOnAfterExport.dispose();
+    this.subOnBeforeExport.dispose();
+  }
+```
+
 ### UI Sample
 The Export to File handles all characters well, from Latin, to Unicode, to even Unicorn emoji, it all works with all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to other versions apart from that). Here's a demo 
 ![export-to-file](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)
