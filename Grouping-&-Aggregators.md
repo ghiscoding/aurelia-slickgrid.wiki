@@ -176,3 +176,23 @@ To "Clear all Grouping", "Collapse all Groups" and "Expand all Groups", we can s
     this.dataviewObj.expandAllGroups();
   }
 ```
+
+### Styling (change icons)
+The current icons are Font Awesome chevron (right/down), however if you wish to use +/- icons. You can simply update the SASS variables to use whichever icons (or even Font Family icon) you desire. The SASS variables you can change are
+```css
+$icon-group-color:                      $primary-color;
+$icon-group-expanded:                   "\f107";
+$icon-group-collapsed:                  "\f105";
+$icon-group-font-size:                  ($icon-font-size + 2px);
+$icon-group-font-weight:                bold;
+$icon-group-margin-right:               2px;
+$icon-group-height:                     20px;
+$icon-group-width:                      14px;
+
+/* Grouping Totals Formatter */
+$group-totals-formatter-color:          gray;
+$group-totals-formatter-bgcolor:        #fff;
+$group-totals-formatter-font-size:      14px;
+```
+
+For more info on SASS, please review [SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling),
