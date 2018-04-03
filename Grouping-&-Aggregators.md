@@ -7,6 +7,7 @@
 - [Custom GroupTotalsFormatter](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#custom-grouptotalsformatter)
 - [Set a Grouping](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#set-a-grouping)
 - [Clear Grouping / Collapse All / Expand All](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#clear-grouping--collapse-all--expand-all)
+- [Styling - Change Icons](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#styling-change-icons)
 
 ## Demo
 [Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/example13) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example13.ts)
