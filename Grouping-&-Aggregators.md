@@ -40,36 +40,39 @@ export class Example {
   }
 ```
 
-### Group Totals Formatter
-The first thing you will need is to create your column definitions and decide which of the column will have an aggregate. Once that decision is made, you will add a `groupTotalsFormatter` to that column definition in question. For example, let say that we have a cost and we want a total sum grouped by a duration, the code would look like this:
+### Aggregators
+The `Aggregators` is basically the accumulator, the logic that will do the sum (or any other aggregate we defined). We simply need to instantiate the `Aggregator` by passing the column definition `field` that will be used to accumulate. For example, if we have a column definition of Cost and we want to calculate it's sum, we can call the `Aggregator` as follow
 ```javascript
-this.columnDefinitions = [
+new Aggregators.Sum('cost')
+```
+The available built-in `Aggregators` are
+- `Aggregators.Avg` (calculate the Average of a group)
+- `Aggregators.Min` (returns the Minimum value of a group)
+- `Aggregators.Max` (returns the Maximum value of a group)
+- `Aggregators.Sum` (calculate the Sum of a group)
+
+### Group Totals Formatter
+When defining your column definitions, you will need to decide which of the column will have an aggregate. Once that decision is made, you will add a `groupTotalsFormatter` to that column definition in question (a Formatter for the group total). For example, let say that we have a cost and we want a total sum grouped by a duration, the code would look like this:
+```javascript
+export class Example {
+  this.columnDefinitions = [
       {
-        id: 'title', name: 'Title', field: 'title',
-        width: 50,
-        minWidth: 50,
-        cssClass: 'cell-title',
-        sortable: true
+        id: 'title', name: 'Title', field: 'title'
       },
       {
         id: 'duration', name: 'Duration', field: 'duration',
-        minWidth: 50, width: 60,
-        sortable: true,
         type: FieldType.number,
         groupTotalsFormatter: GroupTotalFormatters.sumTotals,
         params: { groupFormatterPrefix: 'Total: ' }
       },
       {
         id: 'cost', name: 'Cost', field: 'cost',
-        minWidth: 70,
-        width: 100,
-        sortable: true,
         exportWithFormatter: true,    // for a Dollar Formatter, we also want it to be displayed in the export to file
         formatter: Formatters.dollar,
         groupTotalsFormatter: GroupTotalFormatters.sumTotalsDollar,
         params: { groupFormatterPrefix: '<b>Total</b>: ' /*, groupFormatterSuffix: ' USD'*/ }
       }
-    ];
+  ];
 
     this.gridOptions = {
       enableGrouping: true,        // don't forget to enable the grouping
@@ -77,12 +80,36 @@ this.columnDefinitions = [
         sanitizeDataExport: true   // you can also sanitize the exported data (it will remove any HTML tags)
       }
     };
+}
 ```
 
 #### Prefix/Suffix to a `groupTotalsFormatter`
 We can also pass prefix and/or suffix to each `groupTotalsFormatter` by adding them to the `params` object. Also note that you can also type HTML to be interpreted. For example, let say we would like `Total:` to show as bold and a suffix of 'USD' , you can write it this way:
 
 **Note** prefix/suffix are concatenated without spaces, if you require a space then make sure to add it in accordingly.
+
+### Custom groupFormatter
+You can also create a custom 
+
+#### ViewModel
+```javascript
+defineGrid() {
+  this.columnDefinitions = [
+      {
+        id: 'cost', name: 'Cost', field: 'cost',
+        groupTotalsFormatter: this.sumTotalsFormatter
+      }
+  ];
+}
+
+sumTotalsFormatter(totals, columnDef) {
+  const val = totals.sum && totals.sum[columnDef.field];
+  if (val != null) {
+    return 'total: ' + ((Math.round(parseFloat(val) * 100) / 100));
+  }
+  return '';
+}
+```
 
 #### ViewModel
 ```javascript
