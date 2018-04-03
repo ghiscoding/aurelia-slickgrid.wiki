@@ -195,4 +195,4 @@ $group-totals-formatter-bgcolor:        white;
 $group-totals-formatter-font-size:      14px;
 ```
 
-For more info on SASS, please review [SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling),
+For more info on SASS styling and variables, please read the [Wiki - SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling),
