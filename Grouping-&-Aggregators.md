@@ -1,4 +1,7 @@
 #### index
+- [Description]()
+- [Demo]()
+- [Setup](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#setup)
 
 ## Demo
 [Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/example13) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example13.ts)
