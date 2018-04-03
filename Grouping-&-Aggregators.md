@@ -7,12 +7,38 @@
 Fully dynamic and interactive multi-level grouping with filtering and aggregates that is achieved with the help of the `DataView` object in `SlickGrid`. Each grouping level can have its own aggregates (over child rows, child groups, or all descendant rows). An aggregate can be seen as sub-totals, totals, average, ... or any defined group(s).
 
 How does it work in `SlickGrid`? 
-The important thing to understand while working with `SlickGrid` is that Grouping requires you to provide 2 things, if you omit 1 of them, it will simply not work. The 2 things are
+The important thing to understand while working with `SlickGrid` is that Grouping requires you to provide 2 things, if you omit 1 of them, it will simply not work. These 2 things are
 1. You will need to define which type of aggregate (accumulator) you want to use
    - Aurelia-Slickgrid provides the following built-in `Aggregators`: `Avg`, `Min`, `Max`, `Sum`
 2. You need to add a `groupTotalsFormatter` on the column definition you want it to be calculated
    - this is very similar to a Formatter, except that they are designed to show aggregate results, e.g:: `Total: 142.50$`
+
 These 2 steps go hands in hands, a `groupTotalsFormatter` would have nothing to show if it does not have an `Aggregator`.
+
+### Setup
+One of the very first thing that you need to do is to provide the `SlickGrid DataView` object to your `ViewModel`. The `DataView` is where we will define all of our Grouping. There are multiple ways to provide the `DataView` (for more info, see [Grid & DataView Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)), we will go with the easiest way, which is to use the delegate binding of `sg-on-dataview-created`:
+#### View
+```html
+<aurelia-slickgrid 
+   grid-id="grid1" 
+   column-definitions.bind="columnDefinitions" 
+   grid-options.bind="gridOptions" dataset.bind="dataset"
+   sg-on-dataview-created.delegate="onDataviewCreated($event.detail)">
+</aurelia-slickgrid>
+```
+#### ViewModel
+
+```javascript
+
+export class Example {
+  columnDefinitions: Column[];
+  gridOptions: GridOption;
+  dataviewObj: any;
+
+  onDataviewCreated(dataview) {
+    this.dataviewObj = dataview;
+  }
+```
 
 ### Group Totals Formatter
 The first thing you will need is to create your column definitions and decide which of the column will have an aggregate. Once that decision is made, you will add a `groupTotalsFormatter` to that column definition in question. For example, let say that we have a cost and we want a total sum grouped by a duration, the code would look like this:
@@ -57,6 +83,8 @@ this.columnDefinitions = [
 We can also pass prefix and/or suffix to each `groupTotalsFormatter` by adding them to the `params` object. Also note that you can also type HTML to be interpreted. For example, let say we would like `Total:` to show as bold and a suffix of 'USD' , you can write it this way:
 
 **Note** prefix/suffix are concatenated without spaces, if you require a space then make sure to add it in accordingly.
+
+#### ViewModel
 ```javascript
 {
   id: 'cost', name: 'Cost', field: 'cost',
@@ -65,4 +93,20 @@ We can also pass prefix and/or suffix to each `groupTotalsFormatter` by adding t
 }
 ```
 
+### Clear Grouping / Collapse All / Expand All
+To "Clear all Grouping", "Collapse all Groups" and "Expand all Groups", we can simply call the associated `DataView` function, like so:
+
 #### ViewModel
+```javascript
+  clearGrouping() {
+    this.dataviewObj.setGrouping([]);
+  }
+
+  collapseAllGroups() {
+    this.dataviewObj.collapseAllGroups();
+  }
+
+  expandAllGroups() {
+    this.dataviewObj.expandAllGroups();
+  }
+```
