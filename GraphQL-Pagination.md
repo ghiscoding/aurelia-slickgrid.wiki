@@ -15,9 +15,6 @@ For example
 ```javascript
   users (first:20, offset: 10) {
     totalCount
-    pageInfo {
-      hasNextPage
-    }
     nodes {
       name
       gender
