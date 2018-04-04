@@ -179,6 +179,37 @@ import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
 <link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
 ```
 
+### Collection FilterBy/SortBy
+You can also pre-sort or pre-filter the collection given to the multipleSelect/singleSelect Filters. Also note that if the `enableTranslateLabel` flag is set to `True`, it will use the translated value to filter or sort the collection. For example:
+```javascript
+// define you columns, in this demo Effort Driven will use a Select Filter
+this.columnDefinitions = [      
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
+    formatter: Formatters.checkmark, 
+    type: FieldType.boolean,
+    filterable: true,
+    filter: {
+       collection: [ 
+         { value: '', label: '' }, 
+         { value: true, label: 'true' }, 
+         { value: false, label: 'false' },
+         { value: undefined, label: 'undefined' }
+       ],
+       collectionFilterBy: {
+          property: 'effortDriven',
+          operator: OperatorType.equal, // defaults to equal when not provided
+          value: undefined
+       },
+       collectionSortBy: {
+          property: 'effortDriven',    // will sort by translated value since "enableTranslateLabel" is true
+          sortDesc: false,             // defaults to "false" when not provided
+          fieldType: FieldType.boolean // defaults to FieldType.string when not provided
+       }, 
+       type: FilterType.multipleSelect
+   }
+];
+```
+
 #### UI Sample
 ##### FilterType.multipleSelect
 ![Multiple-Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/multipleSelectFilter.png)
