@@ -6,6 +6,7 @@
 - [How to add Translation](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-add-translation)
 - [Custom Structure](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#custom-structure-keylabel-pair)
 - [Custom Structure with Translation](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#custom-structure-with-translation)
+- [Collection filterBy/sortBy](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-filterbysortby)
 - Installation 
   - [CLI](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli)
   - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
@@ -164,21 +165,6 @@ this.columnDefinitions = [
 ];
 ```
 
-### Installation 
-#### WebPack
-- modify your `main.ts` file to include the custom version of `multiple-select`
-```javascript
-import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
-import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
-```
-
-#### CLI
-- modify your `aurelia.json` file and import the necessary files, please review the [HOWTO - CLI](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#2-for-aurelia-cli-modify-the-aureliajson-file) for more info
-- modify your `index.html` file and include the proper styling for the custom version of `multiple-select`
-```html
-<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
-```
-
 ### Collection FilterBy/SortBy
 You can also pre-sort or pre-filter the collection given to the multipleSelect/singleSelect Filters. Also note that if the `enableTranslateLabel` flag is set to `True`, it will use the translated value to filter or sort the collection. For example:
 ```javascript
@@ -208,6 +194,21 @@ this.columnDefinitions = [
        type: FilterType.multipleSelect
    }
 ];
+```
+
+### Installation 
+#### WebPack
+- modify your `main.ts` file to include the custom version of `multiple-select`
+```javascript
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
+```
+
+#### CLI
+- modify your `aurelia.json` file and import the necessary files, please review the [HOWTO - CLI](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#2-for-aurelia-cli-modify-the-aureliajson-file) for more info
+- modify your `index.html` file and include the proper styling for the custom version of `multiple-select`
+```html
+<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
 ```
 
 #### UI Sample
