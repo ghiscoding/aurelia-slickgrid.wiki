@@ -28,6 +28,7 @@
     * [Add/Update/Highlight item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item)
     * [Export to File](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File)
     * [Grid State & Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset)
+    * [Grouping & Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators)
     * SlickGrid Controls
       * [Column Picker](/ghiscoding/aurelia-slickgrid/wiki/Column-Picker)
       * [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu)
