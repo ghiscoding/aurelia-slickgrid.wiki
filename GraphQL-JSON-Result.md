@@ -7,9 +7,6 @@ export interface GraphqlResult {
   data: {
     [datasetName: string]: {
       nodes: any[],
-      pageInfo: {
-        hasNextPage: boolean;
-      },
       totalCount: number
     }
   }
@@ -24,9 +21,6 @@ If we consider that we defined a grid of Users and we provided the `datasetName:
   "data": {
     "users": {
       "totalCount": 2,
-      "pageInfo": {
-        "hasNextPage": false
-      },
       "nodes": [
         {
           "id": 0,
