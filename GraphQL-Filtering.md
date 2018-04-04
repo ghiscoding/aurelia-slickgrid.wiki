@@ -20,9 +20,6 @@ For example, a filter that would search for a firstName that starts with "John"
 ```javascript
   users (first: 20, offset: 10, filterBy: [{field: firstName, operator: StartsWith, value: 'John'}]) {
     totalCount
-    pageInfo {
-      hasNextPage
-    }
     nodes {
       name
       firstName
@@ -67,9 +64,6 @@ export class Sample {
 {
   users(first: 20, offset: 0, orderBy: [{field: "billing.address.street", direction: ASC}]) {
     totalCount,
-    pageInfo {
-      hasNextPage
-    },
     nodes {
       name,
       company,
