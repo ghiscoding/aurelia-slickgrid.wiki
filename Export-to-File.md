@@ -102,7 +102,6 @@ exportToFile(type = 'csv') {
 ```
 
 ### Event Aggregators
-#### will be available in version `1.11.0`
 We added some Event Aggregators that could be helpful when starting an export to file. For example, user might want to display a spinner while exporting, to cover exactly, we added the following events: 
 - `asg:onBeforeExportToFile`
 - `asg:onAfterExportToFile`
