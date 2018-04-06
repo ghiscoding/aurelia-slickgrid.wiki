@@ -77,7 +77,7 @@ export class Example {
 ```javascript
 // the orderBy/filterBy fields will keep the dot notation while nodes are exploded
 {
-  users(first: 20, offset: 0, orderBy: [{field: "billing.address.street", direction: ASC}]) {
+  users(first: 20, offset: 0, filterBy: [{field: "billing.address.street", operator: EQ, value: "123 Queens Street"}]) {
     totalCount,
     nodes {
       name,
