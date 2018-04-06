@@ -1,3 +1,8 @@
+##### index
+- [filterBy](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Filtering#filterby)
+- [Complex Objects](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Filtering#complex-objects)
+
+### Introduction
 The implementation of a GraphQL Service requires a certain structure to follow for `Aurelia-Slickgrid` to work correctly (it will fail if your GraphQL Schema is any different than what is shown below).
 
 ### Implementation
@@ -39,13 +44,7 @@ import { GraphqlService } from 'aurelia-slickgrid';
 
 @autoinject()
 export class Sample {
-  constructor(private graphqlService: GraphqlService ) {
-    this.graphqlService.initOptions({
-      datasetName: 'users',
-      columnDefinitions: this.columnDefinitions,
-      keepArgumentFieldDoubleQuotes: true // FALSE by default
-    });
-  }
+  constructor(private graphqlService: GraphqlService ) {}
 
   prepareDatagrid(private graphqlService: GraphqlService ) {
     this.columnDefinitions = [
@@ -54,6 +53,18 @@ export class Sample {
       { id: 'billingStreet', name: 'Billing Address Street', field: 'billing.address.street', filterable: true, sortable: true },
       { id: 'billingZip', name: 'Billing Address Zip', field: 'billing.address.zip', filterable: true, sortable: true },
     ];
+
+    this.gridOptions = {
+      backendServiceApi: {
+        service: this.graphqlService,
+        process: (query) => this.userService.getAll<User[]>(query),
+        options: {
+          datasetName: 'users',
+          columnDefinitions: this.columnDefinitions,
+          keepArgumentFieldDoubleQuotes: true // FALSE by default
+        }
+      }
+    };
   }
 }
 
