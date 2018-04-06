@@ -43,7 +43,11 @@ import { autoinject } from 'aurelia-framework';
 import { GraphqlService } from 'aurelia-slickgrid';
 
 @autoinject()
-export class Sample {
+export class Example {
+  columnDefinitions: Column[];
+  gridOptions: GridOption;
+  dataset: any[];
+
   constructor(private graphqlService: GraphqlService ) {}
 
   prepareDatagrid(private graphqlService: GraphqlService ) {
