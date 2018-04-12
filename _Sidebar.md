@@ -26,6 +26,7 @@
 * Grid Functionalities
     * [On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
     * [Add/Update/Highlight item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item)
+    * [Excel Copy Buffer](/ghiscoding/aurelia-slickgrid/wiki/Excel-Copy-Buffer-Plugin)
     * [Export to File](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File)
     * [Grid State & Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset)
     * [Grouping & Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators)
