@@ -30,8 +30,14 @@ The `exportWithFormatter` can be used in 2 ways, on each column definition indep
 ##### `exportWithFormatter` through each Column Definition
 ```javascript
 this.columnDefinitions = [
-  { id: 'start', name: 'Start', field: 'start', formatter: Formatters.dateIso, exportWithFormatter: true },
-  { id: 'finish', name: 'Finish', field: 'finish', formatter: Formatters.dateIso, exportWithFormatter: true },
+  { id: 'start', name: 'Start', field: 'start', 
+    formatter: Formatters.dateIso, 
+    exportWithFormatter: true 
+  },
+  { id: 'finish', name: 'Finish', field: 'finish', 
+    formatter: Formatters.dateIso, 
+    exportWithFormatter: true 
+  },
 ];
 this.gridOptions = {
   enableExcelCopyBuffer: true,
