@@ -58,13 +58,14 @@ In some cases a Formatter can be formed of HTML and that will end up showing in 
 ##### `exportWithFormatter` through each Column Definition
 ```javascript
 this.columnDefinitions = [
-  { id: 'title', name: 'Title', field: 'id', formatter: Formatters.bold, sanitizeDataExport: true }
+  { id: 'title', name: 'Title', field: 'id', 
+    formatter: Formatters.bold,
+    exportWithFormatter: true, 
+    sanitizeDataExport: true 
+  }
 ];
 this.gridOptions = {
-  enableExcelCopyBuffer: true,
-  exportOptions: {
-    exportWithFormatter: true
-  },
+  enableExcelCopyBuffer: true
 };
 ```
 
