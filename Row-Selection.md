@@ -1,7 +1,7 @@
 #### index
 - [Single Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#single-row-selection)
 - [Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#multiple-row-selections)
-- [Change Dynamically Single/Multiple Selections]()
+- [Change Dynamically Single/Multiple Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#changing-dynamically-from-single-to-multiple-selections-and-vice-versa)
 - [Mixing Single & Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#mixing-single--multiple-row-selections)
 
 ### Description
