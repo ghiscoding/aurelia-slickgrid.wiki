@@ -53,12 +53,7 @@ It's preferable to use the `with delegate`, but if you really wish, you can also
 this.gridOptions = {
   enableAutoResize: true,
   enableCellNavigation: true,
-  enableRowSelection: true,
-  rowSelectionOptions: {
-    // True (Single Selection), False (Multiple Selections)
-    // Default to True when no "rowSelectionOptions" provided
-    selectActiveRow: false
-  },
+  enableRowSelection: true
 }
 
 gridObjChanged(grid) {
