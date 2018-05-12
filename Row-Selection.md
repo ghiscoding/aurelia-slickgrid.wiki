@@ -28,6 +28,23 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
 #### ViewModel
 ```javascript
 export class Example1 {
+  defineGrid() {
+    // define columns 
+    ...
+  
+    // grid options
+    this.gridOptions = {
+      enableAutoResize: true,
+      enableCellNavigation: true,
+      enableRowSelection: true
+      rowSelectionOptions: {
+        // True (Single Selection), False (Multiple Selections)
+        // Default to True when no "rowSelectionOptions" provided
+        selectActiveRow: false
+      },
+    }
+  }
+
   handleRowSelection(event, args) {
     console.log(event, args);
   }
@@ -42,6 +59,11 @@ this.gridOptions = {
   enableAutoResize: true,
   enableCellNavigation: true,
   enableRowSelection: true
+  rowSelectionOptions: {
+    // True (Single Selection), False (Multiple Selections)
+    // Default to True when no "rowSelectionOptions" provided
+    selectActiveRow: false
+  },
 }
 
 gridObjChanged(grid) {
@@ -74,6 +96,23 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
 #### ViewModel
 ```javascript
 export class Example1 {
+  defineGrid() {
+    // define columns 
+    ...
+  
+    // grid options
+    this.gridOptions = {
+      enableAutoResize: true,
+      enableCellNavigation: true,
+      enableRowSelection: true
+      rowSelectionOptions: {
+        // True (Single Selection), False (Multiple Selections)
+        // Default to True when no "rowSelectionOptions" provided
+        selectActiveRow: false
+      },
+    }
+  }
+
   handleRowSelection(event, args) {
     console.log(event, args);
   }
@@ -86,9 +125,14 @@ It's preferable to use the `with delegate`, but if you really wish, you can also
 ```javascript
 this.gridOptions = {
   enableAutoResize: true,
-  enableCellNavigation: false,
+  enableCellNavigation: true,
   enableCheckboxSelector: true,
-  enableRowSelection: true
+  enableRowSelection: true,
+  rowSelectionOptions: {
+    // True (Single Selection), False (Multiple Selections)
+    // Default to True when no "rowSelectionOptions" provided
+    selectActiveRow: false
+  },
 }
 
 gridObjChanged(grid) {
