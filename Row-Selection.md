@@ -99,7 +99,6 @@ export class Example1 {
       enableRowSelection: true,
       rowSelectionOptions: {
         // True (Single Selection), False (Multiple Selections)
-        // Default to True when no "rowSelectionOptions" provided
         selectActiveRow: false
       },
     }
@@ -122,7 +121,6 @@ this.gridOptions = {
   enableRowSelection: true,
   rowSelectionOptions: {
     // True (Single Selection), False (Multiple Selections)
-    // Default to True when no "rowSelectionOptions" provided
     selectActiveRow: false
   },
 }
