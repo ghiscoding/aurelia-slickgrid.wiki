@@ -77,3 +77,14 @@ this.gridOptions = {
    enableHeaderMenu: false
 };
 ```
+
+### How to Exclude Header Menu from a Particular Column?
+You can exclude a column from getting a Header Menu by calling `excludeFromHeaderMenu` in your Column Definition. For example, we don't need it on a column that has an edit icon:
+
+```javascript
+this.columnDefinitions = [
+  { id: 'edit', formatter: Formatters.editIcon, excludeFromHeaderMenu: true, excludeFromExport: true },
+  { id: 'title', name: 'Title', field: 'title', sortable: true },
+  { id: 'duration', name: 'Duration (days)', field: 'duration', sortable: true },
+];
+```
