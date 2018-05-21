@@ -166,7 +166,14 @@ this.columnDefinitions = [
 ```
 
 ### Collection FilterBy/SortBy
-You can also pre-sort or pre-filter the collection given to the multipleSelect/singleSelect Filters. Also note that if the `enableTranslateLabel` flag is set to `True`, it will use the translated value to filter or sort the collection. For example:
+You can also pre-sort or pre-filter the collection given to the multipleSelect/singleSelect Filters. Also note that if the `enableTranslateLabel` flag is set to `True`, it will use the translated value to filter or sort the collection. The supported filters are 
+1. `equal`: filters the collection for only the value provided in `collectionFilterBy.value`
+2. `notEqual`: filters the collection for every value **EXCEPT** the value provided in `collectionFilterBy.value`
+3. `in`: supports `collectionFilterBy.property` as a nested array, and if the `collectionFilterBy.value` exists in the nested array, the parent item will remain in the collection (**NOT** be filtered from the collection). For example: `columnDef.params.collection: [{ foo: ['bar'] }, { foo: ['foo'] }]`, `collectionFilterBy.property: 'foo'`, `collectionFilterBy.value: 'bar'` will return the first item in the collection only
+4. `notIn`:opposite of `in`
+5. `contains`: assumes the `collectionFilterBy.value` is an array and will check if any of those values exists in the `collectionFilterBy.property`. For example: `collection: [{ foo: 'bar' }, { foo: 'foo' }]`, `collectionFilterBy.property: 'foo'`, `collectionFilterBy.value: [ 'bar', 'foo' ]` will return bot items
+
+Full example:
 ```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
 this.columnDefinitions = [      
@@ -183,7 +190,7 @@ this.columnDefinitions = [
        ],
        collectionFilterBy: {
           property: 'effortDriven',
-          operator: OperatorType.equal, // defaults to equal when not provided
+          operator: OperatorType.notEqual,
           value: undefined
        },
        collectionSortBy: {
