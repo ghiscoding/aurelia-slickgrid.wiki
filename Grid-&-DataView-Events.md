@@ -46,8 +46,8 @@ Bind `dataview.bind` and `grid.bind`
   gridId="grid2" 
   dataview.bind="dataviewObj" 
   grid.bind="gridObj"
-  columnDefinitions.bind="columnDefinitions" 
-  gridOptions.bind="gridOptions" 
+  column-definitions.bind="columnDefinitions" 
+  grid-options.bind="gridOptions" 
   dataset.bind="dataset">
 </aurelia-slickgrid>
 ```
