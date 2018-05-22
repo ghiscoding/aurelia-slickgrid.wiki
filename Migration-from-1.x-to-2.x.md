@@ -92,3 +92,6 @@ this.columnDefinitions = [
   }
 ];
 ```
+
+#### BackendService `initOptions` removed 
+This `initOptions` function that was available in the `BackendService` is now removed and should be replaced by the `init` function.
