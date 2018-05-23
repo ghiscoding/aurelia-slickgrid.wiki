@@ -66,23 +66,7 @@ this.gridOptions = {
 
 #### SingleSelect & MultipleSelect Filters, `selectOptions` removed
 This was already renamed long time ago but was still available. It is now removed, if you have any references simply change `selectOptions` to `collection`
-##### Before
-```javascript
-// column definitions
-this.columnDefinitions = [
-  { 
-     id: 'isActive', name: 'Is Active', field: 'isActive', 
-     type: FieldType.boolean,
-     filterable: true,
-     filter: {
-       selectOptions: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
-       type: FilterType.multipleSelect,
-       searchTerms: [], // default selection
-     }
-  }
-];
-```
-##### After
+
 ```diff
 // column definitions
 this.columnDefinitions = [
