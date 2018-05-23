@@ -33,22 +33,6 @@ Migration Changes Guide from version `1.x` to `2.x`
    - `onSortChanged` was renamed to `processOnSortChanged`
 
 ##### Backend Service API - service with `new` 
-###### Before
-```javascript
-export class MyGrid {
-  constructor(private graphqlService: GraphqlService, private i18n: I18N) {
-  }
-    this.gridOptions = {
-      backendServiceApi: {
-        service: this.graphqlService,
-        preProcess: () => this.displaySpinner(true),
-        process: (query) => this.getCustomerApiCall(query),
-        postProcess: (result: GraphqlResult) => this.displaySpinner(false)
-      }
-    };
-```
-###### After
-
 ```diff
 export class MyGrid {
 -  constructor(private graphqlService: GraphqlService, private i18n: I18N) {
@@ -71,13 +55,6 @@ export class MyGrid {
 ##### `exportWithFormatter` flag 
 
 Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property
-###### Before
-```javascript
-this.gridOptions = {
-  exportWithFormatter: true
-};
-```
-###### After
 ```diff
 this.gridOptions = {
 -  exportWithFormatter: true
