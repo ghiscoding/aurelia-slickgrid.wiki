@@ -31,7 +31,7 @@ Migration Changes Guide from version `1.x` to `2.x`
    - `onFilterChanged` was renamed to `processOnFilterChanged`
    - `onPaginationChanged` was renamed to `processOnPaginationChanged`
    - `onSortChanged` was renamed to `processOnSortChanged`
-- `BackendService` method `initOptions` removed and replaced by `init` which has a different argument signature
+- `BackendService` method `initOptions` got removed and replaced by `init` which has a different argument signature
 
 ##### Backend Service API - service with `new` 
 ```diff
