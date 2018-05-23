@@ -2,7 +2,7 @@ Migration Changes Guide from version `1.x` to `2.x`
 
 #### Services
 - Aurelia-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Aurelia Grid Instance that can be obtained by the `onAureliaGridCreated` Event Aggregator (or Event Dispatch)
-   - **not finalized**, we will see when we get there (discussion is all in #36)
+   - **not finalized**, we will see when we get there (discussion is all in #36 )
 - `GridExtraService` got renamed to `GridService`
 - `GroupingAndColspanService` got renamed to `GroupingService`
 - `ControlAndPluginService` got renamed to `PluginService`
