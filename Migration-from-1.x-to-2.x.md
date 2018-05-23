@@ -12,7 +12,14 @@ Migration Changes Guide from version `1.x` to `2.x`
 #### Column Definitions
 
 #### Grid Options
-
+- For consistencies, all Grid Menu `showX` flags were all renamed to `hideX` to align with SlickGrid `hideX` (prior to this change, we had both types which was confusing)
+  - Since they are the inverse, please do not forget to inverse your `boolean` value
+  - `showClearAllFiltersCommand` renamed to `hideClearAllFiltersCommand`
+  - `showClearAllSortingCommand` renamed to `hideClearAllSortingCommand`
+  - `showExportCsvCommand` renamed to `hideExportCsvCommand`
+  - `showExportTextDelimitedCommand` renamed to `hideExportTextDelimitedCommand`
+  - `showRefreshDatasetCommand` renamed to `hideRefreshDatasetCommand`
+  - `showToggleFilterCommand` renamed to `hideToggleFilterCommand`
 
 #### Backend Service API
 - For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#backend-service-api---service-with-new)
