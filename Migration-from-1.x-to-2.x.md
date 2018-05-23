@@ -13,7 +13,7 @@ Migration Changes Guide from version `1.x` to `2.x`
 
 #### Grid Options
 - For consistencies, all Grid Menu `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` ones
-  - Since they are the inverse, please do not forget to inverse your `boolean` value
+  - Since these flags are now inverse, please do not forget to also inverse your `boolean` value
   - `showClearAllFiltersCommand` renamed to `hideClearAllFiltersCommand`
   - `showClearAllSortingCommand` renamed to `hideClearAllSortingCommand`
   - `showExportCsvCommand` renamed to `hideExportCsvCommand`
