@@ -85,7 +85,7 @@ Since these flags are now inverse, please do not forget to also inverse your `bo
   - `showRefreshDatasetCommand` renamed to `hideRefreshDatasetCommand`
   - `showToggleFilterCommand` renamed to `hideToggleFilterCommand`
 
-#### Backend Service `onX` renamed to `processOnX`
+#### Backend Service `onX` methods renamed to `processOnX`
 Here is the entire list
    - `onFilterChanged` was renamed to `processOnFilterChanged`
    - `onPaginationChanged` was renamed to `processOnPaginationChanged`
