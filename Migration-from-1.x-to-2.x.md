@@ -14,9 +14,7 @@ Migration Changes Guide from version `1.x` to `2.x`
 - all the Editors options were previously passed through the generic `params` property. To bring more TypeScript Types, all of these options got moved into the `editor` options (see below)
 
 #### Grid Options
-- For consistencies, all **Grid Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX`
-  - Since these flags are now inverse, please do not forget to also inverse your `boolean` value
-
+- For consistencies, all **Grid Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see (below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#grid-menu-showx-renamed-to-hidex))
 - `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#exportwithformatter-flag))
 
 #### Backend Service API
@@ -79,7 +77,7 @@ this.columnDefinitions = [
 ```
 
 #### Grid Menu `showX` renamed to `hideX`
-Here is the entire list
+Since these flags are now inverse, please do not forget to also inverse your `boolean` value. Here is the entire list
   - `showClearAllFiltersCommand` renamed to `hideClearAllFiltersCommand`
   - `showClearAllSortingCommand` renamed to `hideClearAllSortingCommand`
   - `showExportCsvCommand` renamed to `hideExportCsvCommand`
