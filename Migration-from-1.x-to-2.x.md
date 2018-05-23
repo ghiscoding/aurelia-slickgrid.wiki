@@ -57,10 +57,13 @@ export class MyGrid {
     this.gridOptions = {
       backendServiceApi: {
 -        service: this.graphqlService,
-+        service: new GraphqlService(this.i18n),
++        service: new GraphqlService(),
         preProcess: () => this.displaySpinner(true),
         process: (query) => this.getCustomerApiCall(query),
         postProcess: (result: GraphqlResult) => this.displaySpinner(false)
+      },
+      params: {
+        i18: this.translate
       }
     };
 ```
