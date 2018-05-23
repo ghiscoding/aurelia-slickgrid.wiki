@@ -8,7 +8,7 @@ Migration Changes Guide from version `1.x` to `2.x`
 - `ControlAndPluginService` got renamed to `PluginService`
    - **not finalized** this might end up being split into 2 Services
 - `GridExtraUtil` no longer exist, the only function (`getColumnDefinitionAndData()`) that was in it, got moved into the `GridService` and renamed
-   - the function `getColumnDefinitionAndData` got renamed to `getColumnFromCellArguments`
+   - the function `getColumnDefinitionAndData` got renamed to `getColumnFromEventArguments`
 
 
 #### Column Definitions
