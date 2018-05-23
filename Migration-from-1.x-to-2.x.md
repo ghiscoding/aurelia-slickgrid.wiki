@@ -15,7 +15,7 @@ Migration Changes Guide from version `1.x` to `2.x`
 
 #### Grid Options
 - For consistencies, all **Grid Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see (below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#grid-menu-showx-renamed-to-hidex))
-- `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#exportwithformatter-flag))
+- `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#exportwithformatter-flag))
 
 #### Backend Service API
 - For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#backend-service-api---service-with-new)
