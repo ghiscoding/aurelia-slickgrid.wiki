@@ -1,13 +1,29 @@
 Migration Changes Guide from version `1.x` to `2.x` 
 
+#### Services
 - Aurelia-Slickgrid Services are not available as Dependency Injection (DI) anymore, they are instead available in the Aurelia Grid Instance that can be obtained by the `onAureliaGridCreated` Event Aggregator (or Event Dispatch)
    - **not finalized**, we will see when we get there (discussion is all in #36)
 - `GridExtraService` got renamed to `GridService`
 - `GroupingAndColspanService` got renamed to `GroupingService`
 - `ControlAndPluginService` got renamed to `PluginService`
    - **not finalized** this might end up being split into 2 Services
+
+
+#### Column Definitions
+
+#### Grid Options
+
+
+#### Backend Service API
 - For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`) like so
-##### Before
+- All 3 `onX` service methods were renamed `processOnX` to remove confusion with `onX` Event Emitters of the same names
+   - this will **not** concern you unless you built your own custom Backend Service API (if you are not using Graphql or GridOdata services)
+   - `onFilterChanged` was renamed to `processOnFilterChanged`
+   - `onPaginationChanged` was renamed to `processOnPaginationChanged`
+   - `onSortChanged` was renamed to `processOnSortChanged`
+
+##### Backend Service API - service with `new` 
+###### Before
 ```javascript
 export class MyGrid {
   constructor(private graphqlService: GraphqlService, private i18n: I18N) {
@@ -21,7 +37,7 @@ export class MyGrid {
       }
     };
 ```
-##### After
+###### After
 
 ```diff
 export class MyGrid {
@@ -39,15 +55,16 @@ export class MyGrid {
     };
 ```
 
-#### `exportWithFormatter` flag 
+##### `exportWithFormatter` flag 
+
 Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property
-##### Before
+###### Before
 ```javascript
 this.gridOptions = {
   exportWithFormatter: true
 };
 ```
-##### After
+###### After
 ```diff
 this.gridOptions = {
 -  exportWithFormatter: true
