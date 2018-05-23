@@ -16,18 +16,13 @@ Migration Changes Guide from version `1.x` to `2.x`
 #### Grid Options
 - For consistencies, all **Grid Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX`
   - Since these flags are now inverse, please do not forget to also inverse your `boolean` value
-  - `showClearAllFiltersCommand` renamed to `hideClearAllFiltersCommand`
-  - `showClearAllSortingCommand` renamed to `hideClearAllSortingCommand`
-  - `showExportCsvCommand` renamed to `hideExportCsvCommand`
-  - `showExportTextDelimitedCommand` renamed to `hideExportTextDelimitedCommand`
-  - `showRefreshDatasetCommand` renamed to `hideRefreshDatasetCommand`
-  - `showToggleFilterCommand` renamed to `hideToggleFilterCommand`
+
 - `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#exportwithformatter-flag))
 
 #### Backend Service API
 - For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#backend-service-api---service-with-new)
 - All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#backend-service-onx-renamed-to-processonx))
-   - this will probably **not** concern you, unless you built your own custom Backend Service API (if you are not using Graphql or GridOdata services)
+   - this will probably **not** concern you, unless you built your own custom Backend Service API
 - `BackendService` method `initOptions` got removed and replaced by `init` which has a different argument signature
 
 ## Code Refactoring Samples & Extra Explanations
@@ -83,7 +78,17 @@ this.columnDefinitions = [
 ];
 ```
 
-### Backend Service `onX` renamed to `processOnX`
+#### Grid Menu `showX` renamed to `hideX`
+Here is the entire list
+  - `showClearAllFiltersCommand` renamed to `hideClearAllFiltersCommand`
+  - `showClearAllSortingCommand` renamed to `hideClearAllSortingCommand`
+  - `showExportCsvCommand` renamed to `hideExportCsvCommand`
+  - `showExportTextDelimitedCommand` renamed to `hideExportTextDelimitedCommand`
+  - `showRefreshDatasetCommand` renamed to `hideRefreshDatasetCommand`
+  - `showToggleFilterCommand` renamed to `hideToggleFilterCommand`
+
+#### Backend Service `onX` renamed to `processOnX`
+Here is the entire list
    - `onFilterChanged` was renamed to `processOnFilterChanged`
    - `onPaginationChanged` was renamed to `processOnPaginationChanged`
    - `onSortChanged` was renamed to `processOnSortChanged`
