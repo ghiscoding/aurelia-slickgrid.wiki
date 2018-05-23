@@ -31,6 +31,7 @@ Migration Changes Guide from version `1.x` to `2.x`
    - `onFilterChanged` was renamed to `processOnFilterChanged`
    - `onPaginationChanged` was renamed to `processOnPaginationChanged`
    - `onSortChanged` was renamed to `processOnSortChanged`
+- `BackendService` method `initOptions` removed and replaced by `init` which has a different argument signature
 
 ##### Backend Service API - service with `new` 
 ```diff
@@ -83,6 +84,3 @@ this.columnDefinitions = [
   }
 ];
 ```
-
-#### BackendService `initOptions` removed 
-This `initOptions` function that was available in the `BackendService` is now removed and should be replaced by the `init` function.
