@@ -7,6 +7,7 @@ Migration Changes Guide from version `1.x` to `2.x`
 - `GroupingAndColspanService` got renamed to `GroupingService`
 - `ControlAndPluginService` got renamed to `PluginService`
    - **not finalized** this might end up being split into 2 Services
+- `GridExtraUtil` no longer exist, the only function (`getColumnDefinitionAndData()`) that was in it, got moved into the `GridService`
 
 
 #### Column Definitions
