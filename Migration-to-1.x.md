@@ -1,22 +1,22 @@
 ### Services
-- Angular-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Angular Grid Instance that can be obtained by the `onAngularGridCreated` Event Emitter (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#onangulargridcreated-instance))
-   - **this is the biggest change, so please make sure to review the [code sample below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#onangulargridcreated-instance)**
+- Aurelia-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Aurelia Grid Instance that can be obtained by the `onAureliaGridCreated` Event Emitter (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#onaureliagridcreated-instance))
+   - **this is the biggest change, so please make sure to review the [code sample below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#onaureliagridcreated-instance)**
 - `GridExtraUtil` no longer exist, it was containing only 1 function `getColumnDefinitionAndData()` that got moved into the `GridService` and renamed to `getColumnFromEventArguments`
 
 ### Column Definitions
 - all the Editors options were previously passed through the generic `params` property. However this which removes the benefit of intellisense (VScode) and TypeScript Type check, so all of these options got moved into the `editor` options (see below)
 
 ### Grid Options
-- For consistencies, all **Grid Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#grid-menu-showx-renamed-to-hidex))
-- `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#exportwithformatter-flag))
+- For consistencies, all **Grid Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see [below](/ghiscoding/aurelia-slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#grid-menu-showx-renamed-to-hidex))
+- `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/aurelia-slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#exportwithformatter-flag))
 
 ### Filters
-- Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#filters-selectoptions-renamed-to-collection))
-- `searchTerm` was dropped in favor of **only** `searchTerms` to remove duplicate logic code (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#filter-searchterm-removed-in-favor-of-an-array-of-searchterms)).
+- Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/Aurelia-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#filters-selectoptions-renamed-to-collection))
+- `searchTerm` was dropped in favor of **only** `searchTerms` to remove duplicate logic code (see [below](/ghiscoding/aurelia-slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#filter-searchterm-removed-in-favor-of-an-array-of-searchterms)).
 
 ### Backend Service API
-- For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-api---service-with-new)
-- All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-onx-methods-renamed-to-processonx))
+- For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/Aurelia-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-api---service-with-new)
+- All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](/ghiscoding/aurelia-slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-onx-methods-renamed-to-processonx))
    - this will probably **not** concern you, unless you built your own custom Backend Service API
 - `BackendService` method `initOptions` got removed and replaced by `init` which has a different argument signature
 
@@ -27,17 +27,17 @@
 - removed `initOptions` function from `backendServiceApi`, which was replaced by `init` with a different signature
 
 # Code Refactoring Samples & Other Explanations
-### `onAngularGridCreated` instance
-This new instance will contain all the Angular-Slickgrid Services (that were previously available as DI). As you can see below, you simply need to remove all DI and get a reference of the service you want through the `AngularGridInstance` 
+### `onAureliaGridCreated` instance
+This new instance will contain all the Aurelia-Slickgrid Services (that were previously available as DI). As you can see below, you simply need to remove all DI and get a reference of the service you want through the `AureliaGridInstance` 
 
-##### `AngularGridInstance` interface
+##### `AureliaGridInstance` interface
 **Note:**
 - `GridExtraService` is now exported as `GridService`
 - `GroupingAndColspanService` is now exported as `GroupingService`
 - `ControlAndPluginService` is now exported as `PluginService`
 
 ```javascript
-export interface AngularGridInstance {
+export interface AureliaGridInstance {
   backendService?: BackendService;
   pluginService: ControlAndPluginService;
   exportService: ExportService;
@@ -54,7 +54,7 @@ export interface AngularGridInstance {
 ##### code change
 ```diff
 export class MyGridDemo implements OnInit {
-+  angularGrid: AngularGridInstance;
++  aureliaGrid: AureliaGridInstance;
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];
@@ -69,7 +69,7 @@ export class MyGridDemo implements OnInit {
       // ... 
     };
 -    this.gridExtraService.addItemToDatagrid(newItem);
-+    this.angularGrid.gridService.addItemToDatagrid(newItem);
++    this.aureliaGrid.gridService.addItemToDatagrid(newItem);
   }
 
 ```
@@ -96,7 +96,7 @@ export class MyGrid {
 
 ### `exportWithFormatter` flag 
 
-Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property. Also worth to know that the `exportOptions` contains much more options, you can see the `exportOptions` interface [here](https://github.com/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/models/exportOption.interface.ts).
+Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property. Also worth to know that the `exportOptions` contains much more options, you can see the `exportOptions` interface [here](https://github.com/ghiscoding/Aurelia-Slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/exportOption.interface.ts).
 
 ```diff
 this.gridOptions = {
