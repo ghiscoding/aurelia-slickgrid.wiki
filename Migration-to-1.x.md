@@ -11,7 +11,7 @@
 - `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#exportwithformatter-flag))
 
 ### Filters
-- Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/Aurelia-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#filters-selectoptions-renamed-to-collection))
+- Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#filters-selectoptions-renamed-to-collection))
 - `searchTerm` was dropped in favor of **only** `searchTerms` to remove duplicate logic code (see [below](/ghiscoding/aurelia-slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#filter-searchterm-removed-in-favor-of-an-array-of-searchterms)).
 
 ### Backend Service API
