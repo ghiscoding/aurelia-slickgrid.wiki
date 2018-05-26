@@ -16,7 +16,7 @@
 
 ### Backend Service API
 - For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-api---service-with-new)
-- All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](/ghiscoding/aurelia-slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-onx-methods-renamed-to-processonx))
+- All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-onx-methods-renamed-to-processonx))
    - this will probably **not** concern you, unless you built your own custom Backend Service API
 - `BackendService` method `initOptions` got removed and replaced by `init` which has a different argument signature
 
