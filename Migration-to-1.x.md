@@ -1,6 +1,162 @@
-## Migration (from 0.x to 1.x)
-### Breaking Changes
-Since the version `1.x` is a complete rewrite, there are some drawbacks which we will discuss. By dropping [Slickgrid-ES6](https://github.com/DimitarChristoff/slickgrid-es6) dependency, it means introducing couple of breaking changes (that is, if you were using previous version). Also, the modules that you can import are different and the `Frozen` grid is gone.
+### Services
+- Angular-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Angular Grid Instance that can be obtained by the `onAngularGridCreated` Event Emitter (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#onangulargridcreated-instance))
+   - **this is the biggest change, so please make sure to review the [code sample below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#onangulargridcreated-instance)**
+- `GridExtraUtil` no longer exist, it was containing only 1 function `getColumnDefinitionAndData()` that got moved into the `GridService` and renamed to `getColumnFromEventArguments`
 
-### So, why the rewrite?
-Mostly because the [Slickgrid-ES6](https://github.com/DimitarChristoff/slickgrid-es6) repo (which is maintained by 1 person, which mainly does `React` stuff) is not as maintained, neither stable, as the most active [6pac fork](https://github.com/6pac/SlickGrid). Also, I now have another repo for `Angular 4+` as well ([Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) which I also maintain (that one is for work though) and is based on the [6pac fork](https://github.com/6pac/SlickGrid) fork as well. I prefer the 6pac fork for it's stability, list of available functionalities and samples (I even made a few PRs on that fork as well), which the `ES6` fork lacks. The goal is to make both `Angular-Slickgrid` and `Aurelia-Slickgrid` on par (feature wise) and in synch, also since it is used and developed at my work, it will grow much faster.
+### Column Definitions
+- all the Editors options were previously passed through the generic `params` property. However this which removes the benefit of intellisense (VScode) and TypeScript Type check, so all of these options got moved into the `editor` options (see below)
+
+### Grid Options
+- For consistencies, all **Grid Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#grid-menu-showx-renamed-to-hidex))
+- `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#exportwithformatter-flag))
+
+### Filters
+- Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#filters-selectoptions-renamed-to-collection))
+- `searchTerm` was dropped in favor of **only** `searchTerms` to remove duplicate logic code (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#filter-searchterm-removed-in-favor-of-an-array-of-searchterms)).
+
+### Backend Service API
+- For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-api---service-with-new)
+- All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](/ghiscoding/Angular-Slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-onx-methods-renamed-to-processonx))
+   - this will probably **not** concern you, unless you built your own custom Backend Service API
+- `BackendService` method `initOptions` got removed and replaced by `init` which has a different argument signature
+
+### @deprecated code removed
+- removed `onBackendEventApi` which was replaced by `backendServiceApi`
+- removed Select Filter `selectOptions`, replaced by `collection`
+- removed `FormElementType` which was replaced by `FilterType`
+- removed `initOptions` function from `backendServiceApi`, which was replaced by `init` with a different signature
+
+# Code Refactoring Samples & Other Explanations
+### `onAngularGridCreated` instance
+This new instance will contain all the Angular-Slickgrid Services (that were previously available as DI). As you can see below, you simply need to remove all DI and get a reference of the service you want through the `AngularGridInstance` 
+
+##### `AngularGridInstance` interface
+**Note:**
+- `GridExtraService` is now exported as `GridService`
+- `GroupingAndColspanService` is now exported as `GroupingService`
+- `ControlAndPluginService` is now exported as `PluginService`
+
+```javascript
+export interface AngularGridInstance {
+  backendService?: BackendService;
+  pluginService: ControlAndPluginService;
+  exportService: ExportService;
+  filterService: FilterService;
+  gridService: GridService;
+  gridEventService: GridEventService;
+  gridStateService: GridStateService;
+  groupingService: GroupingAndColspanService;
+  resizerService: ResizerService;
+  sortService: SortService;
+}
+```
+
+##### code change
+```diff
+export class MyGridDemo implements OnInit {
++  angularGrid: AngularGridInstance;
+  columnDefinitions: Column[];
+  gridOptions: GridOption;
+  dataset: any[];
+
+- constructor(private GridExtraService) {}
+
+  addNewItem() {
+    const newItem = {
+      id: newId,
+      title: 'Task ' + newId,
+      effortDriven: true,
+      // ... 
+    };
+-    this.gridExtraService.addItemToDatagrid(newItem);
++    this.angularGrid.gridService.addItemToDatagrid(newItem);
+  }
+
+```
+
+### Backend Service API - service with `new` 
+```diff
+export class MyGrid {
+-  constructor(private graphqlService: GraphqlService, private i18n: I18N) {
++  constructor(private i18n: I18N) {
+  }
+    this.gridOptions = {
+      backendServiceApi: {
+-        service: this.graphqlService,
++        service: new GraphqlService(),
+        preProcess: () => this.displaySpinner(true),
+        process: (query) => this.getCustomerApiCall(query),
+        postProcess: (result: GraphqlResult) => this.displaySpinner(false)
+      },
+      params: {
+        i18: this.translate
+      }
+    };
+```
+
+### `exportWithFormatter` flag 
+
+Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property. Also worth to know that the `exportOptions` contains much more options, you can see the `exportOptions` interface [here](https://github.com/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/models/exportOption.interface.ts).
+
+```diff
+this.gridOptions = {
+-  exportWithFormatter: true
+  exportOptions: {
++    exportWithFormatter: false,
+  }
+};
+```
+
+### Filters `selectOptions` renamed to `collection`
+
+
+```diff
+// column definitions
+this.columnDefinitions = [
+  { 
+     id: 'isActive', name: 'Is Active', field: 'isActive', 
+     type: FieldType.boolean,
+     filterable: true,
+     filter: {
+-       selectOptions: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
++       collection: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
+       type: FilterType.multipleSelect,
+       searchTerms: [], // default selection
+     }
+  }
+];
+```
+
+### Filter `searchTerm` removed in favor of an array of `searchTerms`
+If you used the singular `searchTerm` in your project, simply change it to an array of `searchTerms`, for example
+```diff
+// column definitions
+this.columnDefinitions = [
+  { 
+     id: 'isActive', name: 'Is Active', field: 'isActive', 
+     type: FieldType.boolean,
+     filterable: true,
+     filter: {
+       collection: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
+       type: FilterType.multipleSelect,
+-       searchTerm: true, // default selection
+-       searchTerms: [true], // default selection
+     }
+  }
+];
+```
+
+### Grid Menu `showX` renamed to `hideX`
+Since these flags are now inverse, please do not forget to also inverse your `boolean` value. Here is the entire list
+  - `showClearAllFiltersCommand` renamed to `hideClearAllFiltersCommand`
+  - `showClearAllSortingCommand` renamed to `hideClearAllSortingCommand`
+  - `showExportCsvCommand` renamed to `hideExportCsvCommand`
+  - `showExportTextDelimitedCommand` renamed to `hideExportTextDelimitedCommand`
+  - `showRefreshDatasetCommand` renamed to `hideRefreshDatasetCommand`
+  - `showToggleFilterCommand` renamed to `hideToggleFilterCommand`
+
+### Backend Service `onX` methods renamed to `processOnX`
+Here is the entire list
+   - `onFilterChanged` was renamed to `processOnFilterChanged`
+   - `onPaginationChanged` was renamed to `processOnPaginationChanged`
+   - `onSortChanged` was renamed to `processOnSortChanged`
