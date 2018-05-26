@@ -7,7 +7,7 @@
 - all the Editors options were previously passed through the generic `params` property. However this which removes the benefit of intellisense (VScode) and TypeScript Type check, so all of these options got moved into the `editor` options (see below)
 
 ### Grid Options
-- For consistencies, all **Grid Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see [below](/ghiscoding/aurelia-slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#grid-menu-showx-renamed-to-hidex))
+- For consistencies, all **Grid Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#grid-menu-showx-renamed-to-hidex))
 - `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/aurelia-slickgrid/wiki/aurelia-slickgrid/wiki/Migration-to-1.x#exportwithformatter-flag))
 
 ### Filters
