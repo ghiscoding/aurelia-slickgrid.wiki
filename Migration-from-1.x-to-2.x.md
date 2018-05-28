@@ -17,6 +17,11 @@ Migration Changes Guide from version `1.x` to `2.x`
 - Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#singleselect--multipleselect-filters-selectoptions-removed))
 - previously we had `searchTerms` (array) and `searchTerm` (singular), but the latter `searchTerm` was dropped in favor of using **only** `searchTerms` to remove duplicate logic code (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#filter-searchterm-removed-in-favor-of-an-array-of-searchterms)).
 
+### Formatters
+- `percentCompleteFormatter` deleted
+- `percentFormatter` is new and will take a value (between 0.0-1.0), divide it by 100 and finally display it with the "%" as suffix
+- `percentSymbolFormatter` is new and will take a value and simply add the "%" as suffix
+
 ### Backend Service API
 - For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#backend-service-api---service-with-new)
 - All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#backend-service-onx-methods-renamed-to-processonx))
