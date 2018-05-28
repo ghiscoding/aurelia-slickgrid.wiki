@@ -1,14 +1,9 @@
 Migration Changes Guide from version `1.x` to `2.x` 
 
-#### Services
-- Aurelia-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Aurelia Grid Instance that can be obtained by the `onAureliaGridCreated` Event Aggregator (or Event Dispatch)
-   - **not finalized**, we will see when we get there (discussion is all in #36 )
-- `GridExtraService` got renamed to `GridService`
-- `GroupingAndColspanService` got renamed to `GroupingService`
-- `ControlAndPluginService` got renamed to `PluginService`
-   - **not finalized** this might end up being split into 2 Services
+### Services
+- Angular-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Angular Grid Instance that can be obtained by the `onAngularGridCreated` Event Emitter (see [below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#onangulargridcreated-instance))
+   - **this is the biggest change, so please make sure to review the [code sample below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#onangulargridcreated-instance)**
 - `GridExtraUtil` no longer exist, it was containing only 1 function `getColumnDefinitionAndData()` that got moved into the `GridService` and renamed to `getColumnFromEventArguments`
-
 
 #### Column Definitions
 - all the Editors options were previously passed through the generic `params` property. To bring more TypeScript Types, all of these options got moved into the `editor` options (see below)
