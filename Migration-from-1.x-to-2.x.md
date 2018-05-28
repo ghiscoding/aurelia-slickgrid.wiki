@@ -22,14 +22,14 @@ Migration Changes Guide from version `1.x` to `2.x`
 - Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#singleselect--multipleselect-filters-selectoptions-removed))
 - previously we had `searchTerms` (array) and `searchTerm` (singular), but the latter `searchTerm` was dropped in favor of using **only** `searchTerms` to remove duplicate logic code (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#filter-searchterm-removed-in-favor-of-an-array-of-searchterms)).
 
-#### Backend Service API
+### Backend Service API
 - For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#backend-service-api---service-with-new)
 - All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#backend-service-onx-methods-renamed-to-processonx))
    - this will probably **not** concern you, unless you built your own custom Backend Service API
 - `BackendService` method `initOptions` got removed and replaced by `init` which has a different argument signature
 
-## Code Refactoring Samples & Extra Explanations
-##### Backend Service API - service with `new` 
+# Code Refactoring Samples & Extra Explanations
+### Backend Service API - service with `new` 
 ```diff
 export class MyGrid {
 -  constructor(private graphqlService: GraphqlService, private i18n: I18N) {
@@ -49,7 +49,7 @@ export class MyGrid {
     };
 ```
 
-##### `exportWithFormatter` flag 
+### `exportWithFormatter` flag 
 
 Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property
 ```diff
@@ -72,7 +72,7 @@ this.gridOptions = {
 };
 ```
 
-#### SingleSelect & MultipleSelect Filters, `selectOptions` removed
+### SingleSelect & MultipleSelect Filters, `selectOptions` removed
 This was already renamed long time ago but was still available. It is now removed, if you have any references simply change `selectOptions` to `collection`
 
 ```diff
@@ -111,7 +111,7 @@ this.columnDefinitions = [
 ];
 ```
 
-#### Grid Menu `showX` renamed to `hideX`
+### Grid Menu `showX` renamed to `hideX`
 Since these flags are now inverse, please do not forget to also inverse your `boolean` value. Here is the entire list
   - `showClearAllFiltersCommand` renamed to `hideClearAllFiltersCommand`
   - `showClearAllSortingCommand` renamed to `hideClearAllSortingCommand`
@@ -120,7 +120,7 @@ Since these flags are now inverse, please do not forget to also inverse your `bo
   - `showRefreshDatasetCommand` renamed to `hideRefreshDatasetCommand`
   - `showToggleFilterCommand` renamed to `hideToggleFilterCommand`
 
-#### Backend Service `onX` methods renamed to `processOnX`
+### Backend Service `onX` methods renamed to `processOnX`
 Here is the entire list
    - `onFilterChanged` was renamed to `processOnFilterChanged`
    - `onPaginationChanged` was renamed to `processOnPaginationChanged`
