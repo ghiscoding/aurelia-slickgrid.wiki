@@ -30,14 +30,17 @@ Migration Changes Guide from version `1.x` to `2.x`
 - removed `initOptions` function from `backendServiceApi`, which was replaced by `init` with a different signature
 
 # Code Refactoring Samples & Extra Explanations
-##### `AngularGridInstance` interface
+### `onAureliaGridCreated` instance
+This new instance will contain all the Aurelia-Slickgrid Services (that were previously available as DI). As you can see below, you simply need to remove all DI and get a reference of the service you want through the `AureliaGridInstance` 
+
+##### `AureliaGridInstance` interface
 **Note:**
 - `GridExtraService` is now exported as `GridService`
 - `GroupingAndColspanService` is now exported as `GroupingService`
 - `ControlAndPluginService` is now exported as `PluginService`
 
 ```javascript
-export interface AngularGridInstance {
+export interface AureliaGridInstance {
   backendService?: BackendService;
   pluginService: ControlAndPluginService;
   exportService: ExportService;
