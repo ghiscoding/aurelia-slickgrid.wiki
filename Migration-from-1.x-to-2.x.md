@@ -81,6 +81,25 @@ this.columnDefinitions = [
 ];
 ```
 
+### Filter `searchTerm` removed in favor of an array of `searchTerms`
+If you used the singular `searchTerm` in your project, simply change it to an array of `searchTerms`, for example
+```diff
+// column definitions
+this.columnDefinitions = [
+  { 
+     id: 'isActive', name: 'Is Active', field: 'isActive', 
+     type: FieldType.boolean,
+     filterable: true,
+     filter: {
+       collection: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
+       type: FilterType.multipleSelect,
+-       searchTerm: true, // default selection
++       searchTerms: [true], // default selection
+     }
+  }
+];
+```
+
 #### Grid Menu `showX` renamed to `hideX`
 Since these flags are now inverse, please do not forget to also inverse your `boolean` value. Here is the entire list
   - `showClearAllFiltersCommand` renamed to `hideClearAllFiltersCommand`
