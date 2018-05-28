@@ -1,7 +1,7 @@
 Migration Changes Guide from version `1.x` to `2.x` 
 
 ### Services
-- Angular-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Angular Grid Instance that can be obtained by the `onAngularGridCreated` Event Emitter (see [below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#onangulargridcreated-instance))
+- Aurelia-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Aurelia Grid Instance that can be obtained by the `onAureliaGridCreated` Event Emitter (see [below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#onangulargridcreated-instance))
    - **this is the biggest change, so please make sure to review the [code sample below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#onangulargridcreated-instance)**
 - `GridExtraUtil` no longer exist, it was containing only 1 function `getColumnDefinitionAndData()` that got moved into the `GridService` and renamed to `getColumnFromEventArguments`
 
@@ -30,6 +30,49 @@ Migration Changes Guide from version `1.x` to `2.x`
 - removed `initOptions` function from `backendServiceApi`, which was replaced by `init` with a different signature
 
 # Code Refactoring Samples & Extra Explanations
+##### `AngularGridInstance` interface
+**Note:**
+- `GridExtraService` is now exported as `GridService`
+- `GroupingAndColspanService` is now exported as `GroupingService`
+- `ControlAndPluginService` is now exported as `PluginService`
+
+```javascript
+export interface AngularGridInstance {
+  backendService?: BackendService;
+  pluginService: ControlAndPluginService;
+  exportService: ExportService;
+  filterService: FilterService;
+  gridService: GridService;
+  gridEventService: GridEventService;
+  gridStateService: GridStateService;
+  groupingService: GroupingAndColspanService;
+  resizerService: ResizerService;
+  sortService: SortService;
+}
+```
+
+##### code change
+```diff
+export class MyGridDemo implements OnInit {
++  aureliaGrid: AureliaGridInstance;
+  columnDefinitions: Column[];
+  gridOptions: GridOption;
+  dataset: any[];
+
+- constructor(private GridExtraService) {}
+
+  addNewItem() {
+    const newItem = {
+      id: newId,
+      title: 'Task ' + newId,
+      effortDriven: true,
+      // ... 
+    };
+-    this.gridExtraService.addItemToDatagrid(newItem);
++    this.aureliaGrid.gridService.addItemToDatagrid(newItem);
+  }
+```
+
 ### Backend Service API - service with `new` 
 ```diff
 export class MyGrid {
