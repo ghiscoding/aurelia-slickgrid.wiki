@@ -19,7 +19,7 @@ Migration Changes Guide from version `1.x` to `2.x`
 
 
 ### Filters
-- Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#filters-selectoptions-renamed-to-collection))
+- Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#singleselect--multipleselect-filters-selectoptions-removed))
 - previously we had `searchTerms` (array) and `searchTerm` (singular), but the latter `searchTerm` was dropped in favor of using **only** `searchTerms` to remove duplicate logic code (see [below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#filter-searchterm-removed-in-favor-of-an-array-of-searchterms)).
 
 #### Backend Service API
