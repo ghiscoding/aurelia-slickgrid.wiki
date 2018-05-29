@@ -13,6 +13,12 @@ Migration Changes Guide from version `1.x` to `2.x`
 - `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#exportwithformatter-flag))
 - `i18n` is now a Grid Options which is easier to deal with instead of using the generic `params` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#i18n-now-directly-in-grid-options))
 
+### Editors
+- see code [below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#editor-new-structure)
+- the Grid Option `editor` is now a complex object with the same structure as the `filter` Grid Option. This also mean that all the arguments that were previously passed to the generic `params` are now passed in the `editor`
+   - this also brings TypeScript types and intellisense to `collection`, `collectionFilterBy` and `collectionSortBy`
+- along with previous paragraph, `Editors` import is no longer available, it's been replaced by `EditorType` which you need pass to your `editor` definition.
+
 ### Filters
 - Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#singleselect--multipleselect-filters-selectoptions-removed))
 - previously we had `searchTerms` (array) and `searchTerm` (singular), but the latter `searchTerm` was dropped in favor of using **only** `searchTerms` to remove duplicate logic code (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#filter-searchterm-removed-in-favor-of-an-array-of-searchterms)).
@@ -117,6 +123,60 @@ this.gridOptions = {
 -  },
 +  i18n: this.translate,
 };
+```
+
+### `editor` new structure
+```diff
+-import { Column, Editors, FieldType, Formatters, GridOption } from 'angular-slickgrid';
++import { Column, EditorType, FieldType, Formatters, GridOption } from 'angular-slickgrid';
+
+this.columnDefinitions = [
+  {
+    id: 'title', name: 'Title', field: 'title',
+    type: FieldType.string,
+-    editor: Editors.longText,
++    editor: {
++      type: EditorType.longText
++    },
+  }, 
+  {
+    id: 'title2', name: 'Title, Custom Editor', field: 'title',
+    type: FieldType.string,
++    editor: {
+      // new CUSTOM EDITOR type added
++      type: EditorType.custom,
++      customEditor: CustomInputEditor
++    },
+  }, 
+  {
+    id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
+    type: FieldType.string,
+-    editor: Editors.multipleSelect,
++    editor: {
++      type: EditorType.multipleSelect,
++      collection: Array.from(Array(12).keys()).map(k => ({ value: `Task ${k}`, label: `Task ${k}` })),
++      collectionSortBy: {
++        property: 'label',
++        sortDesc: true
++      },
++      collectionFilterBy: {
++        property: 'label',
++        value: 'Task 2'
++      }
++    },
+-    params: {
+-      collection: Array.from(Array(12).keys()).map(k => ({ value: `Task ${k}`, label: `Task ${k}` })),
+-      collectionSortBy: {
+-        property: 'label',
+-        sortDesc: true
+-      },
+-      collectionFilterBy: {
+-        property: 'label',
+-        value: 'Task 2'
+-      }
+-    }
+  }
+];
 ```
 
 ### SingleSelect & MultipleSelect Filters, `selectOptions` removed
