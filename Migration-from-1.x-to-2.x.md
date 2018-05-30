@@ -3,8 +3,8 @@ Migration Changes Guide from version `1.x` to `2.x`
 ### Services
 - Aurelia-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Aurelia Grid Instance that can be obtained with the `asg-on-aurelia-grid-created` `delegate` binding (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#onaureliagridcreated-instance))
    - **this is the biggest change, so please make sure to review the [code sample below](/ghiscoding/aurelia-slickgrid/wiki/Migration-from-1.x-to-2.x#onaureliagridcreated-instance)**
-- `GridExtraUtil` no longer exist, it was containing only 1 function `getColumnDefinitionAndData()` that got moved into the `GridService` and renamed to `getColumnFromEventArguments`
 - Event Emitters `asg-on-grid-created` and `asg-on-dataview-created` still exists but it is now much easier to get the Slick Grid & DataView objects directly from the `asg-on-aurelia-grid-created` `delegate` binding (it's an all in 1 binding that includes Slick objects and Aurelia-Slickgrid Services)
+- `GridExtraUtil` no longer exist, it was containing only 1 function `getColumnDefinitionAndData()` that got moved into the `GridService` and renamed to `getColumnFromEventArguments`
 
 ### Column Definitions
 - all the Editors options were previously passed through the generic `params` property. To bring more TypeScript Types, all of these options got moved into the `editor` options (see below)
