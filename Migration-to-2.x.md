@@ -52,6 +52,15 @@ export interface AureliaGridInstance {
 ```
 
 ##### code change
+###### View
+```diff
+<aurelia-slickgrid gridId="grid"
+        columnDefinitions.bind="columnDefinitions"
+        gridOptions.bind="gridOptions"
+        dataset.bind="dataset"
++        asg-on-angular-grid-greated="angularGridReady($event)">
+</aurelia-slickgrid>
+```
 ```diff
 export class MyGridDemo implements OnInit {
 +  aureliaGrid: AureliaGridInstance;
@@ -60,6 +69,7 @@ export class MyGridDemo implements OnInit {
   dataset: any[];
 
 - constructor(private GridExtraService) {}
+
 
   addNewItem() {
     const newItem = {
