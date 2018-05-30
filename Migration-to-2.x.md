@@ -58,9 +58,11 @@ export interface AureliaGridInstance {
         columnDefinitions.bind="columnDefinitions"
         gridOptions.bind="gridOptions"
         dataset.bind="dataset"
-+        asg-on-angular-grid-greated="angularGridReady($event)">
++        asg-on-angular-grid-greated="aureliaGridReady($event)">
 </aurelia-slickgrid>
 ```
+
+###### ViewModel
 ```diff
 export class MyGridDemo implements OnInit {
 +  aureliaGrid: AureliaGridInstance;
@@ -70,6 +72,9 @@ export class MyGridDemo implements OnInit {
 
 - constructor(private GridExtraService) {}
 
++  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
++    this.aureliaGrid= aureliaGrid;
++  }
 
   addNewItem() {
     const newItem = {
