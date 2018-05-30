@@ -26,6 +26,7 @@
 - removed Select Filter `selectOptions`, replaced by `collection`
 - removed `FormElementType` which was replaced by `FilterType`
 - removed `initOptions` function from `backendServiceApi`, which was replaced by `init` with a different signature
+- remove `GridExtraUtil` Service
 
 # Code Refactoring Samples & Other Explanations
 ### `onAureliaGridCreated` instance
