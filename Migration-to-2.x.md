@@ -6,7 +6,7 @@
 
 ### Column Definitions
 - Column Definition `onCellClick` and `onCellChange` signature changed to be more in line with SlickGrid subscribed events and also to provide a way to stop event bubbling if user need that
-   - both functions now have 2 arguments e.g.: `onCellChange?: (e: Event, args: OnEventArgs) => void;`, see full example [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x/_edit#column-definition-events)
+   - both functions now have 2 arguments e.g.: `onCellChange?: (e: Event, args: OnEventArgs) => void;`, see full example [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#column-definition-events)
 - all the Editors options were previously passed through the generic `params` property. However this which removes the benefit of intellisense (VScode) and TypeScript Type check, so all of these options got moved into the `editor` options (see below)
 
 ### Grid Options
