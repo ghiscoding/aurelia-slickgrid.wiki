@@ -175,7 +175,7 @@ this.columnDefinitions = [
 -      onCellClick: (args: OnEventArgs) => {
 +      onCellClick: (e: Event, args: OnEventArgs) => {
         alert(`Deleting: ${args.dataContext.title}`);
-+        e.stopImmediatePropagation();
++        e.stopImmediatePropagation(); // you can stop event bubbling if you wish
       }
     }, {
       id: 'title',
