@@ -5,6 +5,8 @@
 - `GridExtraUtil` no longer exist, it was containing only 1 function `getColumnDefinitionAndData()` that got moved into the `GridService` and renamed to `getColumnFromEventArguments`
 
 ### Column Definitions
+- Column Definition `onCellClick` and `onCellChange` signature changed to be more in line with SlickGrid subscribed events and also to provide a way to stop event bubbling if user need that
+   - both functions now have 2 arguments e.g.: `onCellChange?: (e: Event, args: OnEventArgs) => void;`, see full example [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x/_edit#column-definition-events)
 - all the Editors options were previously passed through the generic `params` property. However this which removes the benefit of intellisense (VScode) and TypeScript Type check, so all of these options got moved into the `editor` options (see below)
 
 ### Grid Options
@@ -160,6 +162,30 @@ this.columnDefinitions = [
 -       searchTerms: [true], // default selection
      }
   }
+];
+```
+
+### Column Definition Events
+`onCellChange` and `onCellClick` now expose Event as the 1st argument to be in line with SlickGrid subscribed event
+```diff
+    this.columnDefinitions = [{
+      id: 'delete',
+      field: 'id',
+      formatter: Formatters.deleteIcon,
+-      onCellClick: (args: OnEventArgs) => {
++      onCellClick: (e: Event, args: OnEventArgs) => {
+        alert(`Deleting: ${args.dataContext.title}`);
++        e.stopImmediatePropagation();
+      }
+    }, {
+      id: 'title',
+      name: 'Title',
+      field: 'title',
+-      onCellChange: (args: OnEventArgs) => {
++      onCellChange: (e: Event, args: OnEventArgs) => {
+        alert(`Updated Title: ${args.dataContext.title}`);
+      }
+    }
 ];
 ```
 
