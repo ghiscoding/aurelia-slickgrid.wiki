@@ -7,11 +7,13 @@
 ### Column Definitions
 - Column Definition `onCellClick` and `onCellChange` signature changed to be more in line with SlickGrid subscribed events and also to provide a way to stop event bubbling if user need that
    - both functions now have 2 arguments e.g.: `onCellChange?: (e: Event, args: OnEventArgs) => void;`, see full example [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#column-definition-events)
-- all the Editors options were previously passed through the generic `params` property. However this which removes the benefit of intellisense (VScode) and TypeScript Type check, so all of these options got moved into the `editor` options (see below)
 
 ### Grid Options
 - For consistencies, all **Grid Menu** and **Header Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#grid-menu-showx-renamed-to-hidex))
 - `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#exportwithformatter-flag))
+
+### Editors
+- all the Editors options were previously passed through the generic `params` property. However this was removing the benefit of intellisense (VScode) and TypeScript Type checking. We moved all of these options into the `editor` options
 
 ### Filters
 - Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#filters-selectoptions-renamed-to-collection))
