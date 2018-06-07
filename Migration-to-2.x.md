@@ -13,7 +13,13 @@
 - `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#exportwithformatter-flag))
 
 ### Editors
-- all the Editors options were previously passed through the generic `params` property. However this was removing the benefit of intellisense (VScode) and TypeScript Type checking. We moved all of these options into the `editor` options
+- all the Editors options were previously passed through the generic `params` property. However this was removing the benefit of intellisense (VScode) and TypeScript Type checking. We moved all of these options into the `editor` that is now a complex object
+- the Grid Option `editor` is now a complex object with the same structure as the `filter` Grid Option. This also mean that all the arguments that were previously passed to the generic `params` are now passed in the `editor` with `model` property
+   - this also brings TypeScript types and intellisense to `collection`, `collectionFilterBy` and `collectionSortBy`
+- along with previous paragraph, `Editors` import is no longer available, it's been replaced by `EditorType` which you need pass to your `editor` definition.
+- Custom Editor is now also supported
+- see code change [below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#editor-new-structure)
+
 
 ### Filters
 - Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#filters-selectoptions-renamed-to-collection))
@@ -117,7 +123,6 @@ export class MyGrid {
 ```
 
 ### `exportWithFormatter` flag 
-
 Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property. Also worth to know that the `exportOptions` contains much more options, you can see the `exportOptions` interface [here](https://github.com/ghiscoding/Aurelia-Slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/exportOption.interface.ts).
 
 ```diff
@@ -129,7 +134,70 @@ this.gridOptions = {
 };
 ```
 
-### Filters structure change
+### `i18n` now directly in Grid Options
+```diff
+this.gridOptions = {
+  enableTranslate: true,
+-  params: {
+-    i18n: this.translate
+-  },
++  i18n: this.translate,
+};
+```
+
+### `editor` new structure
+```diff
+import { Column, EditorType, GridOption } from 'angular-slickgrid';
+
+this.columnDefinitions = [
+  {
+    id: 'title', name: 'Title', field: 'title',
+    type: FieldType.string,
+-    editor: Editors.longText,
++    editor: {
++      model: Editors.longText
++    },
+  }, 
+  {
+    id: 'title2', name: 'Title, Custom Editor', field: 'title',
+    type: FieldType.string,
++    editor: {
+      // new CUSTOM EDITOR added
++     model: CustomInputEditor  // no need to instantiate it
++    },
+  }, 
+  {
+    id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
+    type: FieldType.string,
+-    editor: Editors.multipleSelect,
++    editor: {
++      model: Editors.multipleSelect,
++      collection: Array.from(Array(12).keys()).map(k => ({ value: `Task ${k}`, label: `Task ${k}` })),
++      collectionSortBy: {
++        property: 'label',
++        sortDesc: true
++      },
++      collectionFilterBy: {
++        property: 'label',
++        value: 'Task 2'
++      }
++    },
+-    params: {
+-      collection: Array.from(Array(12).keys()).map(k => ({ value: `Task ${k}`, label: `Task ${k}` })),
+-      collectionSortBy: {
+-        property: 'label',
+-        sortDesc: true
+-      },
+-      collectionFilterBy: {
+-        property: 'label',
+-        value: 'Task 2'
+-      }
+-    }
+  }
+];
+```
+
+### `filter` new structure
 - `selectOptions` renamed to `collection`
 - `FilterType` replaced by `Filters`
 - `type` renamed to `model`
