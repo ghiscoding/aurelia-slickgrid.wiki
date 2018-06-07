@@ -18,7 +18,7 @@
    - this also brings TypeScript types and intellisense to `collection`, `collectionFilterBy` and `collectionSortBy`
 - along with previous paragraph, `Editors` import is no longer available, it's been replaced by `EditorType` which you need pass to your `editor` definition.
 - Custom Editor is now also supported
-- see code change [below](/ghiscoding/Angular-Slickgrid/wiki/Migration-from-0.x-to-1.x#editor-new-structure)
+- see code change [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#editor-new-structure)
 
 
 ### Filters
