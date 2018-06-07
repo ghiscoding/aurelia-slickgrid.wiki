@@ -24,7 +24,7 @@
 ### Filters
 - Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#filters-selectoptions-renamed-to-collection))
 - `searchTerm` was dropped in favor of **only** `searchTerms` to remove duplicate logic code (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#filter-searchterm-removed-in-favor-of-an-array-of-searchterms)).
-- `FilterType` got removed and you can now use directly `Filters`, also to emphasis the change we renamed the `filter` property `type` to `model` (see example [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#filters-structure-change))
+- `FilterType` got removed and you can now use directly `Filters`, also to emphasis the change we renamed the `filter` property `type` to `model` (see example [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#filter-new-structure))
 
 ### Backend Service API
 - For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-1.x#backend-service-api---service-with-new)
