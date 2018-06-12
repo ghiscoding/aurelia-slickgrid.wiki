@@ -4,6 +4,10 @@
 - Event Dispatch `asg-on-grid-state-service-changed` renamed to `asg-on-grid-state-changed`
 - `GridExtraUtil` no longer exist, it was containing only 1 function `getColumnDefinitionAndData()` that got moved into the `GridService` and renamed to `getColumnFromEventArguments`
 
+### Slick Grid & DataView objects
+The Event Aggregator `onGridCreated` and `onDataviewCreated` still exists but it is now much easier to get the Slick Grid & DataView objects directly from the new Aurelia Grid Instance Event Dispatch (it's an all in 1 emitter that includes Slick objects and Aurelia-Slickgrid Services)
+- see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#onaureliagridcreated-instance)
+
 ### Column Definitions
 - Column Definition `onCellClick` and `onCellChange` signature changed to be more in line with SlickGrid subscribed events and also to provide a way to stop event bubbling if user need that
    - both functions now have 2 arguments e.g.: `onCellChange?: (e: Event, args: OnEventArgs) => void;`, see full example [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#column-definition-events)
