@@ -22,7 +22,6 @@ The Event Aggregator `onGridCreated` and `onDataviewCreated` still exists but it
 - all the Editors options were previously passed through the generic `params` property. However this was removing the benefit of intellisense (VScode) and TypeScript Type checking. We moved all of these options into the `editor` that is now a complex object
 - the Grid Option `editor` is now a complex object with the same structure as the `filter` Grid Option. This also mean that all the arguments that were previously passed to the generic `params` are now passed in the `editor` with `model` property
    - this also brings TypeScript types and intellisense to `collection`, `collectionFilterBy` and `collectionSortBy`
-- along with previous paragraph, `Editors` import is no longer available, it's been replaced by `EditorType` which you need pass to your `editor` definition.
 - Custom Editor is now also supported
 - see code change [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#editor-new-structure)
 
@@ -154,7 +153,7 @@ this.gridOptions = {
 
 ### `editor` new structure
 ```diff
-import { Column, EditorType, GridOption } from 'angular-slickgrid';
+import { Column, Editors, GridOption } from 'angular-slickgrid';
 
 this.columnDefinitions = [
   {
