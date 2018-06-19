@@ -8,6 +8,7 @@
     * [CSS / SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling)
     * [Exclude 3rd party libs](/ghiscoding/aurelia-slickgrid/wiki/Exclude-3rd-Party-libs)
 * Interfaces/Models
+    * [Column](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/column.interface.ts)
     * [Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts)
 * Column Functionalities
     * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
