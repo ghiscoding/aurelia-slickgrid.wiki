@@ -32,7 +32,8 @@ this.columnDefinitions = [
 You could also define an `outputType` to an inline editor. The only built-in Editor with this functionality for now is the `dateEditor`. For example, on a date field, we can call this `outputType: fieldType.dateIso` (by default it uses `dateUtc` as the output):
 ```javascript
 this.columnDefinitions = [  
- { id: 'start', name: 'Start', field: 'start', 
+ { 
+   id: 'start', name: 'Start', field: 'start', 
    type: FieldType.date, 
    editor: { model: Editors.date }, outputType: fieldType.dateIso 
   }
@@ -43,10 +44,10 @@ this.columnDefinitions = [
 #### Recommended way
 What is ideal is to bind to a SlickGrid Event, for that you can take a look at this [Wiki - On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 
-#### Not the recommended way
+#### Not recommended
 You could also, perform an action after the item changed event with `onCellChange`. However, this is not the recommended way, since it would require to add a `onCellChange` on every every single column definition. 
 
-## Inline OnClick Action Editor (icon click)
+## OnClick Action Editor (icon click)
 Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters)). 
 - The `Formatters.editIcon` will give you a pen icon, while a `Formatters.deleteIcon` is an "x" icon
 ```javascript
@@ -64,9 +65,11 @@ this.columnDefinitions = [
 ```
 The `args` returned to the `onCellClick` callback is of type `OnEventArgs` which is the following:
 ```javascript
-{
+export interface OnEventArgs {
+  row: number;
+  cell: number;
   columnDef: Column;
-  dataContext: any;  // basically the row data
+  dataContext: any;
   dataView: any;
   grid: any;
   gridDefinition: GridOption;
@@ -74,10 +77,33 @@ The `args` returned to the `onCellClick` callback is of type `OnEventArgs` which
 ```
 
 ### Select Editors
-The library ships with two select editors: [singleSelectEditor](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/singleSelectEditor.ts) and the [multipleSelectEditor](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/multipleSelectEditor.ts). Both support the [multiple-select](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/assets/lib/multiple-select) library, but fallback to the bootstrap form-control style if you decide to exclude this library from your build. These editors will work with a list of foreign key values (custom structure not supported) and can be displayed properly with the [collectionFormatter](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/collectionFormatter.ts). [example 3](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example3.ts) has all the details for you to get started with these editors. Finally, the select editor collection can be filtered similar to the select filters. See https://github.com/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-filterbysortby for more details and remember to use `columnDef.params` instead of `columnDef.filter` 
+The library ships with two select editors: [singleSelectEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/singleSelectEditor.ts) and the [multipleSelectEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/multipleSelectEditor.ts). Both support the [multiple-select](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/assets/lib/multiple-select/multiple-select.js) library, but fallback to the bootstrap form-control style if you decide to exclude this library from your build. These editors will work with a list of foreign key values (custom structure not supported) and can be displayed properly with the [collectionFormatter](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/collectionEditorFormatter.ts). [example 3](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) has all the details for you to get started with these editors.
 
-### Custom Editor
-To create a Custom Editor, simply create a `class` following the [Editor interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts). For an example, you can take a look at the built-in [textEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/textEditor.ts) or for an example with dependency injection take a look at the [dateEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/dateEditor.ts). You can also take a look at the official [SlickGrid Custom Editor](https://github.com/6pac/SlickGrid/wiki/Writing-custom-cell-editors) documentation.
+Here's an example with a `collection`, `collectionFilterBy` and `collectionSortBy`
+
+```javascript
+this.columnDefinitions = [
+  {
+    id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
+    type: FieldType.string,
+    editor: {
+      model: Editors.multipleSelect,
+      collection: Array.from(Array(12).keys()).map(k => ({ value: `Task ${k}`, label: `Task ${k}` })),
+      collectionSortBy: {
+        property: 'label',
+        sortDesc: true
+      },
+      collectionFilterBy: {
+        property: 'label',
+        value: 'Task 2'
+      }
+    }
+  }
+];
+```
+
+### Custom Inline Editor
+To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts) and then use it in your grid with `editor: myCustomEditor` and that should be it. 
 
 **To use dependency injection with an `Editor` make sure your aurelia dependencies are before the `args` constructor parameter. `args` must be the last parameter in your constructor because we wrap all `Editors` in Aurelia's `Factory` resolver so DI can work with slickgrid `Editors`** 
 
@@ -101,12 +127,17 @@ export class IntegerEditor implements Editor {
 ```
 
 ##### Use it in your Column Definition
+For Custom Editor class example, take a look at [custom-inputEditor.ts](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/custom-inputEditor.ts)
+
 ```javascript
 this.columnDefinitions = [
-   {
-      id: 'edit', field: 'id',
-      editor: myCustomEditor
-   },
-   // ...
+  {
+    id: 'title2', name: 'Title, Custom Editor', field: 'title',
+    type: FieldType.string,
+    editor: {
+      model: Editors.custom,        // use the "custom" type
+      customEditor: CustomInputEditor // reference your custom editor class
+    },
+  }
 ];
 ```
