@@ -1,3 +1,5 @@
+##### updated doc to `2.x` version
+
 ### Description
 Compound filters are a combination of 2 elements (Operator Select + Input Filter) used as a filter on a column. This is very useful to make it obvious to the user that there are Operator available and even more useful with a date picker (`Flatpickr`). 
 
@@ -6,14 +8,14 @@ Compound filters are a combination of 2 elements (Operator Select + Input Filter
 
 ### Types Available
 There are 2 types of compound filters available
-1. `FilterType.compoundInput` adds an Operator combine to an Input Filter.
-2. `FilterType.compoundDate` adds an Operator combine to a Date Picker (flatpickr).
+1. `Filters.compoundInput` adds an Operator combine to an Input Filter.
+2. `Filters.compoundDate` adds an Operator combine to a Date Picker (flatpickr).
 
 ### SASS Styling
 You can change the `$flatpickr-bgcolor` and any of the `$compound-filter-X` SASS [variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss#L126) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Styling)
 
 ### How to use CompoundInput Filter
-Simply set the flag `filterable` to True and use the filter type `FilterType.compoundInput`. Here is an example with a full column definition: 
+Simply set the flag `filterable` to True and use the filter type `Filters.compoundInput`. Here is an example with a full column definition: 
 ```javascript 
 // define you columns, in this demo Effort Driven will use a Select Filter
 this.columnDefinitions = [      
@@ -23,7 +25,7 @@ this.columnDefinitions = [
     formatter: Formatters.percentCompleteBar, 
     type: FieldType.number, 
     filterable: true, 
-    filter: { type: FilterType.compoundInput }
+    filter: { model: Filters.compoundInput }
   }
 ];
 
@@ -37,7 +39,7 @@ The column definition `type` will affect the list of Operators shown, for exampl
 
 
 ### How to use CompoundDate Filter
-Again set the column definition flag `filterable: true` and use the filter type `FilterType.compoundDate`. Here is an example with a full column definition: 
+Again set the column definition flag `filterable: true` and use the filter type `Filters.compoundDate`. Here is an example with a full column definition: 
 ```javascript 
 // define you columns, in this demo Effort Driven will use a Select Filter
 this.columnDefinitions = [      
@@ -46,7 +48,7 @@ this.columnDefinitions = [
   { id: 'usDateShort', name: 'US Date Short', field: 'usDateShort', 
     type: FieldType.dateUsShort, 
     filterable: true, 
-    filter: { type: FilterType.compoundDate }
+    filter: { model: Filters.compoundDate }
   }
 ];
 
@@ -70,7 +72,7 @@ this.columnDefinitions = [
     type: FieldType.dateUtc, 
     formatter: Formatters.dateTimeIso,     
     outputType: FieldType.dateTimeIso, 
-    filterable: true, filter: { type: FilterType.compoundDate } 
+    filterable: true, filter: { model: Filters.compoundDate } 
   }
 ];
 
@@ -94,7 +96,7 @@ this.columnDefinitions = [
     type: FieldType.dateUtc, 
     formatter: Formatters.dateTimeIsoAmPm, 
     outputType: FieldType.dateTimeIsoAmPm, 
-    filterable: true, filter: { type: FilterType.compoundDate } 
+    filterable: true, filter: { model: Filters.compoundDate } 
   }
 ];
 
