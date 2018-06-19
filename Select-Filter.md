@@ -1,4 +1,4 @@
-updated doc to `2.x` version
+##### updated doc to `2.x` version
 
 ### index
 - [demo](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#demo)
