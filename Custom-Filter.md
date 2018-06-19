@@ -1,3 +1,5 @@
+##### updated doc to `1.x` version
+
 ### Description
 You can also create your own Custom Filter with any html/css you want and/or jQuery library you wish to use. Aurelia template (View) are not supported at this point, if you wish to contribute on that end then I certainly accept PR (Pull Request). 
 
@@ -14,7 +16,7 @@ You can also create your own Custom Filter with any html/css you want and/or jQu
 1. You first need to create a `class` using the [Filter interface](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/filter.interface.ts). Make sure to create all necessary public properties and functions. 
  - You can see a demo with a [custom-inputFilter.ts](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/custom-inputFilter.ts) that is used in the [demo - example 4](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4)
 2. There are two methods to use your custom filters on the grid.
-   1.  Simply set the `columnDefinition.filter.type` to `FilterType.custom` and instantiate your class with `new` (can also use dependency injection in the constructor if you wish). Here is an example with a custom input filter: 
+   1.  Simply set the `columnDefinition.filter.model` to your new custom Filter class and instantiate it with `new` (you can also use dependency injection in the constructor if you wish). Here is an example with a custom input filter: 
    ```javascript 
    // define you columns, in this demo Effort Driven will use a Select Filter
    this.columnDefinitions = [      
@@ -22,8 +24,7 @@ You can also create your own Custom Filter with any html/css you want and/or jQu
      { id: 'description', name: 'Description', field: 'description', type: FieldType.string,
        filterable: true, 
        filter: {
-          type: FilterType.custom,
-          customFilter: new CustomInputFilter() // create a new instance to make each Filter independent from each other
+          model: new CustomInputFilter() // create a new instance to make each Filter independent from each other
        }
      }
    ];
@@ -33,17 +34,17 @@ You can also create your own Custom Filter with any html/css you want and/or jQu
       enableFiltering: true
    };
    ```
-   2. Register your filter with the `registerTransient` method on the aurelia container in the startup file using the `FILTER_PLUGIN_NAME` the library exposes to register all of its filters. This registration is usually in `main.ts` or `main.js`. Then in your view model pass your custom filter's `filterType` property value to `columnDefinition.filter.type` property as a string. Here is that example:
+   2. Register your filter with the `registerTransient` method on the aurelia container in the startup file using the `FILTER_PLUGIN_NAME` the library exposes to register all of its filters. This registration is usually in `main.ts` or `main.js`. Then in your view model pass your custom filter's `Filters` property value to `columnDefinition.filter.type` property as a string. Here is that example:
 
    **myCustomFilter.ts**
    ```typescript
    export class MyCustomFilter implements Filter {
      private $filterElm: any;
      grid: any;
-     searchTerm: string | number | boolean;
+     searchTerms: SearchTerm[];
      columnDef: Column;
      callback: FilterCallback;
-     filterType: 'my-custom-filter'
+     operator: OperatorType | OperatorString = OperatorType.equal;
    
      init(args: FilterArguments) {
        // ...logic
@@ -99,17 +100,15 @@ By default, the library uses the [inputFilter](https://github.com/ghiscoding/aur
 ```typescript
   aurelia.use.feature(PLATFORM.moduleName('aurelia-slickgrid/index'), config => {
     // change any of the default global options
-    config.options.defaultFilterType = 'myCustomFilter' // or you can use another library Filter
+    config.options.defaultFilter = CustomInputEditor // or you can use another library Filter
 });
 ```
 
-
 ### Default Search Term(s)
 If you want to load the grid with certain default filter(s), you can use the following optional properties:
-- `searchTerm` (single value) with `singleSelect` or `select`
-- `searchTerms` (array of values) with `multipleSelect`
+- `searchTerms` (array of values)
 
-For example, setting a default value into an `input` element, you can simply get the search term with `columnDef.filter.searchTerm` and set the default value in jquery with `$(filterElm).val(this.searchTerm);`
+For example, setting a default value into an `input` element, you can simply get the search term with `columnDef.filter.searchTerms` and set the default value in jquery with `$(filterElm).val(this.searchTerms);`
 
 ### Collection 
 If you want to pass a `collection` to your filter (for example, a multiple-select needs a select list of options), you can then use it in your custom filter through `columnDef.filter.collection`
