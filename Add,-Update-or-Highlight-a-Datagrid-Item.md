@@ -9,18 +9,29 @@ When working with the grid, you might want to Add / Update or Hightlight an item
 
 ## Add an Item (row)
 Please note that you need to provide the `id` by yourself and remember that it has to be **unique**, else the `Slickgrid DataView` will throw you an error in the console.
-### Component
-```javascript
-import { autoinject } from 'aurelia-framework';
-import { GridExtraService } from 'aurelia-slickgrid';
 
-@autoinject ()
+##### View
+```html
+<aurelia-slickgrid 
+    grid-id="gridId" 
+    column-definitions.bind="columnDefs" 
+    grid-options.bind="gridOptions" 
+    dataset.bind="myDataset"
+    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+  </aurelia-slickgrid>
+```
+
+##### ViewModel
+```javascript
+import { AureliaGridInstance} from 'aurelia-slickgrid';
+
 export class GridBasicComponent {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];
 
-  constructor(private gridExtraService: GridExtraService) {
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
   }
 
   addNewItem() {
@@ -30,28 +41,28 @@ export class GridBasicComponent {
     };
 
     // add the item to the grid
-    this.gridExtraService.addItemToDatagrid(newItem);
+    this.aureliaGrid.gridService.addItemToDatagrid(newItem);
   }
 }
 ```
 
 ## Update an Item (row)
 Updating an item is very similar to adding an item. It does not require you to know the row number, it will try to find it by itself (it uses the "id" for that). 
-### Component
+##### ViewModel
 ```javascript
-import { autoinject } from 'aurelia-framework';
-import { GridExtraService } from 'aurelia-slickgrid';
+import { AureliaGridInstance } from 'aurelia-slickgrid';
 
-@autoinject ()
 export class GridBasicComponent {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];
 
-  constructor(private gridExtraService: GridExtraService) {}
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
 
   updateItem(upItem) {
-    this.gridExtraService.updateDataGridItem(upItem);
+    this.aureliaGrid.gridService.updateDataGridItem(newItem);
   }
 }
 ```
@@ -62,8 +73,7 @@ Take a look at all the available [SASS variables](https://github.com/ghiscoding/
 
 ### Component
 ```javascript
-import { autoinject } from 'aurelia-framework';
-import { GridExtraService } from 'aurelia-slickgrid';
+import { AureliaGridInstance } from 'aurelia-slickgrid';
 
 @autoinject ()
 export class GridBasicComponent {
@@ -71,13 +81,15 @@ export class GridBasicComponent {
   gridOptions: GridOption;
   dataset: any[];
 
-  constructor(private gridExtraService: GridExtraService) {}
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
 
   updateItem(rowNumber) {
     const fadingDelay = 2000; // in milliseconds
 
     // you can pass an optional fading delay (1500ms by default)
-    this.gridExtraService.highlightRow(rowNumber, fadingDelay);
+    this.aureliaGrid.gridService.highlightRow(rowNumber, fadingDelay);
   }
 }
 ```
