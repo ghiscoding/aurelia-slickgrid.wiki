@@ -12,7 +12,7 @@ SlickGrid has a nice amount of [Grid Events](https://github.com/6pac/SlickGrid/w
 #### Event Dispatch is the preferred way to access any [Slick Grid](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events)
 All the Slick Grid events (and DataView) are exposed through Event Dispatch and are available as `(sgOnX)`and that's it.
 
-All the Slick Grid and DataView Events typically start with `onX` will become `sg-on-x` in Aureli. There are 2 prefixes in Aurelia-Slickgrid, all events that are built in the lib have the prefix `asg-...` and all Slick Grid & DataView Events have the prefix `sg-...`. For example the Slick Grid `onClick` Event will be called as `sg-on-click` in the Aurelia-Slickgrid component.
+All the Slick Grid and DataView Events typically start with `onX` will become `sg-on-x` in Aureli. There are 2 prefixes in Aurelia-Slickgrid, all events that are built in the lib have the prefix `asg-...` and all Slick Grid & DataView Events have the prefix `sg-...`. For example the Slick Grid `onClick` Event will be called as `sg-on-click.delegate` in the Aurelia-Slickgrid component.
 
 ##### View
 ```html
@@ -23,8 +23,9 @@ All the Slick Grid and DataView Events typically start with `onX` will become `s
     grid-options.bind="gridOptions" 
     dataset.bind="myDataset"
     asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
-    sg-on-click.delegate="handleClick($event.detail.eventData, $event.detail.args)"
-    sg-on-mouse-enter.delegate="handleMouse($event.detail.eventData, $event.detail.args)">
+    sg-on-click.delegate="onCellClicked($event.detail.eventData, $event.detail.args)"
+    sg-on-cell-change.delegate="onCellChanged($event.detail.eventData, $event.detail.args)"
+    sg-on-mouse-enter.delegate="onMouseEntered($event.detail.eventData, $event.detail.args)">
   </aurelia-slickgrid>
 </template>
 ```
@@ -49,9 +50,17 @@ export class GridExample {
     // this.aureliaGrid.resizerService.resizeGrid(10);
   }
 
+  onCellClicked(e, args) {
+    // do something
+  }
+
   onCellChanged(e, args) {
     this.updatedObject = args.item;
     this.aureliaGrid.resizerService.resizeGrid(10);
+  }
+
+  onMouseEntered(e, args) {
+    // do something
   }
 }
 ```
