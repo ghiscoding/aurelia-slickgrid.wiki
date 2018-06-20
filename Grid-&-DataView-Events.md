@@ -2,7 +2,7 @@
 
 SlickGrid has a nice amount of [Grid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events) which you can use by simply hook a `subscribe` to them (the `subscribe` are a custom `SlickGrid Event` and are **NOT** an `RxJS Observable` type but they very similar). There are 3 options to get access to all these events (For the first 2 you will have to get access to the `Grid` and the `DataView` objects which are exposed in `Aurelia-Slickgrid`):
 
-The number 1. is the preferred way 
+**From the list below, the number 1. is the preferred way**
 
 1. with `delegate` Event Dispatch binding so you can add event handlers in your view. This library bubbles all events for the Grid and DataView by converting the camelcase methods to kebab case (ie. onMouseEnter will be sg-on-mouse-enter. "sg" (SlickGrid) is just an identifier to indicate the event is dispatched from slickgrid). Also, we expose events emitted from the `AureliaSlickgridCustomElement` (see [Example with Event Aggregators](#example-with-event-aggregators)). Slickgrid's EventData and Args parameters will be passed via $event.detail.eventData and $event.detail.args
 2. with `bindable` values, so you can just call `gridChanged` and/or `dataviewChanged`
