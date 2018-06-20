@@ -1,9 +1,16 @@
+##### updated doc to `2.x` version
+
 SlickGrid has a nice amount of [Grid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events) which you can use by simply hook a `subscribe` to them (the `subscribe` are a custom `SlickGrid Event` and are **NOT** an `RxJS Observable` type but they very similar). There are 3 options to get access to all these events (For the first 2 you will have to get access to the `Grid` and the `DataView` objects which are exposed in `Aurelia-Slickgrid`):
 
 1. with `bindable` values, so you can just call `gridChanged` and/or `dataviewChanged`
 2. with `EventAggregator` has multiple event aggregators available (`Aurelia-Slickgrid` uses `publish` when the `Grid` and `DataView` becomes ready). Once you can the `grid` and/or `dataview` objects, you can then hook to any of the [SlickGrid Grid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) and/or [SlickGrid DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events).  
 3. with `delegate` binding so you can add event handlers in your view. This library bubbles all events for the Grid and DataView by converting the camelcase methods to kebab case (ie. onMouseEnter will be sg-on-mouse-enter. "sg" (SlickGrid) is just an identifier to indicate the event is dispatched from slickgrid). Also, we expose events emitted from the `AureliaSlickgridCustomElement` (see [Example with Event Aggregators](#example-with-event-aggregators)). Slickgrid's EventData and Args parameters will be passed via $event.detail.eventData and $event.detail.args. For example:
 
+
+### Example with Event Dispatch `(sgOnX)`
+#### Event Dispatch is the preferred way to access any [Slick Grid](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events)
+All the Slick Grid events (and DataView) are exposed through Event Dispatch and are available as `(sgOnX)`and that's it, for example
+##### View
 ```html
 <template>
   <aurelia-slickgrid 
@@ -16,6 +23,18 @@ SlickGrid has a nice amount of [Grid Events](https://github.com/6pac/SlickGrid/w
     sg-on-mouse-enter.delegate="handleMouse($event.detail.eventData, $event.detail.args)">
   </aurelia-slickgrid>
 </template>
+```
+
+##### ViewModel
+Hook yourself to the Changed event of the bindable grid object.
+
+```javascript
+export class GridExample {
+  onCellChanged(e, args) {
+    this.updatedObject = args.item;
+    this.angularGrid.resizerService.resizeGrid(10);
+  }
+}
 ```
 
 ### Example with Event Aggregators
