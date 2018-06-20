@@ -109,10 +109,18 @@ export class GridEditorComponent {
   gridOptions: GridOption;
   dataset: any[];  
   dataviewObj: any;
+  onCellChangeSubscriber: any;
+  onCellClickSubscriber: any;
 
   constructor(private controlService: ControlAndPluginService) {
     // define the grid options & columns and then create the grid itself
     this.defineGrid();
+  }
+
+  detached() {
+    // don't forget to unsubscribe to the Slick Grid Events
+    this.onCellChangeSubscriber.unsubscribe();
+    this.onCellClickSubscriber.unsubscribe();
   }
 
   defineGrid() {
@@ -140,12 +148,12 @@ export class GridEditorComponent {
   }
 
   subscribeToSomeGridEvents(grid) {
-    grid.onCellChange.subscribe((e, args) => {
+    this.onCellChangeSubscriber = grid.onCellChange.subscribe((e, args) => {
       console.log('onCellChange', args);
       // for example, CRUD with WebAPI calls
     });
 
-    grid.onClick.subscribe((e, args) => {
+    this.onCellClickSubscriber = grid.onClick.subscribe((e, args) => {
       const column = GridExtraUtils.getColumnDefinitionAndData(args);
 
       if (column.columnDef.id === 'delete') {
@@ -169,12 +177,20 @@ Aurelia-Slickgrid (starting with version `1.3.x`) have the following Events that
 
 ##### ViewModel
 ```javascript
+gridCreatedSubscriber: Subscription;
+gridBeforeCreationSubscriber: Subscription;
+
 constructor(private ea: EventAggregator) {
-  ea.subscribe('onGridCreated', (grid) => {
+  this.gridCreatedSubscriber = ea.subscribe('onGridCreated', (grid) => {
     this.gridObj = grid;
   });
-  ea.subscribe('onBeforeGridDestroy', (resp) => {
+  this.gridBeforeCreationSubscriber = ea.subscribe('onBeforeGridDestroy', (resp) => {
     console.log('onBeforeGridDestroy', resp);
   });
+}
+
+detached() {
+  this.gridCreatedSubscriber.dispose();
+  this.gridBeforeCreationSubscriber.dispose();
 }
 ```
