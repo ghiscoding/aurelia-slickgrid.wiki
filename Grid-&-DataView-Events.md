@@ -12,7 +12,7 @@ SlickGrid has a nice amount of [Grid Events](https://github.com/6pac/SlickGrid/w
 #### Event Dispatch is the preferred way to access any [Slick Grid](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events)
 All the Slick Grid events (and DataView) are exposed through Event Dispatch and are available as `(sgOnX)`and that's it.
 
-All the Slick Grid and DataView Events typically start with `onX` will become `sg-on-x` in Aureia, for example `onClick` will become `sg-on-click` in Aurelia. There are 2 prefixes in Aurelia-Slickgrid, all events that are built in the lib have the prefix `asg-...` and all Slick Grid & DataView Events have the prefix `sg-...`
+All the Slick Grid and DataView Events typically start with `onX` will become `sg-on-x` in Aurelia, for example `onClick` will become `sg-on-click` in Aurelia. There are 2 prefixes in Aurelia-Slickgrid, all events that are built in the lib have the prefix `asg-...` and all Slick Grid & DataView Events have the prefix `sg-...`
 
 ##### View
 ```html
