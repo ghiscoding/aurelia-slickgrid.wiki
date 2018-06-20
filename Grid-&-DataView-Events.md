@@ -11,8 +11,7 @@ SlickGrid has a nice amount of [Grid Events](https://github.com/6pac/SlickGrid/w
     column-definitions.bind="columnDefs" 
     grid-options.bind="gridOptions" 
     dataset.bind="myDataset"
-    grid-height="400" 
-    grid-width="800"
+    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
     sg-on-click.delegate="handleClick($event.detail.eventData, $event.detail.args)"
     sg-on-mouse-enter.delegate="handleMouse($event.detail.eventData, $event.detail.args)">
   </aurelia-slickgrid>
