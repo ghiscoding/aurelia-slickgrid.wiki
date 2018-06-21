@@ -1,3 +1,5 @@
+##### updated doc to `2.x` version
+
 #### index
 - [Demo](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#demo)
 - [Description](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#description)
