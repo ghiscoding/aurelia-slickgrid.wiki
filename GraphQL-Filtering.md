@@ -96,3 +96,45 @@ export class Example {
 ```
 
 From the previous example, you can see that the `orderBy` keeps the (.) dot notation, while the `nodes` is exploded as it should `billing { street }}`. So keep this in mind while building your backend GraphQL service.
+
+### Extra Query Arguments
+If you want to pass extra arguments outside of the `filterBy` argument, that will be used for the life of the grid. You can do so by using the `extraQueryArguments` which accept an array of field/value. For example, let say you want to load a grid of items that belongs to a particular user (with a `userId`). You can pass the `extraQueryArguments` to the `backendServiceApi` `options` property, like so
+
+##### Component
+```javascript
+this.gridOptions = {
+    backendServiceApi: {
+      service: new GraphqlService(),
+      process: (query) => this.userService.getAll<User[]>(query),
+      options: {
+        columnDefinitions: this.columnDefinitions,
+        datasetName: 'users',
+        extraQueryArguments: [{
+          field: 'userId',
+          value: 123
+        }]
+      }
+    }
+  };
+}
+```
+
+##### GraphQL Query
+```javascript
+// the orderBy/filterBy fields will keep the dot notation while nodes are exploded
+{
+  users(first: 20, offset: 0, userId: 123) {
+    totalCount,
+    nodes {
+      name,
+      company,
+      billing {
+        address {
+          street,
+          zip
+        }
+      }
+    }
+  }
+}
+```
