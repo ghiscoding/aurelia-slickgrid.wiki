@@ -51,11 +51,10 @@ As you can see, you mainly need to define which service to use (GridODataService
 ```javascript
 import { autoinject } from 'aurelia-framework';
 import { HttpClient } from 'aurelia-http-client';
-import { AureliaGridInstance } from 'aurelia-slickgrid';
+import { GridOdataService } from 'aurelia-slickgrid';
 
 @autoinject()
 export class Example {
-  aureliaGrid: AureliaGridInstance;
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset = [];
@@ -65,10 +64,6 @@ export class Example {
 
     // define the grid options & columns and then create the grid itself
     this.defineGrid();
-  }
-
-  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
-    this.aureliaGrid = aureliaGrid;
   }
 
   defineGrid() {
