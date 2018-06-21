@@ -1,3 +1,5 @@
+##### updated doc to `2.x` version
+
 ##### index
 - [filterBy](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Filtering#filterby)
 - [Complex Objects](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Filtering#complex-objects)
@@ -60,7 +62,7 @@ export class Example {
 
     this.gridOptions = {
       backendServiceApi: {
-        service: this.graphqlService,
+        service: new GraphqlService(),
         process: (query) => this.userService.getAll<User[]>(query),
         options: {
           datasetName: 'users',
