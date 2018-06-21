@@ -33,7 +33,7 @@ One of the very first thing that you need to do is to provide the `SlickGrid Dat
    grid-id="grid1" 
    column-definitions.bind="columnDefinitions" 
    grid-options.bind="gridOptions" dataset.bind="dataset"
-   sg-on-dataview-created.delegate="onDataviewCreated($event.detail)">
+   asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 ##### ViewModel
@@ -47,6 +47,7 @@ export class Example {
 
   onDataviewCreated(dataview) {
     this.dataviewObj = dataview;
+
   }
 ```
 
