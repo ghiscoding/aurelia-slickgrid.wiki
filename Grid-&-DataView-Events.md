@@ -50,6 +50,10 @@ export class GridExample {
     // this.aureliaGrid.resizerService.resizeGrid(10);
   }
 
+  attached() {
+    // populate the grid
+  }
+
   onCellClicked(e, args) {
     // do something
   }
