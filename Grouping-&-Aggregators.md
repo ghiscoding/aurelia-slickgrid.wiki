@@ -41,13 +41,20 @@ One of the very first thing that you need to do is to provide the `SlickGrid Dat
 ```javascript
 
 export class Example {
-  columnDefinitions: Column[];
-  gridOptions: GridOption;
-  dataviewObj: any;
+  aureliaGrid: AureliaGridInstance;
+  gridObj: any;
+  dataViewObj: any;
 
-  onDataviewCreated(dataview) {
-    this.dataviewObj = dataview;
+  aureliaGridReady(aureliaGrid: any) {
+    this.aureliaGrid = aureliaGrid;
 
+    // the Aurelia Grid Instance exposes both Slick Grid & DataView objects
+    this.gridObj = aureliaGrid.slickGrid;
+    this.dataViewObj = aureliaGrid.dataView;
+  }
+
+  attached() {
+    // populate the grid
   }
 ```
 
