@@ -1,3 +1,5 @@
+##### updated doc to `2.x` version
+
 GraphQL Backend Service (for Pagination purposes) to get data from a backend server with the help of GraphQL.
 
 ### Note
@@ -44,21 +46,18 @@ As you can see, you mainly need to define which service to use (GridODataService
 
 ##### Code
 ```javascript
-import { inject } from 'aurelia-framework';
+import { autoinject } from 'aurelia-framework';
 import { HttpClient } from 'aurelia-http-client';
 import { GraphqlService } from 'aurelia-slickgrid';
 
-@inject(HttpClient, GraphqlService)
+@autoinject()
 export class Example {
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset = [];
-  http;
-  graphqlService;
 
-  constructor(http, graphqlService) {
+  constructor(http) {
     this.http = http;
-    this.graphqlService = graphqlService;
 
     // define the grid options & columns and then create the grid itself
     this.defineGrid();
@@ -78,6 +77,20 @@ export class Example {
         totalItems: 0
       },
       backendServiceApi: {
+        service: new GraphqlService(),
+
+        // add some options to the backend service to work
+        // shown below is the minimum setup for the service to work correctly
+        options: {
+          columnDefinitions: this.columnDefinitions,
+          datasetName: 'users',
+          paginationOptions: {
+            first: 25,
+            offset: 0
+          }
+        },
+
+        // define all the on Event callbacks
         preProcess: () => this.displaySpinner(true),
         process: (query) => this.getCustomerApiCall(query),
         postProcess: (response) => {
