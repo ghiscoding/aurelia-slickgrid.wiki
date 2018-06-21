@@ -1,3 +1,5 @@
+##### updated doc to `2.x` version
+
 OData Backend Service (for Pagination purposes) to get data from a backend server with the help of OData.
 
 ### Note
@@ -12,6 +14,12 @@ To connect a backend service into `Aurelia-Slickgrid`, you simply need to modify
 ### TypeScript Signature
 ```javascript
 backendServiceApi: {
+  // Backend Service instance (could be OData or GraphQL Service)
+  service: BackendService;
+
+  // add any options you might want to provide to the backend service
+  options: OdataOption | GraphqlServiceOption;
+
   // On init (or on page load), what action to perform?
   onInit?: (query: string) => Promise<any> | Observable<any>;
 
@@ -23,9 +31,6 @@ backendServiceApi: {
 
   // After executing the query, what action to perform? For example, stop the spinner
   postProcess: (response: any) => void;
-
-  // Backend Service instance (could be OData or GraphQL Service)
-  service: BackendService;
 
   // Throttle the amount of requests sent to the backend. Default to 750ms
   filterTypingDebounce?: number;
@@ -44,31 +49,28 @@ As you can see, you mainly need to define which service to use (GridODataService
 
 ##### Code
 ```javascript
-import { inject } from 'aurelia-framework';
+import { autoinject } from 'aurelia-framework';
 import { HttpClient } from 'aurelia-http-client';
-import { GridOdataService } from 'aurelia-slickgrid';
+import { AureliaGridInstance } from 'aurelia-slickgrid';
 
-@inject(HttpClient, GridOdataService)
+@autoinject()
 export class Example {
+  aureliaGrid: AureliaGridInstance;
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset = [];
-  http;
-  odataService;
 
-  constructor(http, odataService) {
+  constructor(http) {
     this.http = http;
-    this.odataService = odataService;
-
-    // initialize some options, we can choose how the WebAPI will return it's value (camelCase or PascalCase)
-    this.odataService.initOptions({
-      caseType: CaseType.pascalCase,
-      top: defaultPageSize
-    });
 
     // define the grid options & columns and then create the grid itself
     this.defineGrid();
   }
+
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
   defineGrid() {
     this.columnDefinitions = [
       // your column definitions
@@ -83,14 +85,18 @@ export class Example {
         totalItems: 0
       },
       backendServiceApi: {
+        service: new GridOdataService(),
+        // define all the on Event callbacks
+        options: {
+          caseType: CaseType.pascalCase,
+          top: defaultPageSize
+        },
         preProcess: () => this.displaySpinner(true),
         process: (query) => this.getCustomerApiCall(query),
         postProcess: (response) => {
           this.displaySpinner(false);
           this.getCustomerCallback(response);
-        },
-        filterTypingDebounce: 700,
-        service: this.odataService
+        }
       }
     };
   }
