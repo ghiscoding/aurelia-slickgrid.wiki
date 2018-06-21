@@ -1,3 +1,5 @@
+##### updated doc to `2.x` version
+
 ### Demo
 
 #### Header Button Plugin
@@ -16,9 +18,9 @@ Technically, it's enable by default and so you don't have anything to do to enjo
 ## Customization 
 ### Custom Commands
 The Header Menu also comes, by default, with a list of custom commands
-- Sort Ascending (you can hide it with `showSortCommands: false`)
-- Sort Descending (you can hide it with `showSortCommands: false`)
-- Hide Column (you can hide it with `showColumnHideCommand: false`)
+- Sort Ascending (you can hide it with `hideSortCommands: true`)
+- Sort Descending (you can hide it with `hideSortCommands: true`)
+- Hide Column (you can hide it with `hideColumnHideCommand: true`)
 
 This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `headerMenuItems` that will go under each column definition and define `onCommand` callbacks) in your Grid Options. For example, `Aurelia-Slickgrid` is configured by default with these settings (you can overwrite any one of them): 
 ```javascript
@@ -62,8 +64,8 @@ For more info on all the available properties of the custom commands, you can re
 You can change any of the default command icon(s) by changing the `icon[X-command]`, for example, see below for the defaults.
 ```javascript
 this.gridOptions = {
-   enableGridMenu: true,
-   gridMenu: {
+   enableHeaderMenu: true,
+   headerMenu: {
      iconColumnHideCommand: 'fa fa-times'
      iconSortAscCommand: 'fa fa-sort-asc'
      iconSortDescCommand: 'fa fa-sort-desc',
