@@ -55,8 +55,8 @@ export class MyApp {
     this.aureliaGrid = aureliaGrid;
 
     // the Aurelia Grid Instance exposes both Slick Grid & DataView objects
-    this.gridObj = angularGrid.slickGrid;
-    this.dataViewObj = angularGrid.dataView;
+    this.gridObj = aureliaGrid.slickGrid;
+    this.dataViewObj = aureliaGrid.dataView;
   }
 
   /** Change dynamically `autoEdit` grid options */
