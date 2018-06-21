@@ -41,6 +41,7 @@ export class Example1 {
     this.gridOptions = {
       enableAutoResize: true,
       enableCellNavigation: true,
+      enableCheckboxSelector: true,
       enableRowSelection: true
     }
   }
@@ -99,6 +100,7 @@ export class Example1 {
     this.gridOptions = {
       enableAutoResize: true,
       enableCellNavigation: true,
+      enableCheckboxSelector: true,
       enableRowSelection: true,
       rowSelectionOptions: {
         // True (Single Selection), False (Multiple Selections)
@@ -117,26 +119,30 @@ export class Example1 {
 It's preferable to use the `with delegate`, but if you really wish, you can also use directly the SlickGrid event that you can subscribe to. However, don't forget to unsubscribe to a SlickGrid event.
 #### ViewModel
 ```javascript
-this.gridOptions = {
-  enableAutoResize: true,
-  enableCellNavigation: true,
-  enableCheckboxSelector: true,
-  enableRowSelection: true,
-  rowSelectionOptions: {
-    // True (Single Selection), False (Multiple Selections)
-    selectActiveRow: false
-  },
-}
-
-gridObjChanged(grid) {
-  grid.onSelectedRowsChanged.subscribe((e, args) => {
-    if (Array.isArray(args.rows)) {
-      this.selectedObjects = args.rows.map(idx => {
-        const item = grid.getDataItem(idx);
-        return item.title || '';
-      });
+export class Example1 {
+  defineGrid() {
+    this.gridOptions = {
+      enableAutoResize: true,
+      enableCellNavigation: true,
+      enableCheckboxSelector: true,
+      enableRowSelection: true,
+      rowSelectionOptions: {
+        // True (Single Selection), False (Multiple Selections)
+        selectActiveRow: false
+      },
     }
-  });
+  }
+
+  gridObjChanged(grid) {
+    grid.onSelectedRowsChanged.subscribe((e, args) => {
+      if (Array.isArray(args.rows)) {
+        this.selectedObjects = args.rows.map(idx => {
+          const item = grid.getDataItem(idx);
+          return item.title || '';
+        });
+      }
+    });
+  }
 }
 ```
 
