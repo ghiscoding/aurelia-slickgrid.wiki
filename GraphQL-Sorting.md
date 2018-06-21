@@ -1,3 +1,5 @@
+##### updated doc to `2.x` version
+
 The implementation of a GraphQL Service requires a certain structure to follow for `Aurelia-Slickgrid` to work correctly (it will fail if your GraphQL Schema is any different than what is shown below).
 
 ### Implementation
@@ -35,14 +37,6 @@ import { GraphqlService } from 'aurelia-slickgrid';
 
 @autoinject()
 export class Sample {
-  constructor(private graphqlService: GraphqlService ) {
-    this.graphqlService.initOptions({
-      datasetName: 'users',
-      columnDefinitions: this.columnDefinitions,
-      keepArgumentFieldDoubleQuotes: true // FALSE by default
-    });
-  }
-
   prepareDatagrid(private graphqlService: GraphqlService ) {
     this.columnDefinitions = [
       { id: 'name', name: 'Name', field: 'name', filterable: true, sortable: true },
@@ -50,6 +44,17 @@ export class Sample {
       { id: 'billingStreet', name: 'Billing Address Street', field: 'billing.address.street', filterable: true, sortable: true },
       { id: 'billingZip', name: 'Billing Address Zip', field: 'billing.address.zip', filterable: true, sortable: true },
     ];
+
+    this.gridOptions = {
+      backendServiceApi: {
+        service: new GraphqlService(),
+        process: (query) => this.userService.getAll<Customer[]>(query),
+        options: {
+          columnDefinitions: this.columnDefinitions,
+          datasetName: 'customers'
+        }
+      }
+    };
   }
 }
 
