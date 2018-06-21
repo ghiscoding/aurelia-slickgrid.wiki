@@ -50,8 +50,6 @@ export class Example {
   gridOptions: GridOption;
   dataset: any[];
 
-  constructor(private graphqlService: GraphqlService ) {}
-
   prepareDatagrid(private graphqlService: GraphqlService ) {
     this.columnDefinitions = [
       { id: 'name', name: 'Name', field: 'name', filterable: true, sortable: true },
