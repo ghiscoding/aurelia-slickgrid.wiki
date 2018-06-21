@@ -1,3 +1,5 @@
+##### updated doc to `2.x` version
+
 #### index
 - [Description](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#descriptions)
 - [Grid State](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-state-1)
