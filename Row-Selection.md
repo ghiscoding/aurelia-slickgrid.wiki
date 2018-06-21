@@ -1,3 +1,5 @@
+##### updated doc to `2.x` version
+
 #### index
 - [Single Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#single-row-selection)
 - [Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#multiple-row-selections)
@@ -15,7 +17,7 @@ For row selection, you can simply play with couple of grid options (see below) a
 ## Single Row Selection
 For a single row selection, you need to `enableCellNavigation` and `enableRowSelection` to `True` and as describe earlier, subscribe to `onSelectedRowsChanged` (for that you need to bind to `(gridChanged)`). There are 2 ways to choose for the implementation of a row selection, option **1.** is the most common option and is the recommend way of doing it.
 
-### 1. with Delegate
+### 1. with Delegate (preferred way)
 You can also do it through a `delegate` since all SlickGrid events are exposed as `delegate`. For more info see [Wiki - OnEvents - `3. delegate`](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 #### View
 ```html
