@@ -1,4 +1,6 @@
-The `Grid Menu` (also known as the `Hamburger Menu`) is now part of `Aurelia-Slickgrid` and is enabled by default (it requires `Slickgrid` version `2.3.10+`). 
+##### updated doc to `2.x` version
+
+The `Grid Menu` (also known as the `Hamburger Menu`) is now part of `Aurelia-Slickgrid` and is enabled by default). 
 
 ## How to use it? 
 #### It's Enabled by default
@@ -13,12 +15,12 @@ The Grid Menu comes, by default, with a `Column Picker`. This brings an easy way
 
 ### Custom Commands
 The Grid Menu also comes, by default, with a list of custom commands
-- Clear all Filters (you can hide it with `showClearAllFiltersCommand: false`)
-- Clear all Sorting (you can hide it with `showClearAllSortingCommand: false`)
-- Toggle the Filter Row (you can hide it with `showToggleFilterCommand: false`)
-- _Export to CSV_ (you can hide it with `showExportCsvCommand: false`)
-- _Export to Text Delimited (you can hide it with `showExportTextDelimitedCommand: false`)
-- _Refresh Dataset_, only shown when using Backend Service API (you can hide it with `showRefreshDatasetCommand: false`)
+- Clear all Filters (you can hide it with `hideClearAllFiltersCommand: true`)
+- Clear all Sorting (you can hide it with `hideClearAllSortingCommand: true`)
+- Toggle the Filter Row (you can hide it with `hideToggleFilterCommand: true`)
+- _Export to CSV_ (you can hide it with `hideExportCsvCommand: true`)
+- _Export to Text Delimited (you can hide it with `hideExportTextDelimitedCommand: true`)
+- _Refresh Dataset_, only shown when using Backend Service API (you can hide it with `hideRefreshDatasetCommand: true`)
 
 This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `customItems` and define `onGridMenuCommand` callback) in your Grid Options. For example, `Aurelia-Slickgrid` is configured by default with these settings (you can overwrite any one of them): 
 ```javascript
