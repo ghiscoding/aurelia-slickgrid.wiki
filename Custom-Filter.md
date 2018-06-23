@@ -138,7 +138,7 @@ this.columnDef.filter.collection.forEach((option: SelectOption) => {
 ```
 
 #### Overriding our default filters
-You are able to override our default supported filters if using `aurelia.container.registerSingleton(FILTER_PLUGIN_NAME, MyCustomFilter)`. Since our `Filter` interface has an optional `filterType` property, you can set it to whatever you wish, and that means you can set it to one of our predefined `FilterType` enums.
+You are able to override our default supported filters if using `aurelia.container.registerSingleton(FILTER_PLUGIN_NAME, MyCustomFilter)`. Since our `Filter` interface has an optional `defaultFilter` property, you can set it to whatever you wish, and that means you can set it to one of our predefined [Filter enum](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/filters/index.ts), you can choose any of them and override the `defaultFilter` in your [Global Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options).
 
 ### How to add Translation?
 
