@@ -34,7 +34,7 @@ You can also create your own Custom Filter with any html/css you want and/or jQu
       enableFiltering: true
    };
    ```
-   2. Register your filter with the `registerTransient` method on the aurelia container in the startup file using the `FILTER_PLUGIN_NAME` the library exposes to register all of its filters. This registration is usually in `main.ts` or `main.js`. Then in your view model pass your custom filter's `Filters` property value to `columnDefinition.filter.type` property as a string. Here is that example:
+   2. Or register your filter with the `registerTransient` method on the aurelia container in the startup file (see the demo [index.ts](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/index.ts). It is recommended to use `registerTransient`, though you could use whatever lifetime you want). This registration is usually in `main.ts` or `main.js`. Then in your view model pass your custom filter to `columnDefinition.filter.model` property and we will use aurelia's container to instantiate your filter. Here is that example:
 
    **myCustomFilter.ts**
    ```typescript
