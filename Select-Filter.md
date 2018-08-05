@@ -219,6 +219,129 @@ import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
 <link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
 ```
 
+#### LabelPrefix / LabelSuffix
+`labelPrefix` and `labelSuffix` were recently added, they are also supported by the `customStructure` and can also be overridden. See [Collection Label Prefix/Suffix](/ghiscoding/Angular-Slickgrid/wiki/Select-Filter#collection-label-prefixsuffix)
+
+### Custom Structure with Translation
+What if you want to use `customStructure` and translate the labels? Simply pass the flag `enableTranslateLabel: true`
+
+```javascript 
+// define you columns, in this demo Effort Driven will use a Select Filter
+this.columnDefinitions = [      
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
+    formatter: Formatters.checkmark, 
+    type: FieldType.boolean,
+    filterable: true,
+    filter: {
+       collection: [
+         { customValue: '', customLabel: '' }, 
+         { customValue: true, customLabel: 'TRUE' }, 
+         { customValue: false, customLabel: 'FALSE' } 
+       ],
+       customStructure: {
+         label: 'customLabel',
+         value: 'customValue'
+       },
+       enableTranslateLabel: true,
+       searchTerms: [], // default selection
+       model: Filters.multipleSelect,
+   }
+];
+```
+
+### Collection FilterBy/SortBy
+You can also pre-sort or pre-filter the collection given to the multipleSelect/singleSelect Filters. Also note that if the `enableTranslateLabel` flag is set to `True`, it will use the translated value to filter or sort the collection. For example:
+```javascript
+// define you columns, in this demo Effort Driven will use a Select Filter
+this.columnDefinitions = [      
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
+    formatter: Formatters.checkmark, 
+    type: FieldType.boolean,
+    filterable: true,
+    filter: {
+       collection: [ 
+         { value: '', label: '' }, 
+         { value: true, label: 'true' }, 
+         { value: false, label: 'false' },
+         { value: undefined, label: 'undefined' }
+       ],
+       collectionFilterBy: {
+          property: 'effortDriven',
+          operator: OperatorType.equal, // defaults to equal when not provided
+          value: undefined
+       },
+       collectionSortBy: {
+          property: 'effortDriven',    // will sort by translated value since "enableTranslateLabel" is true
+          sortDesc: false,             // defaults to "false" when not provided
+          fieldType: FieldType.boolean // defaults to FieldType.string when not provided
+       }, 
+       model: Filters.multipleSelect
+   }
+];
+```
+
+### Collection Label Prefix/Suffix
+You can use `labelPrefix` and/or `labelSuffix` which will concatenate the multiple properties together (`labelPrefix` + `label` + `labelSuffix`) which will used by each Select Filter option label.
+
+For example
+```javascript
+// prepare a multiple-select array to filter with
+// add a suffix to display "x days"
+const multiSelectFilterArray = [];
+for (let i = 0; i < NB_ITEMS; i++) {
+  multiSelectFilterArray.push({ value: i, label: i, labelSuffix: ' days' });
+}
+
+this.columnDefinitions = [
+    { 
+      id: 'duration', name: 'Duration (days)', field: 'duration', 
+      filterable: true,
+      filter: {
+        collection: multiSelectFilterArray,
+        collectionSortBy: {
+          property: 'value',
+          sortDesc: true,
+          fieldType: FieldType.number
+        },
+        model: Filters.multipleSelect,
+        searchTerms: [1, 33, 50], // default selection
+
+        // we could add certain option(s) to the "multiple-select" plugin
+        filterOptions: {
+          maxHeight: 250,
+          width: 175
+        }
+      }
+    }
+];
+```
+
+### Collection Label Render HTML
+By default HTML is not rendered and the `label` will simply show HTML as text. But in some cases you might want to render it, you can do so by enabling the `enableRenderHtml` flag. 
+
+**NOTE:** this is currently only used by the Filters that have a `collection` which are the `MultipleSelect` & `SingleSelect` Filters.
+
+```javascript
+this.columnDefinitions = [
+  { 
+    id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
+    type: FieldType.boolean,
+    filterable: true,
+    filter: {
+      // display checkmark icon when True
+      enableRenderHtml: true,
+      collection: [{ value: '', label: '' }, { value: true, label: 'True', labelPrefix: `<i class="fa fa-check"></i> ` }, { value: false, label: 'False' }],
+      model: Filters.singleSelect
+    }
+  }
+];
+```
+
+#### Change Default DOMPurify (sanitize html)
+If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
+
+
 #### UI Sample
 ##### Filters.multipleSelect
 ![Multiple-Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/multipleSelectFilter.png)
