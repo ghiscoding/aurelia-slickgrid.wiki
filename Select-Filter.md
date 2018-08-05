@@ -204,14 +204,6 @@ this.columnDefinitions = [
 ];
 ```
 
-### Installation 
-#### WebPack
-- modify your `main.ts` file to include the custom version of `multiple-select`
-```javascript
-import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
-import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
-```
-
 #### CLI
 - modify your `aurelia.json` file and import the necessary files, please review the [HOWTO - CLI](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#2-for-aurelia-cli-modify-the-aureliajson-file) for more info
 - modify your `index.html` file and include the proper styling for the custom version of `multiple-select`
@@ -341,6 +333,13 @@ this.columnDefinitions = [
 #### Change Default DOMPurify (sanitize html)
 If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
 
+### Installation 
+#### WebPack
+- modify your `main.ts` file to include the custom version of `multiple-select`
+```javascript
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
+import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
+```
 
 #### UI Sample
 ##### Filters.multipleSelect
