@@ -1,14 +1,13 @@
 ##### updated doc to `2.x` version
 
 #### index
-* [How to Use Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
+* [Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
+   * [Custom Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-inline-editor)
 * [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
 * [onClick Action Editor (icon click)](/ghiscoding/aurelia-slickgrid/wiki/Editors#onclick-action-editor-icon-click)
 * [Select (single/multi) Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#select-editors)
   - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-label-prefixsuffix)
   - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-label-render-html)
-
-* [Custom Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-inline-editor)
 
 ## Inline Editors
 `Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/editors). 
