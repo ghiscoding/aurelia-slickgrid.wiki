@@ -10,6 +10,7 @@
 - [Custom Structure with Translation](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#custom-structure-with-translation)
 - [Collection filterBy/sortBy](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-filterbysortby)
 - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-prefixsuffix)
+- [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-render-html_
 - Installation 
   - [CLI](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli)
   - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
