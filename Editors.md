@@ -49,6 +49,47 @@ What is ideal is to bind to a SlickGrid Event, for that you can take a look at t
 #### Not recommended
 You could also, perform an action after the item changed event with `onCellChange`. However, this is not the recommended way, since it would require to add a `onCellChange` on every every single column definition. 
 
+## Custom Inline Editor
+To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts) and then use it in your grid with `editor: myCustomEditor` and that should be it. 
+
+**To use dependency injection with an `Editor` make sure your aurelia dependencies are before the `args` constructor parameter. `args` must be the last parameter in your constructor because we wrap all `Editors` in Aurelia's `Factory` resolver so DI can work with slickgrid `Editors`** 
+
+Once you are done with the class, just reference it's class name as the `editor`, for example:
+
+##### Class implementing Editor
+```javascript
+export class IntegerEditor implements Editor {
+  constructor(private args: any) {
+    this.init();
+  }
+
+  init(): void {}
+  destroy() {}
+  focus() {}
+  loadValue(item: any) {}
+  serializeValue() {}
+  applyValue(item: any, state: any) {}
+  isValueChanged() {}
+  validate() {}
+}
+```
+
+##### Use it in your Column Definition
+For Custom Editor class example, take a look at [custom-inputEditor.ts](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/custom-inputEditor.ts)
+
+```javascript
+this.columnDefinitions = [
+  {
+    id: 'title2', name: 'Title, Custom Editor', field: 'title',
+    type: FieldType.string,
+    editor: {
+      model: Editors.custom,        // use the "custom" type
+      customEditor: CustomInputEditor // reference your custom editor class
+    },
+  }
+];
+```
+
 ## OnClick Action Editor (icon click)
 Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters)). 
 - The `Formatters.editIcon` will give you a pen icon, while a `Formatters.deleteIcon` is an "x" icon
@@ -161,45 +202,3 @@ this.columnDefinitions = [
 
 ### Change Default DOMPurify Options (sanitize html)
 If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
-
-
-## Custom Inline Editor
-To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts) and then use it in your grid with `editor: myCustomEditor` and that should be it. 
-
-**To use dependency injection with an `Editor` make sure your aurelia dependencies are before the `args` constructor parameter. `args` must be the last parameter in your constructor because we wrap all `Editors` in Aurelia's `Factory` resolver so DI can work with slickgrid `Editors`** 
-
-Once you are done with the class, just reference it's class name as the `editor`, for example:
-
-##### Class implementing Editor
-```javascript
-export class IntegerEditor implements Editor {
-  constructor(private args: any) {
-    this.init();
-  }
-
-  init(): void {}
-  destroy() {}
-  focus() {}
-  loadValue(item: any) {}
-  serializeValue() {}
-  applyValue(item: any, state: any) {}
-  isValueChanged() {}
-  validate() {}
-}
-```
-
-##### Use it in your Column Definition
-For Custom Editor class example, take a look at [custom-inputEditor.ts](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/custom-inputEditor.ts)
-
-```javascript
-this.columnDefinitions = [
-  {
-    id: 'title2', name: 'Title, Custom Editor', field: 'title',
-    type: FieldType.string,
-    editor: {
-      model: Editors.custom,        // use the "custom" type
-      customEditor: CustomInputEditor // reference your custom editor class
-    },
-  }
-];
-```
