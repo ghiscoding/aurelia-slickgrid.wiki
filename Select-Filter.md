@@ -213,7 +213,7 @@ this.columnDefinitions = [
 ```
 
 #### LabelPrefix / LabelSuffix
-`labelPrefix` and `labelSuffix` were recently added, they are also supported by the `customStructure` and can also be overridden. See [Collection Label Prefix/Suffix](/ghiscoding/Angular-Slickgrid/wiki/Select-Filter#collection-label-prefixsuffix)
+`labelPrefix` and `labelSuffix` were recently added, they are also supported by the `customStructure` and can also be overridden. See [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-prefixsuffix)
 
 ### Custom Structure with Translation
 What if you want to use `customStructure` and translate the labels? Simply pass the flag `enableTranslateLabel: true`
