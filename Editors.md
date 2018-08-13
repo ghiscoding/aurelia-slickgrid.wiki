@@ -146,37 +146,35 @@ this.columnDefinitions = [
 ```
 
 ### Collection Label Prefix/Suffix
-You can use `labelPrefix` and/or `labelSuffix` which will concatenate the multiple properties together (`labelPrefix` + `label` + `labelSuffix`) which will used by each Select Filter option label.
+You can use `labelPrefix` and/or `labelSuffix` which will concatenate the multiple properties together (`labelPrefix` + `label` + `labelSuffix`) which will used by each Select Filter option label. You can also use the property `separatorBetweenTextLabels` to define a separator between prefix, label & suffix.
 
-For example
+For example, say you have this collection
 ```javascript
-// prepare a multiple-select array to filter with
-// add a suffix to display "x days"
-const multiSelectFilterArray = [];
-for (let i = 0; i < NB_ITEMS; i++) {
-  multiSelectFilterArray.push({ value: i, label: i, labelSuffix: ' days' });
-}
-
-this.columnDefinitions = [
-    { 
-      id: 'duration', name: 'Duration (days)', field: 'duration', 
-      editor: {
-        collection: multiSelectFilterArray,
-        collectionSortBy: {
-          property: 'value',
-          sortDesc: true,
-          fieldType: FieldType.number
-        },
-        model: Editors.multipleSelect,
-
-        // we could add certain option(s) to the "multiple-select" plugin
-        filterOptions: {
-          maxHeight: 250,
-          width: 175
-        }
-      }
-    }
+const currencies = [ 
+  { symbol: '$', currency: 'USD', country: 'USA' }, 
+  { symbol: '$', currency: 'CAD', country: 'Canada' }
 ];
+```
+
+You can display all of these properties inside your dropdown labels, say you want to show (symbol with abbreviation and country name). Now you can.
+
+So you can create the  `multipleSelect` Filter with a `customStructure` by using the symbol as prefix, and country as suffix. That would make up something like this:
+- $ USD USA
+- $ CAD Canada
+
+with a `customStructure` defined as 
+```javascript
+editor: {
+  collection: this.currencies,
+  customStructure: {
+    value: 'currency',
+    label: 'currency',
+    labelPrefix: 'symbol',
+    labelSuffix: 'country',
+    separatorBetweenTextLabels: ' ' // add white space between each text
+  },
+  model: Editors.multipleSelect
+}
 ```
 
 ### Collection Label Render HTML
