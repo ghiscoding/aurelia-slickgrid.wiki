@@ -108,7 +108,8 @@ export class Example {
     return this.http.createRequest(`/api/getCustomers?${graphqlQuery}`).asGet().send();
   }
 ```
-#### Extra Query Arguments
+
+### Extra Query Arguments
 You can pass extra query arguments to the GraphQL query via the `extraQueryArguments` property defined in the `backendServiceApi.options`. For example let say you have a list of users and your GraphQL query accepts an optional `userId`, you can write it in code this way: 
 ```javascript
 this.gridOptions = {
@@ -152,7 +153,7 @@ The GraphQL query built with these options will be
 }
 ```
 
-#### Changing/Updating Options Dynamically
+### Changing/Updating Options Dynamically
 You might want to change certain options dynamically, for example passing new set of values to `extraQueryArguments`. For that you will have to first keep a reference to your `GraphqlService` instance and then you can call the `updateOptions` method. 
 
 ##### Code Example
