@@ -223,7 +223,9 @@ editor: {
     label: 'currency',
     labelPrefix: 'symbol',
     labelSuffix: 'country',
-    separatorBetweenTextLabels: ' ' // add white space between each text
+  collectionOptions: {
+    separatorBetweenTextLabels: ' ', // add white space between each text
+    includePrefixSuffixToSelectedValues: true // should the selected value include the prefix/suffix in the output format
   },
   model: Editors.multipleSelect
 }
