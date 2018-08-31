@@ -11,7 +11,7 @@
 - [Collection filterBy/sortBy](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-filterbysortby)
 - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-prefixsuffix)
 - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-render-html)
-- [Collection Async Load]()
+- [Collection Async Load](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-async-load)
 - Installation 
   - [CLI](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli)
   - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
