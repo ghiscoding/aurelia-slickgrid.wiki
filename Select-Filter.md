@@ -341,6 +341,56 @@ import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
 import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
 ```
 
+### Collection Async Load
+You can also load the collection asynchronously, but for that you will have to use the `collectionAsync` property, which expect a Promise to be passed (it actually accepts 3 types: `HttpClient`, `FetchClient` or regular `Promise`).
+
+#### Load the collection through an Http call
+
+```javascript
+this.columnDefinitions = [
+    {
+    id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
+    filterable: true,
+    filter: {
+      collectionAsync: this.http.fetch('api/data/pre-requisites'),
+      model: Filters.multipleSelect,
+    }
+  }
+];
+```
+
+#### Modifying the collection afterward
+If you want to modify the `collection` afterward, you simply need to find the associated Column reference from the Column Definition and modify the `collection` property (not `collectionAsync` since that is only meant to be used on page load).
+
+For example
+```javascript
+  addItem() {
+    const lastRowIndex = this.dataset.length;
+    const newRows = this.mockData(1, lastRowIndex);
+
+    // wrap into a timer to simulate a backend async call
+    setTimeout(() => {
+      const requisiteColumnDef = this.columnDefinitions.find((column: Column) => column.id === 'prerequisites');
+      if (requisiteColumnDef) {
+        const filterCollection = requisiteColumnDef.filter.collection;
+
+        if (Array.isArray(collectionFilterAsync)) {
+          // add the new row to the grid
+          this.aureliaGrid.gridService.addItemToDatagrid(newRows[0]);
+
+          // then refresh the Filter "collection", we have 2 ways of doing it
+
+          // 1- Push to the Filter "collection"
+          filterCollection.push({ value: lastRowIndex, label: lastRowIndex, prefix: 'Task' });
+
+          // or 2- replace the entire "collection"
+          filterCollection = [...collection, ...[{ value: lastRowIndex, label: lastRowIndex }]];
+        }
+      }
+    }, 250);
+  }
+```
+
 ### Multiple-select.js Options
 You can use any options from [Multiple-Select.js](http://wenzhixin.net.cn/p/multiple-select) and add them to your `filterOptions` property. However please note that this is a customized version of the original (all original [lib options](http://wenzhixin.net.cn/p/multiple-select/docs/) are available so you can still consult the original site for all options). 
 
