@@ -302,6 +302,7 @@ filter: {
     label: 'currency',
     labelPrefix: 'symbol',
     labelSuffix: 'country',
+  collectionOptions: {
     separatorBetweenTextLabels: ' ' // add white space between each text
   },
   model: Filters.multipleSelect
