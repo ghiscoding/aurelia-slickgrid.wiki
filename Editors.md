@@ -52,7 +52,7 @@ What is ideal is to bind to a SlickGrid Event, for that you can take a look at t
 You could also, perform an action after the item changed event with `onCellChange`. However, this is not the recommended way, since it would require to add a `onCellChange` on every every single column definition. 
 
 ## Custom Inline Editor
-To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts) and then use it in your grid with `editor: myCustomEditor` and that should be it. 
+To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts) and then use it in your grid with `editor: { model: myCustomEditor }` and that should be it. 
 
 **To use dependency injection with an `Editor` make sure your aurelia dependencies are before the `args` constructor parameter. `args` must be the last parameter in your constructor because we wrap all `Editors` in Aurelia's `Factory` resolver so DI can work with slickgrid `Editors`** 
 
@@ -85,8 +85,7 @@ this.columnDefinitions = [
     id: 'title2', name: 'Title, Custom Editor', field: 'title',
     type: FieldType.string,
     editor: {
-      model: Editors.custom,        // use the "custom" type
-      customEditor: CustomInputEditor // reference your custom editor class
+      model: CustomInputEditor // reference your custom editor class
     },
   }
 ];
