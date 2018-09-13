@@ -160,7 +160,6 @@ You might want to change certain options dynamically, for example passing new se
 ```javascript
 export class Example {
   graphqlService: GraphqlService;
-  gridOptions: GridOption;
   columnDefinitions: Column[];
   gridOptions: GridOption;
   
