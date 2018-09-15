@@ -18,19 +18,12 @@ SlickGrid is very flexible and it allows you to change or add CSS Class(es) dyna
 
 ##### Component
 ```typescript
-// VERY IMPORTANT
-// changing CSS Styles only seems to work with Encapsulation set to None
-@Component({
-  styles: ['.duration-bg { background-color: #e9d4f1 !important }'],
-  encapsulation: ViewEncapsulation.None,
-  templateUrl: './grid-additem.component.html'
-})
 export class Example {
   // get the SlickGrid Grid & DataView object references
-  angularGridReady(angularGrid: AngularGridInstance) {
-    this.angularGrid = angularGrid;
-    this.dataView = angularGrid.dataView;
-    this.grid = angularGrid.slickGrid;
+  aureliaGridReady(aureliaGrid : AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+    this.dataView = aureliaGrid.dataView;
+    this.grid = aureliaGrid.slickGrid;
   }
 
   /** 
@@ -81,11 +74,10 @@ Or if you want to apply the styling right after the page load
 ##### Component
 ```typescript
 export class Example {
-
-  angularGridReady(angularGrid: AngularGridInstance) {
-    this.angularGrid = angularGrid;
-    this.dataView = angularGrid.dataView;
-    this.grid = angularGrid.slickGrid;
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+    this.dataView = aureliaGrid.dataView;
+    this.grid = aureliaGrid.slickGrid;
 
     // if you want to change background color of Duration over 50 right after page load,
     // you would put the code here, also make sure to re-render the grid for the styling to be applied right away
