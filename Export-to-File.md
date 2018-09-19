@@ -23,8 +23,9 @@ You can set certain options for the entire grid, for example if you set `exportW
 ```javascript
 this.gridOptions = {
   // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
-  exportWithFormatter: true,
-
+  exportOptions: {
+    exportWithFormatter: true
+  },
   gridMenu: {
     showExportCsvCommand: true,           // true by default, so it's optional
     showExportTextDelimitedCommand: true  // false by default, so if you want it, you will need to enable it
@@ -37,7 +38,7 @@ this.gridOptions = {
 Inside the column definition there are couple of flags you can set and also some behavior that should be aware of:
 - `excludeFromExport` flag, which as it's name suggest will skip that column from the export
 - `exportWithFormatter` flag (same as Grid Options but this flag defined in the Column Definition has higher priority). 
-  - So basically, if `exportWithFormatter` is set to True in the Grid Options, but is set to False in the Column Definition, then the result will be False and will not evalue it's Formatter. 
+  - So basically, if `exportWithFormatter` is set to True in the `exportOptions` of the Grid Options, but is set to False in the Column Definition, then the result will be False and will not evaluate it's Formatter. 
 - `exportCustomFormatter` will let you choose a different Formatter when exporting
   - For example, you might have `formatter: Formatters.checkmark` but you want to see a boolean translated value, in this case you would define an extra property of `customFormatter: Formatters.translateBoolean`. 
 - you can set `exportCsvForceToKeepAsString` flag, this one will wrap the cell value into double quotes and add an equal sign in the front, this is especially useful on a column that could be turned into an exponential number by Excel. For example, we could have "1E06" and without this flag will become (1.0E06) in Excel, unless we enable the flag which will become `="1E06"` which will keep it as a string, also note that it will be shown as "1E06" but if you click on the cell value, you will see `="1E06"`
@@ -74,7 +75,9 @@ this.columnDefinitions = [
 
 this.gridOptions = {
   // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
-  exportWithFormatter: true,
+  exportOptions: {
+    exportWithFormatter: true
+  }
 };
 ```
 What we can see from the example, is that it will use all Formatters (when exist) on this grid, except for the last column "Completed" since that column has explicitly defined `exportWithFormatter: false`
