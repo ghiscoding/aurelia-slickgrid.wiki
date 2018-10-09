@@ -485,7 +485,7 @@ this.columnDefinitions = [
 ];
 ```
 
-##### Display shorter selected label text
+#### Display shorter selected label text
 If we find that our text shown as selected text is too wide, we can choose change that by using `optionLabel` in Custom Structure.
 ```javascript
 this.columnDefinitions = [
