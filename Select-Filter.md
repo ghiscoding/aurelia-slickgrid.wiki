@@ -461,6 +461,9 @@ Couple of small options were added to suit Aurelia-SlickGrid needs, which is why
    - `maxWidth` (defaults to 500, to use when `autoAdjustDropWidthByTextSize` is enabled)
    - `adjustHeightPadding` (defaults to 10, to use when `autoAdjustDropHeight` is enabled), when using `autoAdjustDropHeight` we might want to add a bottom (or top) padding instead of taking the entire available space
    - `maxHeight` (defaults to 275, to use when `autoAdjustDropHeight` is enabled)
+- useSelectOptionLabel` to show different selected label text (on the input select element itself)
+   - `useSelectOptionLabelToHtml` is also available if you wish to render label text as HTML 
+   - for these to work, you have define the `optionLabel` in Custom Structure 
 
 ##### Code
 ```javascript
@@ -475,6 +478,37 @@ this.columnDefinitions = [
         // add any multiple-select.js options (from original or custom version)
         autoAdjustDropPosition: false, // by default set to True, but you can disable it
         position: 'top'
+      }
+    }
+  }
+];
+```
+
+If we find that our text shown as selected text is too wide, we can choose change that by using `optionLabel` in Custom Structure.
+```javascript
+this.columnDefinitions = [
+  {
+    id: 'isActive', name: 'Is Active', field: 'isActive', 
+    filterable: true,
+    filter: {
+      collection: [
+        { value: 1, label: '1', suffix: 'day' }, 
+        { value: 2, label: '2', suffix: 'days' },
+        { value: 3, label: '3', suffix: 'days' },
+        // ...
+      ],
+      model: Filters.multipleSelect, 
+      customStructure: {
+        label: 'label',
+        labelSuffix: 'suffix',
+        value: 'value',
+        optionLabel: 'value', // use value instead to show "1, 2" instead of "1 day, 2 days"
+      },
+      filterOptions: {
+        // use different label to show as selected text
+        // please note the Custom Structure with optionLabel defined 
+        // or use "useSelectOptionLabelToHtml" to render HTML
+        useSelectOptionLabel: true
       }
     }
   }
