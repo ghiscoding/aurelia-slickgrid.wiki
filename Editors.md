@@ -10,8 +10,8 @@
   - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-label-prefixsuffix)
   - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-label-render-html)
   - [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Editors#multiple-selectjs-options)
-- [Validators](/ghiscoding/Angular-Slickgrid/wiki/Editors#validators)
-   - [Custom Validator](/ghiscoding/Angular-Slickgrid/wiki/Editors#custom-validator)
+- [Validators](/ghiscoding/aurelia-slickgrid/wiki/Editors#validators)
+   - [Custom Validator](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-validator)
 
 ## Inline Editors
 `Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/editors). 
