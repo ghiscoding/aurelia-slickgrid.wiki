@@ -289,3 +289,67 @@ this.columnDefinitions = [
 
 ### Change Default DOMPurify Options (sanitize html)
 If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
+
+## Validators
+Each Editor needs to implement the `validate()` method which will be executed and validated before calling the `save()` method. Most Editor will simply validate that the value passed is correctly formed. The Float Editor is one of the more complex one and will first check if the number is a valid float then also check if `minValue` or `maxValue` was passed and if so validate against them. If any errors is found it will return an object of type `EditorValidatorOutput` (see the signature on top).
+
+### Custom Validator
+If you want more complex validation then you can implement your own Custom Validator as long as it implements the following  signature.
+```ts
+export type EditorValidator = (value: any, args?: EditorArgs) => EditorValidatorOutput;
+```
+So the `value` can be anything but the `args` is interesting since it provides multiple properties that you can hook into, which are the following
+```ts
+export interface EditorArgs {
+  column: Column;
+  container: any;
+  grid: any;
+  gridPosition: ElementPosition;
+  item: any;
+  position: ElementPosition;
+  cancelChanges?: () => void;
+  commitChanges?: () => void;
+}
+```
+And finally the Validator Output has the following signature
+```ts
+export interface EditorValidatorOutput {
+  valid: boolean;
+  msg?: string | null;
+}
+```
+
+So if we take all of these informations and we want to create our own Custom Editor to validate a Title field, we could create something like this:
+```ts
+const myCustomTitleValidator: EditorValidator = (value: any, args: EditorArgs) => {
+  // you can get the Editor Args which can be helpful, e.g. we can get the Translate Service from it
+  const grid = args && args.grid;
+  const gridOptions = (grid && grid.getOptions) ? grid.getOptions() : {};
+  const i18n = gridOptions.i18n;
+
+  if (value == null || value === undefined || !value.length) {
+    return { valid: false, msg: 'This is a required field' };
+  } else if (!/^Task\s\d+$/.test(value)) {
+    return { valid: false, msg: 'Your title is invalid, it must start with "Task" followed by a number' };
+    // OR use the Translate Service with your custom message
+    // return { valid: false, msg: i18n.tr('YOUR_ERROR', { x: value }) };
+  } else {
+    return { valid: true, msg: '' };
+  }
+};
+```
+and use it in our Columns Definition like this:
+```ts
+this.columnDefinition = [
+  {
+    id: 'title', name: 'Title', field: 'title',
+    editor: {
+      model: Editors.longText,
+      validator: myCustomTitleValidator, // use our custom validator
+    },
+    onCellChange: (e: Event, args: OnEventArgs) => {
+      // do something
+      console.log(args.dataContext.title);
+    }
+  }
+];
