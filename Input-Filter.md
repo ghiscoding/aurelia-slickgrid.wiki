@@ -61,3 +61,25 @@ taskTranslateFormatter: Formatter = (row, cell, value, columnDef, dataContext) =
   return this.i18n.tr('TASK_X', { x: value });
 }
 ```
+
+#### How to Filter Complex Objects?
+You can filter complex objects using the dot (.) notation inside the `field` property defined in your Columns Definition. 
+
+For example, let say that we have this dataset
+```typescript
+const dataset = [
+ { item: 'HP Desktop', buyer: { id: 1234, address: { street: '123 belleville', zip: 123456 }},
+ { item: 'Lenovo Mouse', buyer: { id: 456, address: { street: '456 hollywood blvd', zip: 789123 }}
+];
+```
+
+We can now filter the zip code from the buyer's address using this filter:
+```typescript
+this.columnDefinitions = [
+  {
+    // the zip is a property of a complex object which is under the "buyer" property
+    // it will use the "field" property to explode (from "." notation) and find the child value
+    id: 'zip', name: 'ZIP', field: 'buyer.address.zip', filterable: true
+   // id: 'street',  ...
+];
+```
