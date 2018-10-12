@@ -332,6 +332,9 @@ this.columnDefinitions = [
 ### Collection Label Prefix/Suffix
 You can use `labelPrefix` and/or `labelSuffix` which will concatenate the multiple properties together (`labelPrefix` + `label` + `labelSuffix`) which will used by each Select Filter option label. You can also use the property `separatorBetweenTextLabels` to define a separator between prefix, label & suffix.
 
+**Note**
+If `enableTranslateLabel` flag is set to `True`, it will also try to translate the Prefix / Suffix / OptionLabel texts.
+
 For example, say you have this collection
 ```javascript
 const currencies = [ 
