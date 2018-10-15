@@ -31,7 +31,7 @@ You have to copy the id `mygrid` into the SASS code shown below (replace `mygrid
         .slick-header-column {
             height: 55px;
 
-            .slick-sort-indicator {
+            .slick-sort-indicator, .slick-sort-indicator-numbered {
                 top: 40px;
             }
         }
