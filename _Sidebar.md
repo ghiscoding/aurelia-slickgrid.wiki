@@ -39,7 +39,7 @@
     * [SlickGrid Plugins](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Plugins)
       * [Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
 * [SlickGrid & DataView objects](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects)
-* Pagination Backend Services
+* Backend Services
     * [OData](/ghiscoding/aurelia-slickgrid/wiki/OData)
     * [GraphQL](/ghiscoding/aurelia-slickgrid/wiki/GraphQL)
       * [JSON Result Structure](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-JSON-Result)
