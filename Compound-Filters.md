@@ -6,10 +6,13 @@ Compound filters are a combination of 2 elements (Operator Select + Input Filter
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
 
-### Types Available
-There are 2 types of compound filters available
-1. `Filters.compoundInput` adds an Operator combine to an Input Filter.
-2. `Filters.compoundDate` adds an Operator combine to a Date Picker (flatpickr).
+### Available Types
+There are multiple types of compound filters available
+1. `Filters.compoundInputText` adds an Operator combine to an Input of type `text` (alias to `Filters.compoundInput`).
+2. `Filters.compoundInputNumber` adds an Operator combine to an Input of type `number`.
+3. `Filters.compoundInputPassword` adds an Operator combine to an Input of type `password.
+4. `Filters.compoundDate` adds an Operator combine to a Date Picker (flatpickr).
+5. `Filters.compoundSlider` adds an Operator combine to a Slider Filter.
 
 ### SASS Styling
 You can change the `$flatpickr-bgcolor` and any of the `$compound-filter-X` SASS [variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss#L126) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Styling)
