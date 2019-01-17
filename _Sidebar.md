@@ -38,6 +38,7 @@
       * [Header Menu & Header Buttons](/ghiscoding/aurelia-slickgrid/wiki/Header-Menu-&-Header-Buttons)
     * [SlickGrid Plugins](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Plugins)
       * [Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
+    * [Pinning (frozen) of Columns/Rows](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows)
 * [SlickGrid & DataView objects](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects)
 * Backend Services
     * [OData](/ghiscoding/aurelia-slickgrid/wiki/OData)
