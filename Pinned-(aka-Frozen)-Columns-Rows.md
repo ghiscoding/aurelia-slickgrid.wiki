@@ -1,5 +1,3 @@
-##### Requires version `2.1.3+`
-
 #### Index
 - [Columns/Rows Pinning Basic](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#columnsrows-pinning-basic)
 - [Rows Pinning starting from Bottom](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#rows-pinning-starting-from-bottom)
