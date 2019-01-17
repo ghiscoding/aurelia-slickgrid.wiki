@@ -59,6 +59,7 @@ This is a work in progress, but so far here are some of the features that `aurel
 - Export to CSV
 - Reload a grid with certain preset, that is Filters/Orders/Pagination (for more info, see [Grid State & Preset](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset))
 - Grouping
+- Pinned (aka frozen) Columns/Rows, see the [Wiki](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows)
 
 ## Missing features
 What if `Angular-Slickgrid` is missing feature(s) versus the original `SlickGrid`?
