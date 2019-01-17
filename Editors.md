@@ -5,6 +5,7 @@
    * [Custom Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-inline-editor)
 * [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
 * [onClick Action Editor (icon click)](/ghiscoding/aurelia-slickgrid/wiki/Editors#onclick-action-editor-icon-click)
+- [AutoComplete Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#autocomplete-editor)
 * [Select (single/multi) Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#select-editors)
   - [Collection Async Load](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-async-load)
   - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-label-prefixsuffix)
@@ -121,6 +122,9 @@ export interface OnEventArgs {
   gridDefinition: GridOption;
 }
 ```
+
+## AutoComplete Editor
+The AutoComplete Editor has the same configuration (except for the `model: Editors.autoComplete`) as the AutoComplete Filter, so you can refer to the [AutoComplete Filter Wiki](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter) for more info on how to use it.
 
 ## Select Editors
 The library ships with two select editors: [singleSelectEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/singleSelectEditor.ts) and the [multipleSelectEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/multipleSelectEditor.ts). Both support the [multiple-select](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/assets/lib/multiple-select/multiple-select.js) library, but fallback to the bootstrap form-control style if you decide to exclude this library from your build. These editors will work with a list of foreign key values (custom structure not supported) and can be displayed properly with the [collectionFormatter](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/collectionEditorFormatter.ts). [example 3](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) has all the details for you to get started with these editors.
