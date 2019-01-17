@@ -5,6 +5,7 @@
 - [Grid State](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-state-1)
 - [Grid Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-presets)
 - [Grid State Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-state-events)
+- [How to Load Grid with Certain Columns Hidden](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#how-to-load-grid-with-certain-columns-preset-example-hide-certain-columns-on-load)
 
 ### Demo
 Look at your developer console before leaving the page
@@ -199,3 +200,49 @@ export class Example {
   }
 }
 ```
+
+## How to Load Grid with certain Columns Preset (example hide certain Column(s) on load)
+You can show/hide or even change column position all via the `presets`, yes `presets` is that powerful. All you need is to pass all Columns that you want to show as part of the `columns` property of `presets`. Typically you already have the entire columns definition since you just defined it, so you can re-use that and just use `map` to loop through and populate the `columns` according to the structure needed (see [preset structure](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#structure)). What you have to know is that whatever array you pass will drive what the user will see and at which order the columns will show (basically the array order does matter). If a Columns is omitted from that array, then it will become a hidden column (you can still show it through Grid Menu or Column Picker). 
+
+So let say that we want to hide the last Column on page load, we can just find the column by it's `id` that you want to hide and pass the new column definition to the `preset` (again make sure to follow the correct preset structure).
+
+```ts
+this.columnDefinitions = [
+  // your definition
+];
+
+// for example, let's hide last column, we can just use `pop()` last column
+// and use `map()` to only pull required field for preset to work
+const mappedColumnDefinitions = this.columnDefinitions.map((col) => {
+  return { columnId: col.id, width: col.id };
+}); 
+mappedColumnDefinitions.pop(); 
+
+// then pass it to the preset
+this.gridOptions = {
+  preset: {
+    columns: mappedColumnDefinitions
+  }
+};
+```
+This would be the easiest way to do it. 
+
+As pointed out earlier, the `preset` requires a specific structure where the `columns` is the list of columns to show/hide with their possible widths and also the position in the array is very important as it defines the position shown in the UI
+
+##### ViewModel
+```ts
+this.gridOptions = {
+      enableFiltering: true,
+
+      // use columnDef searchTerms OR use presets as shown below
+      presets: {
+        // the column position in the array is very important and represent
+        // the position that will show in the grid
+        columns: [
+          { columnId: 'duration', width: 88, headerCssClass: 'customHeaderClass' },
+          { columnId: 'complete', width: 57 }
+        ],
+   }
+};
+```
+You could technically redefine by hand the complete list of `columns` that the `preset` requires. I would personally do it via the Column Definitions looping with `map()`, but go manual is also perfectly fine. You would just re-declare the `columns` again with the `id` and `width` and that would work as well.
