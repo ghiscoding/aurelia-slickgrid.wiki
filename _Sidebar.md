@@ -19,6 +19,7 @@
         * [Input Filter (default)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter)
         * [Select Filter (dropdown)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
         * [Compound Filters](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters)
+        * [AutoComplete Filter](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter)
         * [Custom Filter](/ghiscoding/aurelia-slickgrid/wiki/Custom-Filter)
 * [Global Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Global-Options)
 * [Localization](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization)
