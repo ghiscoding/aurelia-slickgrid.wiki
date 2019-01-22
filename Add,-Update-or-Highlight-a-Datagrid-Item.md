@@ -1,10 +1,10 @@
 ##### updated doc to `2.x` version
 
 #### index
-- [Add Item](/ghiscoding/Angular-Slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#add-an-item-row)
-- [Delete Item](/ghiscoding/Angular-Slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#delete-an-item-row)
-- [Update Item](/ghiscoding/Angular-Slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#update-an-item-row)
-- [Highlight a Row](/ghiscoding/Angular-Slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#highlight-a-row-item)
+- [Add Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#add-an-item-row)
+- [Delete Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#delete-an-item-row)
+- [Update Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#update-an-item-row)
+- [Highlight a Row](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#highlight-a-row-item)
 
 ### Description
 When working with the grid, you might want to Add / Update or Hightlight an item row from the Datagrid.
@@ -53,8 +53,46 @@ export class GridBasicComponent {
 }
 ```
 
+## Delete an Item (row)
+To delete a row, you need to provide the object `id` to delete and the method will find it in the grid and remove it from the grid. Also please note that it's only deleting from the grid (by removing it from the DataView), it won't remove it from your database. 
+
+##### View
+```html
+<aurelia-slickgrid 
+    grid-id="gridId" 
+    column-definitions.bind="columnDefs" 
+    grid-options.bind="gridOptions" 
+    dataset.bind="myDataset"
+    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+  </aurelia-slickgrid>
+```
+
+##### ViewModel
+```javascript
+import { AureliaGridInstance} from 'aurelia-slickgrid';
+
+export class GridBasicComponent {
+  columnDefinitions: Column[];
+  gridOptions: GridOption;
+  dataset: any[];
+
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
+  removeItem(itemId: number | string) {
+    // remove the item from the grid
+    this.aureliaGrid.gridService.deleteDataGridItemById(itemId);
+
+    // or multiple Ids passed as an array (number or string)
+    // this.aureliaGrid.gridService.deleteDataGridItemByIds([1, 2]); // e.g. remove user id 1 and 2
+  }
+}
+```
+
 ## Update an Item (row)
 Updating an item is very similar to adding an item. It does not require you to know the row number, it will try to find it by itself (it uses the "id" for that). 
+
 ##### ViewModel
 ```javascript
 import { AureliaGridInstance } from 'aurelia-slickgrid';
