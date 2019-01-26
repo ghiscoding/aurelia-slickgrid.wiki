@@ -29,7 +29,7 @@ backendServiceApi: {
   // Backend Service instance (could be OData or GraphQL Service)
   service: BackendService;
 
-  // Throttle the amount of requests sent to the backend. Default to 750ms
+  // Throttle the amount of requests sent to the backend. Default to 500ms
   filterTypingDebounce?: number;
 }
 ```
