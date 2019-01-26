@@ -32,7 +32,7 @@ backendServiceApi: {
   // After executing the query, what action to perform? For example, stop the spinner
   postProcess: (response: any) => void;
 
-  // Throttle the amount of requests sent to the backend. Default to 750ms
+  // Throttle the amount of requests sent to the backend. Default to 500ms
   filterTypingDebounce?: number;
 }
 ```
