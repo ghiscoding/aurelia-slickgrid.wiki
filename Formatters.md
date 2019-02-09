@@ -48,7 +48,7 @@ For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scro
 
 #### Usage
 To use any of them, you need to import `Formatters` from `Aurelia-Slickgrid` and add a `formatter: ...` in your column definitions as shown below:
-```javascript
+```ts
 import { Formatters } from 'aurelia-slickgrid';
 
 export class Example {
@@ -76,7 +76,7 @@ export class Example {
 
 ### Extra Arguments/Params
 What if you want to pass extra arguments that you want to use within the Formatter? You can use `params` for that. For example, let say you have a custom formatter to build a select list (dropdown), you could do it this way:
-```javascript
+```ts
 let optionList = ['True', 'False'];
 
 this.columnDefinitions = [
@@ -95,7 +95,7 @@ SlickGrid also support Post Render Formatter (asynchronously) via the Column pro
 
 To see it in action, from the 6pac samples, click [here](http://6pac.github.io/SlickGrid/examples/example10-async-post-render.html)
 Code example:
-```javascript
+```ts
 const renderSparklineFormatter: Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) => {
     var vals = [
       dataContext["n1"],
@@ -120,13 +120,24 @@ const renderSparklineFormatter: Formatter = (row: number, cell: number, value: a
 ```
 
 #### TypeScript function signature
-```javascript
-export type Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) => string;
+```ts
+export type Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any, grid?: any) => string | FormatterResultObject;
+```
+
+##### FormatterResultObject
+The most common return result of a Formatter is a `string` but you could also use the `FormatterResultObject` which is an object with the following signature
+```ts
+export interface FormatterResultObject {
+  addClasses?: string;
+  removeClasses?: string;
+  text: string;
+  toolTip?: string;
+}
 ```
 
 #### Example of a Custom Formatter
 For example, we will use `Font-Awesome` with a `boolean` as input data, and display a (fire) icon when `True` or a (snowflake) when `False`. This custom formatter is actually display in the [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample) shown below.
-```javascript
+```ts
 // create a custom Formatter with the Formatter type
 const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) =>
   value ? `<i class="fa fa-fire" aria-hidden="true"></i>` : '<i class="fa fa-snowflake-o" aria-hidden="true"></i>';
