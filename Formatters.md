@@ -90,7 +90,7 @@ this.columnDefinitions = [
 ## Custom Formatter
 You could also create your own custom `Formatter` by simply following the structure shown below.
 
-## PostRender Formatter
+### PostRender Formatter
 SlickGrid also support Post Render Formatter (asynchronously) via the Column property `asyncPostRender` (you will also need to enable in the grid options via `enableAsyncPostRender`). When would you want to use this? It's useful if your formatter is expected to take a while to render, like showing a graph with Sparklines, and you don't want to delay rendering your grid, the Post Render will happen after all the grid is loaded.
 
 To see it in action, from the 6pac samples, click [here](http://6pac.github.io/SlickGrid/examples/example10-async-post-render.html)
