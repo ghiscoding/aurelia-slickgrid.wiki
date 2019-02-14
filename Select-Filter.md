@@ -17,6 +17,7 @@
   - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
 - [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#multiple-selectjs-options)
    - [Display shorter selected label text](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#display-shorter-selected-label-text)
+- [Query against a different field](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#query-against-another-field-property)
 
 ### Description
 Multiple Select (dropdown) filter is useful when we want to filter the grid 1 or more search term value.
@@ -520,7 +521,7 @@ this.columnDefinitions = [
 ];
 ```
 
-#### Query against another field property
+### Query against another field property
 What if your grid is displaying a certain `field` but you wish to query against another field? Well you could do that with the 1 of following 3 column definition properties:
 - `queryField` (query on a specific field for both the Filter and Sort)
 - `queryFieldFilter` (query on a specific field for only the Filter)
