@@ -538,6 +538,10 @@ this.columnDefinitions = [
     filter: {
       collection: this.salesRepList, // an array of Sales Rep
       model: Filters.multipleSelect,
+      customStructure: {
+        label: 'salesRepName',
+        value: 'salesRepId'
+      }
     }
   }
 ];
