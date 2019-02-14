@@ -97,15 +97,7 @@ this.columnDefinitions = [
     id: 'salesRepName', 
     field: 'salesRepName',          // display in Grid the sales rep name with "field"
     queryFieldFilter: 'salesRepId', // but query against a different field for our multi-select to work
-    filterable: true,
-    filter: {
-      collection: this.salesRepList, // an array of Sales Rep
-      model: Filters.multipleSelect,
-      customStructure: {
-        label: 'name',
-        value: 'id'
-      }
-    }
+    filterable: true
   }
 ];
 ```
