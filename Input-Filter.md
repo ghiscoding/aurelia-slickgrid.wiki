@@ -83,25 +83,3 @@ this.columnDefinitions = [
    // id: 'street',  ...
 ];
 ```
-
-### Query against another field property
-What if your grid is displaying a certain `field` but you wish to query against another field? Well you could do that with the 1 of following 3 options:
-- `queryField` (query on a specific field for both the Filter and Sort)
-- `queryFieldFilter` (query on a specific field for only the Filter)
-- `queryFieldSorter` (query on a specific field for only the Sort)
-
-##### Example
-```ts
-this.columnDefinitions = [
-  {
-    id: 'salesRepName', 
-    field: 'salesRepName',          // display in Grid the sales rep name with "field"
-    queryFieldFilter: 'salesRepId', // but query against a different field for our multi-select to work
-    filterable: true,
-    filter: {
-      collection: this.salesRepList, // an array of Sales Rep
-      model: Filters.multipleSelect,
-    }
-  }
-];
-```
