@@ -547,7 +547,7 @@ this.columnDefinitions = [
 ];
 ```
 
-#### UI Sample
+### UI Sample
 ##### Filters.multipleSelect
 ![Multiple-Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/multipleSelectFilter.png)
 
