@@ -368,7 +368,7 @@ this.columnDefinition = [
 ## Disabling specific cell edit
 This can be answered by searching on Stack Overflow Stack Overflow and this is the best [answer](https://stackoverflow.com/questions/10491676/disabling-specific-cell-edit-in-slick-grid) found. 
 
-Based on that, the only difference in Aurelia-Slickgrid is that all SlickGrid event needs the `sg` prefix to differentiate SlickGrid Events (`sg` prefix) versus Aurelia-Slickgrid Events (`asg` prefix). More info can be found in this [Wiki - Grid & DataView Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events). 
+Based on that, the only difference in Aurelia-Slickgrid is that all SlickGrid event needs the `sg` prefix to differentiate SlickGrid Events (`sg` prefix) versus Aurelia-Slickgrid Events (`asg` prefix). More info can be found in this [Wiki - Grid & DataView Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events#1-example-with-delegate-event-dispatch-asgonx). 
 
 With that in mind and the code from the SO answer, we end up with the following code. 
 
