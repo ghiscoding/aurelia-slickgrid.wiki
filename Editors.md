@@ -363,3 +363,30 @@ this.columnDefinition = [
   }
 ];
 ```
+
+## Disabling specific cell edit
+This can be answered by searching on Stack Overflow Stack Overflow and this is the best [answer](https://stackoverflow.com/questions/10491676/disabling-specific-cell-edit-in-slick-grid) found. 
+
+Based on that, the only difference in Angular-Slickgrid is that all SlickGrid event needs the `sg` prefix to differentiate SlickGrid Events (`sg` prefix) versus Angular-Slickgrid Events (`asg` prefix). More info can be found in this [Wiki - Grid & DataView Events](https://github.com/ghiscoding/Angular-Slickgrid/wiki/Grid-&-DataView-Events). 
+
+With that in mind and the code from the SO answer, we end up with the following code. 
+
+#### View
+```html
+<aurelia-slickgrid 
+    grid-id="grid1" 
+    column-definitions.bind="columnDefs" 
+    grid-options.bind="gridOptions" 
+    dataset.bind="myDataset"
+    sg-on-before-edit-cell.delegate="verifyCellIsEditableBeforeEditing($event.detail.eventData, $event.detail.args)"
+    >
+</aurelia-slickgrid>
+```
+
+#### Component
+```ts
+  verifyCellIsEditableBeforeEditing(e, args): boolean {
+    // your logic here should return true/false if it's editable or not
+    // args contains the dataContext and other Slickgrid arguments
+  }
+```
