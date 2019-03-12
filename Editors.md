@@ -13,6 +13,7 @@
   - [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Editors#multiple-selectjs-options)
 - [Validators](/ghiscoding/aurelia-slickgrid/wiki/Editors#validators)
    - [Custom Validator](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-validator)
+- [Disabling specific cell Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#disabling-specific-cell-edit)
 
 ## Inline Editors
 `Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/editors). 
