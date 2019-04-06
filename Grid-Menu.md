@@ -1,17 +1,17 @@
 ##### updated doc to `2.x` version
 
-The `Grid Menu` (also known as the `Hamburger Menu`) is now part of `Aurelia-Slickgrid` and is enabled by default). 
+The `Grid Menu` (also known as the `Hamburger Menu`) is now part of `Aurelia-Slickgrid` and is enabled by default).
 
-## How to use it? 
+## How to use it?
 #### It's Enabled by default
 Technically, it's enable by default and so you don't have anything to do to enjoy it. However if you want to customize the content of the Grid Menu, then continue reading.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example9) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example9.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example9) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example9.ts)
 
-## Customization 
+## Customization
 ### Column Picker
-The Grid Menu comes, by default, with a `Column Picker`. This brings an easy way to show/hide certain column(s) from the grid. This functionality was copied from the [Column Picker Plugin](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Controls-&-Plugins#column-picker) and brought over to the Grid Menu. 
+The Grid Menu comes, by default, with a `Column Picker`. This brings an easy way to show/hide certain column(s) from the grid. This functionality was copied from the [Column Picker Plugin](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Controls-&-Plugins#column-picker) and brought over to the Grid Menu.
 
 ### Custom Commands
 The Grid Menu also comes, by default, with a list of custom commands
@@ -22,7 +22,7 @@ The Grid Menu also comes, by default, with a list of custom commands
 - _Export to Text Delimited (you can hide it with `hideExportTextDelimitedCommand: true`)
 - _Refresh Dataset_, only shown when using Backend Service API (you can hide it with `hideRefreshDatasetCommand: true`)
 
-This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `customItems` and define `onGridMenuCommand` callback) in your Grid Options. For example, `Aurelia-Slickgrid` is configured by default with these settings (you can overwrite any one of them): 
+This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `customItems` and define `onGridMenuCommand` callback) in your Grid Options. For example, `Aurelia-Slickgrid` is configured by default with these settings (you can overwrite any one of them):
 ```javascript
 this.gridOptions = {
    enableAutoResize: true,

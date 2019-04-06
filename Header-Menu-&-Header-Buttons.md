@@ -3,26 +3,26 @@
 ### Demo
 
 #### Header Button Plugin
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example7) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example7.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example7) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example7.ts)
 
 #### Header Menu Plugin
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example8) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example8.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example8) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example8.ts)
 
 ## Header Menu
 The `Header Menu` is now part of `Aurelia-Slickgrid` and is enabled by default via the grid option "enableHeaderMenu" flag.
 
-### How to use it? 
+### How to use it?
 #### It's Enabled by default
 Technically, it's enable by default and so you don't have anything to do to enjoy it. However if you want to customize the content of the Header Menu, then continue reading.
 
-## Customization 
+## Customization
 ### Custom Commands
 The Header Menu also comes, by default, with a list of custom commands
 - Sort Ascending (you can hide it with `hideSortCommands: true`)
 - Sort Descending (you can hide it with `hideSortCommands: true`)
 - Hide Column (you can hide it with `hideColumnHideCommand: true`)
 
-This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `headerMenuItems` that will go under each column definition and define `onCommand` callbacks) in your Grid Options. For example, `Aurelia-Slickgrid` is configured by default with these settings (you can overwrite any one of them): 
+This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `headerMenuItems` that will go under each column definition and define `onCommand` callbacks) in your Grid Options. For example, `Aurelia-Slickgrid` is configured by default with these settings (you can overwrite any one of them):
 ```javascript
 this.gridOptions = {
    enableAutoResize: true,

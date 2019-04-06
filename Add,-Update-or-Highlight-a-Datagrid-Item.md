@@ -12,17 +12,17 @@ When working with the grid, you might want to Add / Update or Hightlight an item
 **Note:** This is strictly a client side event, you still have to implement any backend change yourself.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example11) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example11.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example11) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example11.ts)
 
 ## Add an Item (row)
 Please note that you need to provide the `id` by yourself and remember that it has to be **unique**, else the `Slickgrid DataView` will throw you an error in the console.
 
 ##### View
 ```html
-<aurelia-slickgrid 
-    grid-id="gridId" 
-    column-definitions.bind="columnDefs" 
-    grid-options.bind="gridOptions" 
+<aurelia-slickgrid
+    grid-id="gridId"
+    column-definitions.bind="columnDefs"
+    grid-options.bind="gridOptions"
     dataset.bind="myDataset"
     asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
   </aurelia-slickgrid>
@@ -54,14 +54,14 @@ export class GridBasicComponent {
 ```
 
 ## Delete an Item (row)
-To delete a row, you need to provide the object `id` to delete and the method will find it in the grid and remove it from the grid. Also please note that it's only deleting from the grid (by removing it from the DataView), it won't remove it from your database. 
+To delete a row, you need to provide the object `id` to delete and the method will find it in the grid and remove it from the grid. Also please note that it's only deleting from the grid (by removing it from the DataView), it won't remove it from your database.
 
 ##### View
 ```html
-<aurelia-slickgrid 
-    grid-id="gridId" 
-    column-definitions.bind="columnDefs" 
-    grid-options.bind="gridOptions" 
+<aurelia-slickgrid
+    grid-id="gridId"
+    column-definitions.bind="columnDefs"
+    grid-options.bind="gridOptions"
     dataset.bind="myDataset"
     asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
   </aurelia-slickgrid>
@@ -91,7 +91,7 @@ export class GridBasicComponent {
 ```
 
 ## Update an Item (row)
-Updating an item is very similar to adding an item. It does not require you to know the row number, it will try to find it by itself (it uses the "id" for that). 
+Updating an item is very similar to adding an item. It does not require you to know the row number, it will try to find it by itself (it uses the "id" for that).
 
 ##### ViewModel
 ```javascript

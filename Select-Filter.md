@@ -12,7 +12,7 @@
 - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-prefixsuffix)
 - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-render-html)
 - [Collection Async Load](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-async-load)
-- Installation 
+- Installation
   - [CLI](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli)
   - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
 - [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#multiple-selectjs-options)
@@ -30,10 +30,10 @@ For this filter to work you will need to add [Multiple-Select.js](http://wenzhix
 - `autoDropWidth` option was added to automatically resize the dropdown with the same width as the select filter element.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
 
-##### Demo with Localization 
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example12.ts)
+##### Demo with Localization
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
 ##### UI Sample
 Scroll down below to see the [UI Print Screens](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#ui-sample-1)
@@ -51,13 +51,13 @@ There are 3 types of select filter
 You can change the `multipleSelect` and `singleSelect` styling with SASS [variables](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss#L123) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling)
 
 ### How to use Select Filter
-Simply set the flag `filterable` to True and and enable the filters in the Grid Options. Here is an example with a full column definition: 
-```javascript 
+Simply set the flag `filterable` to True and and enable the filters in the Grid Options. Here is an example with a full column definition:
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
+this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
   { id: 'description', name: 'Description', field: 'description', filterable: true },
-  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
     type: FieldType.boolean,
     filterable: true,
     filter: {
@@ -88,11 +88,11 @@ It is preferable to use this property only when intending to have default search
 ### How to add Translation?
 #### LabelKey
 For the Select (dropdown) filter, you can fill in the "labelKey" property, if found it will translate it right away. If no `labelKey` is provided nothing will be translated (unless you have `enableTranslateLabel` set to true), else it will use "label"
-```javascript 
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
-  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
-    formatter: Formatters.checkmark, 
+this.columnDefinitions = [
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
     type: FieldType.boolean,
     filterable: true,
     filter: {
@@ -105,11 +105,11 @@ this.columnDefinitions = [
 
 #### enableTranslateLabel
 You could also use the `enableTranslateLabel` which will translate regardless of the label key name (so it could be used with `label`, `labelKey` or even a `customStructure` label).
-```javascript 
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
-  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
-    formatter: Formatters.checkmark, 
+this.columnDefinitions = [
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
     type: FieldType.boolean,
     filterable: true,
     filter: {
@@ -121,19 +121,19 @@ this.columnDefinitions = [
 ```
 
 ### Custom Structure (key/label pair)
-What if your select options (collection) have totally different value/label pair? In this case, you can use the `customStructure` to change the property name(s) to use. You can change the label and/or the value, they can be passed independently. 
-```javascript 
+What if your select options (collection) have totally different value/label pair? In this case, you can use the `customStructure` to change the property name(s) to use. You can change the label and/or the value, they can be passed independently.
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
-  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
-    formatter: Formatters.checkmark, 
+this.columnDefinitions = [
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
     type: FieldType.boolean,
     filterable: true,
     filter: {
        collection: [
-         { customValue: '', customLabel: '' }, 
-         { customValue: true, customLabel: 'true' }, 
-         { customValue: false, customLabel: 'false' } 
+         { customValue: '', customLabel: '' },
+         { customValue: true, customLabel: 'true' },
+         { customValue: false, customLabel: 'false' }
        ],
        customStructure: {
          label: 'customLabel',
@@ -148,18 +148,18 @@ this.columnDefinitions = [
 ### Custom Structure with Translation
 What if you want to use `customStructure` and translate the labels? Simply pass the flag `enableTranslateLabel: true`
 
-```javascript 
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
-  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
-    formatter: Formatters.checkmark, 
+this.columnDefinitions = [
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
     type: FieldType.boolean,
     filterable: true,
     filter: {
        collection: [
-         { customValue: '', customLabel: '' }, 
-         { customValue: true, customLabel: 'TRUE' }, 
-         { customValue: false, customLabel: 'FALSE' } 
+         { customValue: '', customLabel: '' },
+         { customValue: true, customLabel: 'TRUE' },
+         { customValue: false, customLabel: 'FALSE' }
        ],
        customStructure: {
          label: 'customLabel',
@@ -173,7 +173,7 @@ this.columnDefinitions = [
 ```
 
 ### Collection FilterBy/SortBy
-You can also pre-sort or pre-filter the collection given to the multipleSelect/singleSelect Filters. Also note that if the `enableTranslateLabel` flag is set to `True`, it will use the translated value to filter or sort the collection. The supported filters are 
+You can also pre-sort or pre-filter the collection given to the multipleSelect/singleSelect Filters. Also note that if the `enableTranslateLabel` flag is set to `True`, it will use the translated value to filter or sort the collection. The supported filters are
 1. `equal`: filters the collection for only the value provided in `collectionFilterBy.value`
 2. `notEqual`: filters the collection for every value **EXCEPT** the value provided in `collectionFilterBy.value`
 3. `in`: supports `collectionFilterBy.property` as a nested array, and if the `collectionFilterBy.value` exists in the nested array, the parent item will remain in the collection (**NOT** be filtered from the collection). For example: `columnDef.filter.collection: [{ foo: ['bar'] }, { foo: ['foo'] }]`, `collectionFilterBy.property: 'foo'`, `collectionFilterBy.value: 'bar'` will return the first item in the collection only
@@ -183,15 +183,15 @@ You can also pre-sort or pre-filter the collection given to the multipleSelect/s
 Full example:
 ```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
-  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
-    formatter: Formatters.checkmark, 
+this.columnDefinitions = [
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
     type: FieldType.boolean,
     filterable: true,
     filter: {
-       collection: [ 
-         { value: '', label: '' }, 
-         { value: true, label: 'true' }, 
+       collection: [
+         { value: '', label: '' },
+         { value: true, label: 'true' },
          { value: false, label: 'false' },
          { value: undefined, label: 'undefined' }
        ],
@@ -204,14 +204,14 @@ this.columnDefinitions = [
           property: 'effortDriven',    // will sort by translated value since "enableTranslateLabel" is true
           sortDesc: false,             // defaults to "false" when not provided
           fieldType: FieldType.boolean // defaults to FieldType.string when not provided
-       }, 
+       },
        model: Filters.multipleSelect
    }
 ];
 ```
 
 #### Multiple FilterBy/SortBy
-You can also pass multiple `collectionFilterBy` or `collectionSortBy` simply by changing these object to array of objects. 
+You can also pass multiple `collectionFilterBy` or `collectionSortBy` simply by changing these object to array of objects.
 
 ```typescript
 // prepare a multiple-select array to filter with
@@ -220,9 +220,9 @@ for (let i = 0; i < 365; i++) {
   multiSelectFilterArray.push({ value: i, label: i, labelSuffix: ' days' });
 }
 
-this.columnDefinitions = [      
-  { id: 'duration', name: 'Duration', field: 'duration', 
-    formatter: Formatters.checkmark, 
+this.columnDefinitions = [
+  { id: 'duration', name: 'Duration', field: 'duration',
+    formatter: Formatters.checkmark,
     type: FieldType.boolean,
     filterable: true,
     filter: {
@@ -246,8 +246,8 @@ However please note that by default the `collectionFilterBy` will **not** merge 
 What if you wanted to merge the results instead? Then in this case, you can change the `filterResultAfterEachPass` flag defined in `collectionOptions
 
 ```typescript
-this.columnDefinitions = [      
-  { id: 'duration', name: 'Duration', field: 'duration', 
+this.columnDefinitions = [
+  { id: 'duration', name: 'Duration', field: 'duration',
     filter: {
       collection: yourCollection,
       collectionFilterBy: [
@@ -275,18 +275,18 @@ this.columnDefinitions = [
 ### Custom Structure with Translation
 What if you want to use `customStructure` and translate the labels? Simply pass the flag `enableTranslateLabel: true`
 
-```javascript 
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
-  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
-    formatter: Formatters.checkmark, 
+this.columnDefinitions = [
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
     type: FieldType.boolean,
     filterable: true,
     filter: {
        collection: [
-         { customValue: '', customLabel: '' }, 
-         { customValue: true, customLabel: 'TRUE' }, 
-         { customValue: false, customLabel: 'FALSE' } 
+         { customValue: '', customLabel: '' },
+         { customValue: true, customLabel: 'TRUE' },
+         { customValue: false, customLabel: 'FALSE' }
        ],
        customStructure: {
          label: 'customLabel',
@@ -303,15 +303,15 @@ this.columnDefinitions = [
 You can also pre-sort or pre-filter the collection given to the multipleSelect/singleSelect Filters. Also note that if the `enableTranslateLabel` flag is set to `True`, it will use the translated value to filter or sort the collection. For example:
 ```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
-  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', 
-    formatter: Formatters.checkmark, 
+this.columnDefinitions = [
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
     type: FieldType.boolean,
     filterable: true,
     filter: {
-       collection: [ 
-         { value: '', label: '' }, 
-         { value: true, label: 'true' }, 
+       collection: [
+         { value: '', label: '' },
+         { value: true, label: 'true' },
          { value: false, label: 'false' },
          { value: undefined, label: 'undefined' }
        ],
@@ -324,7 +324,7 @@ this.columnDefinitions = [
           property: 'effortDriven',    // will sort by translated value since "enableTranslateLabel" is true
           sortDesc: false,             // defaults to "false" when not provided
           fieldType: FieldType.boolean // defaults to FieldType.string when not provided
-       }, 
+       },
        model: Filters.multipleSelect
    }
 ];
@@ -338,8 +338,8 @@ If `enableTranslateLabel` flag is set to `True`, it will also try to translate t
 
 For example, say you have this collection
 ```javascript
-const currencies = [ 
-  { symbol: '$', currency: 'USD', country: 'USA' }, 
+const currencies = [
+  { symbol: '$', currency: 'USD', country: 'USA' },
   { symbol: '$', currency: 'CAD', country: 'Canada' }
 ];
 ```
@@ -350,7 +350,7 @@ So you can create the  `multipleSelect` Filter with a `customStructure` by using
 - $ USD USA
 - $ CAD Canada
 
-with a `customStructure` defined as 
+with a `customStructure` defined as
 ```javascript
 filter: {
   collection: this.currencies,
@@ -368,13 +368,13 @@ filter: {
 
 
 ### Collection Label Render HTML
-By default HTML is not rendered and the `label` will simply show HTML as text. But in some cases you might want to render it, you can do so by enabling the `enableRenderHtml` flag. 
+By default HTML is not rendered and the `label` will simply show HTML as text. But in some cases you might want to render it, you can do so by enabling the `enableRenderHtml` flag.
 
 **NOTE:** this is currently only used by the Filters that have a `collection` which are the `MultipleSelect` & `SingleSelect` Filters.
 
 ```javascript
 this.columnDefinitions = [
-  { 
+  {
     id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
     formatter: Formatters.checkmark,
     type: FieldType.boolean,
@@ -392,7 +392,7 @@ this.columnDefinitions = [
 #### Change Default DOMPurify Options (sanitize html)
 If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
 
-### Installation 
+### Installation
 #### WebPack
 - modify your `main.ts` file to include the custom version of `multiple-select`
 ```javascript
@@ -451,7 +451,7 @@ For example
 ```
 
 ### Multiple-select.js Options
-You can use any options from [Multiple-Select.js](http://wenzhixin.net.cn/p/multiple-select) and add them to your `filterOptions` property. However please note that this is a customized version of the original (all original [lib options](http://wenzhixin.net.cn/p/multiple-select/docs/) are available so you can still consult the original site for all options). 
+You can use any options from [Multiple-Select.js](http://wenzhixin.net.cn/p/multiple-select) and add them to your `filterOptions` property. However please note that this is a customized version of the original (all original [lib options](http://wenzhixin.net.cn/p/multiple-select/docs/) are available so you can still consult the original site for all options).
 
 Couple of small options were added to suit Aurelia-SlickGrid needs, which is why it points to `aurelia-slickgrid/lib` folder (which is our customized version of the original). This lib is required if you plan to use `multipleSelect` or `singleSelect` Filters. What was customized to (compare to the original) is the following:
 - `okButton` option was added to add an OK button for simpler closing of the dropdown after selecting multiple options.
@@ -467,18 +467,18 @@ Couple of small options were added to suit Aurelia-SlickGrid needs, which is why
    - `adjustHeightPadding` (defaults to 10, to use when `autoAdjustDropHeight` is enabled), when using `autoAdjustDropHeight` we might want to add a bottom (or top) padding instead of taking the entire available space
    - `maxHeight` (defaults to 275, to use when `autoAdjustDropHeight` is enabled)
 - useSelectOptionLabel` to show different selected label text (on the input select element itself)
-   - `useSelectOptionLabelToHtml` is also available if you wish to render label text as HTML 
-   - for these to work, you have define the `optionLabel` in Custom Structure 
+   - `useSelectOptionLabelToHtml` is also available if you wish to render label text as HTML
+   - for these to work, you have define the `optionLabel` in Custom Structure
 
 ##### Code
 ```javascript
 this.columnDefinitions = [
   {
-    id: 'isActive', name: 'Is Active', field: 'isActive', 
+    id: 'isActive', name: 'Is Active', field: 'isActive',
     filterable: true,
     filter: {
       collection: [{ value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' }],
-      model: Filters.singleSelect, 
+      model: Filters.singleSelect,
       filterOptions: {
         // add any multiple-select.js options (from original or custom version)
         autoAdjustDropPosition: false, // by default set to True, but you can disable it
@@ -494,16 +494,16 @@ If we find that our text shown as selected text is too wide, we can choose chang
 ```javascript
 this.columnDefinitions = [
   {
-    id: 'isActive', name: 'Is Active', field: 'isActive', 
+    id: 'isActive', name: 'Is Active', field: 'isActive',
     filterable: true,
     filter: {
       collection: [
-        { value: 1, label: '1', suffix: 'day' }, 
+        { value: 1, label: '1', suffix: 'day' },
         { value: 2, label: '2', suffix: 'days' },
         { value: 3, label: '3', suffix: 'days' },
         // ...
       ],
-      model: Filters.multipleSelect, 
+      model: Filters.multipleSelect,
       customStructure: {
         label: 'label',
         labelSuffix: 'suffix',
@@ -512,7 +512,7 @@ this.columnDefinitions = [
       },
       filterOptions: {
         // use different label to show as selected text
-        // please note the Custom Structure with optionLabel defined 
+        // please note the Custom Structure with optionLabel defined
         // or use "useSelectOptionLabelToHtml" to render HTML
         useSelectOptionLabel: true
       }
@@ -531,7 +531,7 @@ What if your grid is displaying a certain `field` but you wish to query against 
 ```ts
 this.columnDefinitions = [
   {
-    id: 'salesRepName', 
+    id: 'salesRepName',
     field: 'salesRepName',          // display in Grid the sales rep name with "field"
     queryFieldFilter: 'salesRepId', // but query against a different field for our multi-select to work
     filterable: true,

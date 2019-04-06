@@ -9,10 +9,10 @@
 ### Description
 For row selection, you can simply play with couple of grid options (see below) and subscribe to `onSelectedRowsChanged` (a SlickGrid Event that is, it's not an Observable). However please note that `onSelectedRowsChanged` is a function available on the `Grid` object and you will need bind to `(gridChanged)` to get the object when grid is ready. There are 2 types of row selection(s) which you can do.
 
-**Note:** `enableCheckboxSelector` and `enableExcelCopyBuffer` do not work well together, this is because they both share the same `Row.SelectionModel` and one cancels the other. It is recommended to not use `enableExcelCopyBuffer` in that case.  
+**Note:** `enableCheckboxSelector` and `enableExcelCopyBuffer` do not work well together, this is because they both share the same `Row.SelectionModel` and one cancels the other. It is recommended to not use `enableExcelCopyBuffer` in that case.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example10) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example10.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example10) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example10.ts)
 
 ## Single Row Selection
 For a single row selection, you need to `enableCellNavigation` and `enableRowSelection` to `True` and as describe earlier, subscribe to `onSelectedRowsChanged` (for that you need to bind to `(gridChanged)`). There are 2 ways to choose for the implementation of a row selection, option **1.** is the most common option and is the recommend way of doing it.
@@ -23,8 +23,8 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
 ```html
 <aurelia-slickgrid gridId="grid4"
     grid.bind="gridObj"
-    columnDefinitions.bind="columnDefinitions" 
-    gridOptions.bind="gridOptions" 
+    columnDefinitions.bind="columnDefinitions"
+    gridOptions.bind="gridOptions"
     dataset.bind="dataset"
     sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
 </aurelia-slickgrid>
@@ -34,9 +34,9 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
 ```javascript
 export class Example1 {
   defineGrid() {
-    // define columns 
+    // define columns
     ...
-  
+
     // grid options
     this.gridOptions = {
       enableAutoResize: true,
@@ -83,8 +83,8 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
 ```html
 <aurelia-slickgrid gridId="grid4"
     grid.bind="gridObj"
-    columnDefinitions.bind="columnDefinitions" 
-    gridOptions.bind="gridOptions" 
+    columnDefinitions.bind="columnDefinitions"
+    gridOptions.bind="gridOptions"
     dataset.bind="dataset"
     sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
 </aurelia-slickgrid>
@@ -93,9 +93,9 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
 ```javascript
 export class Example1 {
   defineGrid() {
-    // define columns 
+    // define columns
     ...
-  
+
     // grid options
     this.gridOptions = {
       enableAutoResize: true,
@@ -156,8 +156,8 @@ SlickGrid is so powerful and customizable, you could if you wish mix the multipl
 ```html
 <aurelia-slickgrid gridId="grid4"
     grid.bind="gridObj"
-    columnDefinitions.bind="columnDefinitions" 
-    gridOptions.bind="gridOptions" 
+    columnDefinitions.bind="columnDefinitions"
+    gridOptions.bind="gridOptions"
     dataset.bind="dataset"
     sg-on-click.delegate="handleSingleRowClick($event.detail.eventData, $event.detail.args)"
     sg-on-selected-rows-changed.delegate="handleMultipleRowSelections($event.detail.eventData, $event.detail.args)">
@@ -172,7 +172,7 @@ export class Example1 {
 
   handleSingleRowClick(event, args) {
     console.log('multiple row checkbox selected', event, args);
-   
+
     // when clicking on any cell, we will make it the new selected row
     // however, we don't want to interfere with multiple row selection checkbox which is on 1st column cell
     if (args.cell !== 0) {

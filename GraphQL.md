@@ -3,13 +3,13 @@
 GraphQL Backend Service (for Pagination purposes) to get data from a backend server with the help of GraphQL.
 
 ### Note
-Use it when you need to support **Pagination** (that is when your dataset is rather large, more than 5k rows) with a GraphQL endpoint. If your dataset is small (less than 5k rows), then go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) with the "dataset.bind" property. SlickGrid can easily handle million of rows using a DataView object, but personally when the dataset is known to be large, I usually use a backend service (OData or GraphQL) and when it's small I go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid). 
+Use it when you need to support **Pagination** (that is when your dataset is rather large, more than 5k rows) with a GraphQL endpoint. If your dataset is small (less than 5k rows), then go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) with the "dataset.bind" property. SlickGrid can easily handle million of rows using a DataView object, but personally when the dataset is known to be large, I usually use a backend service (OData or GraphQL) and when it's small I go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid).
 
 ## Implementation
 To connect a backend service into `Aurelia-Slickgrid`, you simply need to modify your `gridOptions` and add a declaration of `backendServiceApi`. See below for the signature and an example further down below.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example6.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example6.ts)
 
 ### TypeScript Signature
 ```javascript
@@ -33,7 +33,7 @@ backendServiceApi: {
   filterTypingDebounce?: number;
 }
 ```
-As you can see, you mainly need to define which service to use (GridODataService or GraphQLService) and finally add the `process` and `postProcess` callback. 
+As you can see, you mainly need to define which service to use (GridODataService or GraphQLService) and finally add the `process` and `postProcess` callback.
 
 #### Grid Definition & call of `backendServiceApi`
 ##### Notes
@@ -110,7 +110,7 @@ export class Example {
 ```
 
 ### Extra Query Arguments
-You can pass extra query arguments to the GraphQL query via the `extraQueryArguments` property defined in the `backendServiceApi.options`. For example let say you have a list of users and your GraphQL query accepts an optional `userId`, you can write it in code this way: 
+You can pass extra query arguments to the GraphQL query via the `extraQueryArguments` property defined in the `backendServiceApi.options`. For example let say you have a list of users and your GraphQL query accepts an optional `userId`, you can write it in code this way:
 ```javascript
 this.gridOptions = {
       backendServiceApi: {
@@ -138,9 +138,9 @@ this.gridOptions = {
     };
   }
 ```
-The GraphQL query built with these options will be 
+The GraphQL query built with these options will be
 ```javascript
-// extraQueryArguments will change the userId with 
+// extraQueryArguments will change the userId with
 {
   users(first: 20, offset: 0, userId: 567) {
     totalCount,
@@ -154,7 +154,7 @@ The GraphQL query built with these options will be
 ```
 
 ### Changing/Updating Options Dynamically
-You might want to change certain options dynamically, for example passing new set of values to `extraQueryArguments`. For that you will have to first keep a reference to your `GraphqlService` instance and then you can call the `updateOptions` method. 
+You might want to change certain options dynamically, for example passing new set of values to `extraQueryArguments`. For that you will have to first keep a reference to your `GraphqlService` instance and then you can call the `updateOptions` method.
 
 ##### Code Example
 ```javascript
@@ -162,7 +162,7 @@ export class Example {
   graphqlService: GraphqlService;
   columnDefinitions: Column[];
   gridOptions: GridOption;
-  
+
   constructor() {
     this.graphqlService = GraphqlService();
   }
@@ -194,7 +194,7 @@ changeQueryArguments() {
     }]
   });
 
-  // then make sure to refresh the dataset 
+  // then make sure to refresh the dataset
   this.aureliaGrid.pluginService.refreshBackendDataset();
 }
 ```

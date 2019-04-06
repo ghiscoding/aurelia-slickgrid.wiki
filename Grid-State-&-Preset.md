@@ -10,16 +10,16 @@
 ### Demo
 Look at your developer console before leaving the page
 #### Regular grid
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
 
 #### with Backend Service
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example6.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example6.ts)
 
 ### Descriptions
 #### Grid State
-The `Grid State` are what we defined as the currently used `Columns` / `Filters` / `Sorters` / `Pagination` of the actual grid (pagination is only returned when used in combo with the Backend Service API). 
+The `Grid State` are what we defined as the currently used `Columns` / `Filters` / `Sorters` / `Pagination` of the actual grid (pagination is only returned when used in combo with the Backend Service API).
 #### Presets
-Presets can be used to preset a grid with certain `Columns` / `Filters` / `Sorters` / `Pagination`. When we say `Columns`, we actually mean their size, order position and visibility (shown/hidden) in the grid. 
+Presets can be used to preset a grid with certain `Columns` / `Filters` / `Sorters` / `Pagination`. When we say `Columns`, we actually mean their size, order position and visibility (shown/hidden) in the grid.
 #### Combining the two together
 So basically, the idea is to save the `Grid State` in Local Storage (or DB) before the grid gets destroyed and once we come back to that same page we can preset the grid with the exact same state as it was before leaving the page (just like if we were doing a forward/back button with browser history).
 
@@ -28,10 +28,10 @@ You can get the `Grid State` at any point in time. However if you wish to save t
 
 ##### View
 ```html
-<aurelia-slickgrid 
-    grid-id="gridId" 
-    column-definitions.bind="columnDefs" 
-    grid-options.bind="gridOptions" 
+<aurelia-slickgrid
+    grid-id="gridId"
+    column-definitions.bind="columnDefs"
+    grid-options.bind="gridOptions"
     dataset.bind="myDataset"
     asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
   </aurelia-slickgrid>
@@ -151,15 +151,15 @@ export class GridDemoComponent {
 ### Grid State Events
 There are 2 ways of subscribing to GridState Service event changed.
 1. Through `asg-on-grid-state-service-changed` dispatched event
-2. Through `gridStateService:changed` Event Aggregator 
+2. Through `gridStateService:changed` Event Aggregator
 
 Examples
 #### 1. `asg-on-grid-state-service-changed` dispatched event
 ##### View
 ```html
-<aurelia-slickgrid grid-id="grid1" dataview.bind="dataview" grid.bind="gridObj" 
+<aurelia-slickgrid grid-id="grid1" dataview.bind="dataview" grid.bind="gridObj"
     dataset.bind="dataset"
-    grid-options.bind="gridOptions" 
+    grid-options.bind="gridOptions"
     column-definitions.bind="columnDefinitions"
     asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
     asg-on-grid-state-service-changed.delegate="gridStateChanged($event.detail)">
@@ -174,7 +174,7 @@ export class Example {
 }
 ```
 
-#### 2. Through `gridStateService:changed` Event Aggregator 
+#### 2. Through `gridStateService:changed` Event Aggregator
 ##### ViewModel
 ```javascript
 import { autoinject } from 'aurelia-framework';
@@ -202,7 +202,7 @@ export class Example {
 ```
 
 ## How to Load Grid with certain Columns Preset (example hide certain Column(s) on load)
-You can show/hide or even change column position all via the `presets`, yes `presets` is that powerful. All you need is to pass all Columns that you want to show as part of the `columns` property of `presets`. Typically you already have the entire columns definition since you just defined it, so you can re-use that and just use `map` to loop through and populate the `columns` according to the structure needed (see [preset structure](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#structure)). What you have to know is that whatever array you pass will drive what the user will see and at which order the columns will show (basically the array order does matter). If a Columns is omitted from that array, then it will become a hidden column (you can still show it through Grid Menu or Column Picker). 
+You can show/hide or even change column position all via the `presets`, yes `presets` is that powerful. All you need is to pass all Columns that you want to show as part of the `columns` property of `presets`. Typically you already have the entire columns definition since you just defined it, so you can re-use that and just use `map` to loop through and populate the `columns` according to the structure needed (see [preset structure](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#structure)). What you have to know is that whatever array you pass will drive what the user will see and at which order the columns will show (basically the array order does matter). If a Columns is omitted from that array, then it will become a hidden column (you can still show it through Grid Menu or Column Picker).
 
 So let say that we want to hide the last Column on page load, we can just find the column by it's `id` that you want to hide and pass the new column definition to the `preset` (again make sure to follow the correct preset structure).
 
@@ -215,8 +215,8 @@ this.columnDefinitions = [
 // and use `map()` to only pull required field for preset to work
 const mappedColumnDefinitions = this.columnDefinitions.map((col) => {
   return { columnId: col.id, width: col.id };
-}); 
-mappedColumnDefinitions.pop(); 
+});
+mappedColumnDefinitions.pop();
 
 // then pass it to the preset
 this.gridOptions = {
@@ -225,7 +225,7 @@ this.gridOptions = {
   }
 };
 ```
-This would be the easiest way to do it. 
+This would be the easiest way to do it.
 
 As pointed out earlier, the `preset` requires a specific structure where the `columns` is the list of columns to show/hide with their possible widths and also the position in the array is very important as it defines the position shown in the UI
 

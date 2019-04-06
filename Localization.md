@@ -1,5 +1,5 @@
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example12.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
 ### i18n General Documentation
 For more information about `i18n`, you can read this [article](http://blog.aurelia.io/2016/08/22/aurelia-i18n-update-and-cli-tutorial/) and the official Aurelia [documentation](http://aurelia.io/docs/plugins/i18n/)
@@ -122,22 +122,22 @@ taskTranslateFormatter: Formatter = (row, cell, value, columnDef, dataContext) =
 ```
 
 #### Using Aurelia-Slickgrid Formatters.Translate
-Instead of defining a custom formatter over and over, you could also use the built-in Aurelia-Slickgrid `Formatters.translate`. However for the formatter to work, you need to provide the `i18n` Service instance, you can do so using the `params` properties which is made to pass any type of data, however you need to pass it with this structure: `params: { i18n: this.i18n } `. 
+Instead of defining a custom formatter over and over, you could also use the built-in Aurelia-Slickgrid `Formatters.translate`. However for the formatter to work, you need to provide the `i18n` Service instance, you can do so using the `params` properties which is made to pass any type of data, however you need to pass it with this structure: `params: { i18n: this.i18n } `.
 ```javascript
 this.columnDefinitions = [
-      { 
-        id: 'title', 
-        name: 'Title', 
-        field: 'title', 
-        headerKey: 'TITLE', 
-        formatter: Formatters.translate, 
+      {
+        id: 'title',
+        name: 'Title',
+        field: 'title',
+        headerKey: 'TITLE',
+        formatter: Formatters.translate,
         params: { i18n: this.i18n } // provide the `i18n instance through the params.i18n property
       }
     ];
 ```
 
 #### Passing `i18n` in the Grid Options for Formatter
-The best and quick way to pass the `i18n` service is to pass it through the generic `params` grid option. However make sure that you use the following structure: `params: { i18n: this.i18n } `. 
+The best and quick way to pass the `i18n` service is to pass it through the generic `params` grid option. However make sure that you use the following structure: `params: { i18n: this.i18n } `.
 ```javascript
 this.gridOptions = {
    enableTranslate: true,
@@ -145,7 +145,7 @@ this.gridOptions = {
 };
 ```
 
-#### Locales 
+#### Locales
 The final step is of course the actual translations. There's multiple ways to copy them to your `assets` folder. See below for a few ways:
 1. Manually copy the translation keys/values
 2. Manually copy the JSON files to your `assets` folder
@@ -158,7 +158,7 @@ The final step is of course the actual translations. There's multiple ways to co
 ```
 3. Or modify your `package.json` and add a script to copy the JSON files to your `assets` folder
    - install NPM packages `cross-env` and `copyfiles` (`npm install copy-files cross-env`)
-   - add a new script in your `package.json` 
+   - add a new script in your `package.json`
    - run the below script **once** with `npm run copy:i18n` and you should now have the JSON files in your `src/assets` folder
 ```javascript
 "copy:i18n": "cross-env copyfiles -f node_modules/aurelia-slickgrid/i18n/*.json assets/i18n"

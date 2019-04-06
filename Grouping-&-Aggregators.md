@@ -12,12 +12,12 @@
 - [Styling - Change Icons](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#styling-change-icons)
 
 ## Demo
-[Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/example13) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example13.ts)
+[Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/example13) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
 
 ### Description
 Fully dynamic and interactive multi-level grouping with filtering and aggregates that is achieved with the help of the `DataView` object in `SlickGrid`. Each grouping level can have its own aggregates (over child rows, child groups, or all descendant rows). An aggregate can be seen as sub-totals, totals, average, ... or any defined group(s).
 
-How does it work in `SlickGrid`? 
+How does it work in `SlickGrid`?
 The important thing to understand while working with `SlickGrid` is that Grouping requires you to provide 2 things, if you omit 1 of them, it will simply not work. These 2 things are
 1. You will need to define which type of aggregate (accumulator) you want to use
    - Aurelia-Slickgrid provides the following built-in `Aggregators`: `Avg`, `Min`, `Max`, `Sum`
@@ -31,9 +31,9 @@ One of the very first thing that you need to do is to provide the `SlickGrid Dat
 
 ##### View
 ```html
-<aurelia-slickgrid 
-   grid-id="grid1" 
-   column-definitions.bind="columnDefinitions" 
+<aurelia-slickgrid
+   grid-id="grid1"
+   column-definitions.bind="columnDefinitions"
    grid-options.bind="gridOptions" dataset.bind="dataset"
    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
@@ -142,7 +142,7 @@ sumTotalsFormatter(totals, columnDef) {
 }
 ```
 
-### Set a Grouping 
+### Set a Grouping
 Once you have added a `groupTotalsFormatter` and defined which aggregate you want to use, you will want to create a grouping function. If we take again our example of a grid with multiple task and we want to group our task by duration and calculate the duration average and the cost total sum, we can write the following function
 
 ##### ViewModel

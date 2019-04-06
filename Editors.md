@@ -16,17 +16,17 @@
 - [Disabling specific cell Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#disabling-specific-cell-edit)
 
 ## Inline Editors
-`Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/editors). 
+`Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/aurelia-slickgrid/tree/master/src/aurelia-slickgrid/editors).
 
 **Note:** For the Float Editor, you can provide decimal places with `params: { decimalPlaces: 2 }` to your column definition else it will be 0 decimal places by default.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example3.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example3.ts)
 
 ### How to use Inline Editors
 Simply call the editor in your column definition with the `Editors` you want, as for example (`editor: { model: Editors.text }`). Here is an example with a full column definition:
-```javascript 
-this.columnDefinitions = [      
+```javascript
+this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title', type: FieldType.string, editor: { model: Editors.longText } },
   { id: 'duration', name: 'Duration (days)', field: 'duration', type: FieldType.number, editor: { model: Editors.text } },
   { id: 'complete', name: '% Complete', field: 'percentComplete', type: FieldType.number, editor: { model: Editors.integer } },
@@ -39,11 +39,11 @@ this.columnDefinitions = [
 #### Editor Output Type
 You could also define an `outputType` to an inline editor. The only built-in Editor with this functionality for now is the `dateEditor`. For example, on a date field, we can call this `outputType: fieldType.dateIso` (by default it uses `dateUtc` as the output):
 ```javascript
-this.columnDefinitions = [  
- { 
-   id: 'start', name: 'Start', field: 'start', 
-   type: FieldType.date, 
-   editor: { model: Editors.date }, outputType: fieldType.dateIso 
+this.columnDefinitions = [
+ {
+   id: 'start', name: 'Start', field: 'start',
+   type: FieldType.date,
+   editor: { model: Editors.date }, outputType: fieldType.dateIso
   }
 ];
 ```
@@ -53,12 +53,12 @@ this.columnDefinitions = [
 What is ideal is to bind to a SlickGrid Event, for that you can take a look at this [Wiki - On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 
 #### Not recommended
-You could also, perform an action after the item changed event with `onCellChange`. However, this is not the recommended way, since it would require to add a `onCellChange` on every every single column definition. 
+You could also, perform an action after the item changed event with `onCellChange`. However, this is not the recommended way, since it would require to add a `onCellChange` on every every single column definition.
 
 ## Custom Inline Editor
-To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts) and then use it in your grid with `editor: { model: myCustomEditor }` and that should be it. 
+To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts) and then use it in your grid with `editor: { model: myCustomEditor }` and that should be it.
 
-**To use dependency injection with an `Editor` make sure your aurelia dependencies are before the `args` constructor parameter. `args` must be the last parameter in your constructor because we wrap all `Editors` in Aurelia's `Factory` resolver so DI can work with slickgrid `Editors`** 
+**To use dependency injection with an `Editor` make sure your aurelia dependencies are before the `args` constructor parameter. `args` must be the last parameter in your constructor because we wrap all `Editors` in Aurelia's `Factory` resolver so DI can work with slickgrid `Editors`**
 
 Once you are done with the class, just reference it's class name as the `editor`, for example:
 
@@ -81,7 +81,7 @@ export class IntegerEditor implements Editor {
 ```
 
 ##### Use it in your Column Definition
-For Custom Editor class example, take a look at [custom-inputEditor.ts](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/custom-inputEditor.ts)
+For Custom Editor class example, take a look at [custom-inputEditor.ts](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-inputEditor.ts)
 
 ```javascript
 this.columnDefinitions = [
@@ -96,7 +96,7 @@ this.columnDefinitions = [
 ```
 
 ## OnClick Action Editor (icon click)
-Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters)). 
+Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters)).
 - The `Formatters.editIcon` will give you a pen icon, while a `Formatters.deleteIcon` is an "x" icon
 ```javascript
 this.columnDefinitions = [
@@ -211,8 +211,8 @@ If `enableTranslateLabel` flag is set to `True`, it will also try to translate t
 
 For example, say you have this collection
 ```javascript
-const currencies = [ 
-  { symbol: '$', currency: 'USD', country: 'USA' }, 
+const currencies = [
+  { symbol: '$', currency: 'USD', country: 'USA' },
   { symbol: '$', currency: 'CAD', country: 'Canada' }
 ];
 ```
@@ -223,7 +223,7 @@ So you can create the  `multipleSelect` Filter with a `customStructure` by using
 - $ USD USA
 - $ CAD Canada
 
-with a `customStructure` defined as 
+with a `customStructure` defined as
 ```javascript
 editor: {
   collection: this.currencies,
@@ -241,13 +241,13 @@ editor: {
 ```
 
 ### Collection Label Render HTML
-By default HTML is not rendered and the `label` will simply show HTML as text. But in some cases you might want to render it, you can do so by enabling the `enableRenderHtml` flag. 
+By default HTML is not rendered and the `label` will simply show HTML as text. But in some cases you might want to render it, you can do so by enabling the `enableRenderHtml` flag.
 
 **NOTE:** this is currently only used by the Editors that have a `collection` which are the `MultipleSelect` & `SingleSelect` Editors.
 
 ```javascript
 this.columnDefinitions = [
-  { 
+  {
     id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
     formatter: Formatters.checkmark,
     type: FieldType.boolean,
@@ -262,7 +262,7 @@ this.columnDefinitions = [
 ```
 
 ### `multiple-select.js` Options
-You can use any options from [Multiple-Select.js](http://wenzhixin.net.cn/p/multiple-select) and add them to your `filterOptions` property. However please note that this is a customized version of the original (all original [lib options](http://wenzhixin.net.cn/p/multiple-select/docs/) are available so you can still consult the original site for all options). 
+You can use any options from [Multiple-Select.js](http://wenzhixin.net.cn/p/multiple-select) and add them to your `filterOptions` property. However please note that this is a customized version of the original (all original [lib options](http://wenzhixin.net.cn/p/multiple-select/docs/) are available so you can still consult the original site for all options).
 
 Couple of small options were added to suit Aurelia-SlickGrid needs, which is why it points to `aurelia-slickgrid/lib` folder (which is our customized version of the original). This lib is required if you plan to use `multipleSelect` or `singleSelect` Filters. What was customized to (compare to the original) is the following:
 - `okButton` option was added to add an OK button for simpler closing of the dropdown after selecting multiple options.
@@ -282,11 +282,11 @@ Couple of small options were added to suit Aurelia-SlickGrid needs, which is why
 ```javascript
 this.columnDefinitions = [
   {
-    id: 'isActive', name: 'Is Active', field: 'isActive', 
+    id: 'isActive', name: 'Is Active', field: 'isActive',
     filterable: true,
     editor: {
       collection: [{ value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' }],
-      model: Editors.singleSelect, 
+      model: Editors.singleSelect,
       elementOptions: {
         // add any multiple-select.js options (from original or custom version)
         autoAdjustDropPosition: false, // by default set to True, but you can disable it
@@ -366,18 +366,18 @@ this.columnDefinition = [
 ```
 
 ## Disabling specific cell edit
-This can be answered by searching on Stack Overflow Stack Overflow and this is the best [answer](https://stackoverflow.com/questions/10491676/disabling-specific-cell-edit-in-slick-grid) found. 
+This can be answered by searching on Stack Overflow Stack Overflow and this is the best [answer](https://stackoverflow.com/questions/10491676/disabling-specific-cell-edit-in-slick-grid) found.
 
-Based on that, the only difference in Aurelia-Slickgrid is that all SlickGrid event needs the `sg` prefix to differentiate SlickGrid Events (`sg` prefix) versus Aurelia-Slickgrid Events (`asg` prefix). More info can be found in this [Wiki - Grid & DataView Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events#1-example-with-delegate-event-dispatch-asgonx). 
+Based on that, the only difference in Aurelia-Slickgrid is that all SlickGrid event needs the `sg` prefix to differentiate SlickGrid Events (`sg` prefix) versus Aurelia-Slickgrid Events (`asg` prefix). More info can be found in this [Wiki - Grid & DataView Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events#1-example-with-delegate-event-dispatch-asgonx).
 
-With that in mind and the code from the SO answer, we end up with the following code. 
+With that in mind and the code from the SO answer, we end up with the following code.
 
 #### View
 ```html
-<aurelia-slickgrid 
-    grid-id="grid1" 
-    column-definitions.bind="columnDefs" 
-    grid-options.bind="gridOptions" 
+<aurelia-slickgrid
+    grid-id="grid1"
+    column-definitions.bind="columnDefs"
+    grid-options.bind="gridOptions"
     dataset.bind="myDataset"
     sg-on-before-edit-cell.delegate="verifyCellIsEditableBeforeEditing($event.detail.eventData, $event.detail.args)"
     >

@@ -2,11 +2,11 @@
 Input filter is the default filter when enabling filters.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
 
 ### UI Usage
 All column types support the following operators: (`>`, `>=`, `<`, `<=`, `<>`, `!=`, `=`, `==`, `*`)
-Example: 
+Example:
 - Number type
   - `>100` => bigger than 100
   - `<>100` => not include number 100
@@ -23,10 +23,10 @@ Example:
 For filters to work properly (default is `string`), make sure to provide a `FieldType` (type is against the dataset, not the Formatter), for example on a Date Filters, we can set the `FieldType` of dateUtc/date (from dataset) can use an extra option of `filterSearchType` to let user filter more easily. For example, with a column having a "UTC Date" coming from the dataset but has a `formatter: Formatters.dateUs`, you can type a date in US format `>02/28/2017`, also when dealing with UTC you have to take the time difference in consideration.
 
 ### How to use Input Filter
-Simply set the flag `filterable` to True and and enable the filters in the Grid Options. Here is an example with a full column definition: 
-```javascript 
+Simply set the flag `filterable` to True and and enable the filters in the Grid Options. Here is an example with a full column definition:
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
+this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
   { id: 'description', name: 'Description', field: 'description', filterable: true }
 ];
@@ -39,13 +39,13 @@ this.gridOptions = {
 
 ### Filtering with Localization (i18n)
 When using a regular grid with a JSON dataset (that is without using Backend Service API), the filter might not working correctly on cell values that are translated (because it will try to filter against the translation key instead of the actual formatted value). So to bypass this problem, a new extra `params` was created to resolve this, you need to set `useFormatterOuputToFilter` to True and the filter will, has the name suggest, use the output of the Formatter to filter against. Example:
-```javascript 
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
-  { id: 'title', name: 'Title', field: 'id', 
-    headerKey: 'TITLE', 
+this.columnDefinitions = [
+  { id: 'title', name: 'Title', field: 'id',
+    headerKey: 'TITLE',
     formatter: this.taskTranslateFormatter,  // <-- this could be a custom Formatter or the built-in translateFormatter
-    filterable: true, 
+    filterable: true,
     params: { useFormatterOuputToFilter: true } // <-- set this flag to True
   },
   { id: 'description', name: 'Description', field: 'description', filterable: true }
@@ -63,7 +63,7 @@ taskTranslateFormatter: Formatter = (row, cell, value, columnDef, dataContext) =
 ```
 
 #### How to Filter Complex Objects?
-You can filter complex objects using the dot (.) notation inside the `field` property defined in your Columns Definition. 
+You can filter complex objects using the dot (.) notation inside the `field` property defined in your Columns Definition.
 
 For example, let say that we have this dataset
 ```typescript

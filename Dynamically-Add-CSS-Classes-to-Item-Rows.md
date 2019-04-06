@@ -1,17 +1,17 @@
 SlickGrid is very flexible and it allows you to change or add CSS Class(es) dynamically (or on page load) by changing it's `Item Metadata` (see [SlickGrid Wiki - Item Metadata](https://github.com/6pac/SlickGrid/wiki/Providing-data-to-the-grid)). There is also a Stack Overflow [answer](https://stackoverflow.com/a/19985148/1212166), which this code below is based from.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example11) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example11.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example11) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example11.ts)
 
 ### Dynamically Change CSS Classes
 ##### View
 ```html
 <button class="btn btn-default" click.delegate="changeDurationBackgroundColor()">Highlight Rows with Duration over 50</button>
 
-<aurelia-slickgrid grid-id="grid1" 
-  column-definitions.bind="columnDefinitions" 
+<aurelia-slickgrid grid-id="grid1"
+  column-definitions.bind="columnDefinitions"
   grid-options.bind="gridOptions"
-  dataset.bind="dataset" 
+  dataset.bind="dataset"
   asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
@@ -26,8 +26,8 @@ export class Example {
     this.grid = aureliaGrid.slickGrid;
   }
 
-  /** 
-   * Change the Duration Rows Background Color 
+  /**
+   * Change the Duration Rows Background Color
    * You need to get previous SlickGrid DataView Item Metadata and override it
    */
   changeDurationBackgroundColor() {

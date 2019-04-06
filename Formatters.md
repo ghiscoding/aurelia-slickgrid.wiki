@@ -5,17 +5,17 @@
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample)
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example2) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example2.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example2) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example2.ts)
 
 ### Definition
-`Formatters` are functions that can be used to change and format certain column(s) in the grid. Please note that it does not alter the input data, it simply changes the styling of the column data (what the user visually see). 
+`Formatters` are functions that can be used to change and format certain column(s) in the grid. Please note that it does not alter the input data, it simply changes the styling of the column data (what the user visually see).
 
 A good example of a `Formatter` could be a column name `isActive` which is a `boolean` field with input data as `True` or `False`. User would prefer to simply see a checkbox as a visual indication representing the `True` flag, for this behavior you can use `Formatters.checkmark` which will use [Font-Awesome](http://fontawesome.io/icons/) icon of `fa-check` when `True` or an empty string when `False`.
 
 For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scroll down below.
 
 ### Provided Formatters
-`Aurelia-Slickgrid` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters). 
+`Aurelia-Slickgrid` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](/ghiscoding/aurelia-slickgrid/tree/master/src/aurelia-slickgrid/formatters).
 
 #### List of provided `Formatters`
 - `arrayToCsv` : takes an array of text and returns it as CSV string
@@ -24,15 +24,15 @@ For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scro
 - `complexObject`: takes a complex object (with a `field` that has a `.` notation) and pull correct value
   - e.g.: `field: 'user.firstName', formatter: Formatters.complexObject`, will display the user's first name
 - `dateIso` : represents a Date in ISO format (YYYY-MM-DD)
-- `dateTimeIso` : represents a Date in ISO format & time in 24hrs (YYYY-MM-DD h:mm:ss) 
-- `dateTimeIsoAmPm` : represents a Date in ISO format & time am/pm (YYYY-MM-DD h:mm:ss a) 
+- `dateTimeIso` : represents a Date in ISO format & time in 24hrs (YYYY-MM-DD h:mm:ss)
+- `dateTimeIsoAmPm` : represents a Date in ISO format & time am/pm (YYYY-MM-DD h:mm:ss a)
 - `dateUs` : represents a Date in US format (MM/DD/YYYY)
-- `dateTimeUs` : represents a Date in ISO format & time in 24hrs (MM/DD/YYYY h:mm:ss) 
-- `dateTimeUsAmPm` : represents a Date in ISO format & time am/pm (MM/DD/YYYY h:mm:ss a) 
+- `dateTimeUs` : represents a Date in ISO format & time in 24hrs (MM/DD/YYYY h:mm:ss)
+- `dateTimeUsAmPm` : represents a Date in ISO format & time am/pm (MM/DD/YYYY h:mm:ss a)
 - `deleteIcon`: add an delete icon using Font Awesome (`fa-trash`), you can change the color via the CSS class `delete-icon`.
 - `editIcon`: add an edit icon using Font Awesome (`fa-pencil`), you can change the color via the CSS class `edit-icon`.
 - `hyperlink`: takes a URL cell value and wraps it into a clickable hyperlink `<a href="value">value</a>`
-- `hyperlinkUriPrefix`: format a URI prefix into an hyperlink 
+- `hyperlinkUriPrefix`: format a URI prefix into an hyperlink
 - `lowercase`: to lowercase the cell value text
 - `mask`: to change the string output using a mask, use `params` to pass a `mask` property
    - example: `{ field: 'phone', formatter: Formatters.mask, params: { mask: '(000) 000-0000' }}`
@@ -44,7 +44,7 @@ For a [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample), scro
 - `uppercase`: to uppercase the cell value text
 - `yesNo` : from a `boolean` value, it will display `Yes` or `No` as text
 
-**Note:** The list might not always be up to date, you can refer to the [Formatters export](/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/index.ts) to know exactly which ones are available.
+**Note:** The list might not always be up to date, you can refer to the [Formatters export](/ghiscoding/aurelia-slickgrid/tree/master/src/aurelia-slickgrid/formatters/index.ts) to know exactly which ones are available.
 
 #### Usage
 To use any of them, you need to import `Formatters` from `Aurelia-Slickgrid` and add a `formatter: ...` in your column definitions as shown below:
@@ -81,7 +81,7 @@ let optionList = ['True', 'False'];
 
 this.columnDefinitions = [
       { id: 'title', field: 'title',
-        headerTranslate: 'TITLE', 
+        headerTranslate: 'TITLE',
         formatter: myCustomSelectFormatter,
         params: { options: optionList }
       },
@@ -110,9 +110,9 @@ const renderSparklineFormatter: Formatter = (row: number, cell: number, value: a
  defineGrid() {
    this.columnDefinitions = [
       { id: 'title', name: 'Title', field: 'title' },
-      { id: "chart", name: "Chart", sortable: false, width: 60, 
-         formatter: waitingFormatter, 
-         rerenderOnResize: true, 
+      { id: "chart", name: "Chart", sortable: false, width: 60,
+         formatter: waitingFormatter,
+         rerenderOnResize: true,
          asyncPostRender: renderSparklineFormatter
       }
     ];

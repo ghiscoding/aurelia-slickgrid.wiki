@@ -11,7 +11,7 @@ You can Export to File in multiple formats, the following format are currently s
 - Export to Text file with a delimiter of your choice (Tab delimited is a good one to use)
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example12.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
 ### Grid Menu (hamburger menu)
 The Grid Menu already has the "Export to CSV" enabled by default, so you will see it automatically in your Grid Menu. You still have the options to show or hide the 2 types of export
@@ -19,7 +19,7 @@ The Grid Menu already has the "Export to CSV" enabled by default, so you will se
 - `showExportTextDelimitedCommand` false by default, so if you want it, you will need to enable it
 
 ### Grid Options
-You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export. The Grid Menu also has the "Export to CSV" enabled by default. 
+You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export. The Grid Menu also has the "Export to CSV" enabled by default.
 ```javascript
 this.gridOptions = {
   // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
@@ -37,10 +37,10 @@ this.gridOptions = {
 #### Options
 Inside the column definition there are couple of flags you can set and also some behavior that should be aware of:
 - `excludeFromExport` flag, which as it's name suggest will skip that column from the export
-- `exportWithFormatter` flag (same as Grid Options but this flag defined in the Column Definition has higher priority). 
-  - So basically, if `exportWithFormatter` is set to True in the `exportOptions` of the Grid Options, but is set to False in the Column Definition, then the result will be False and will not evaluate it's Formatter. 
+- `exportWithFormatter` flag (same as Grid Options but this flag defined in the Column Definition has higher priority).
+  - So basically, if `exportWithFormatter` is set to True in the `exportOptions` of the Grid Options, but is set to False in the Column Definition, then the result will be False and will not evaluate it's Formatter.
 - `exportCustomFormatter` will let you choose a different Formatter when exporting
-  - For example, you might have `formatter: Formatters.checkmark` but you want to see a boolean translated value, in this case you would define an extra property of `customFormatter: Formatters.translateBoolean`. 
+  - For example, you might have `formatter: Formatters.checkmark` but you want to see a boolean translated value, in this case you would define an extra property of `customFormatter: Formatters.translateBoolean`.
 - you can set `exportCsvForceToKeepAsString` flag, this one will wrap the cell value into double quotes and add an equal sign in the front, this is especially useful on a column that could be turned into an exponential number by Excel. For example, we could have "1E06" and without this flag will become (1.0E06) in Excel, unless we enable the flag which will become `="1E06"` which will keep it as a string, also note that it will be shown as "1E06" but if you click on the cell value, you will see `="1E06"`
 - set `sanitizeDataExport` to remove any HTML/Script code from being export. For example if your value is `<span class="fa fa-check">True</span>` will export `True` without any HTML (data is sanitized).
    - this flag can be used in the Grid Options (all columns) or in a Column Definition (per column).
@@ -52,22 +52,22 @@ Inside the column definition there are couple of flags you can set and also some
 
 ```javascript
 this.columnDefinitions = [
-  { id: 'id', name: 'ID', field: 'id', 
+  { id: 'id', name: 'ID', field: 'id',
     excludeFromExport: true // skip the "id" column from the export
   },
   { id: 'title', name: 'Title', field: 'id', headerKey: 'TITLE',
     formatter: myCustomTitleFormatter,
-    exportWithFormatter: false // this Formatter will not be evaluated 
+    exportWithFormatter: false // this Formatter will not be evaluated
   },
-  { id: 'start', name: 'Start', field: 'start', 
-    headerKey: 'START', 
+  { id: 'start', name: 'Start', field: 'start',
+    headerKey: 'START',
     formatter: Formatters.dateIso // this formatter will be used for the export
   },
-  { id: 'finish', name: 'Finish', field: 'start', 
-    headerKey: 'FINISH', 
+  { id: 'finish', name: 'Finish', field: 'start',
+    headerKey: 'FINISH',
     formatter: Formatters.dateIso // this formatter will be used for the export
   },
-  { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED', 
+  { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED',
     formatter: Formatters.checkmark,              // will display a checkmark icon in the UI
     customFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
   }
@@ -83,7 +83,7 @@ this.gridOptions = {
 What we can see from the example, is that it will use all Formatters (when exist) on this grid, except for the last column "Completed" since that column has explicitly defined `exportWithFormatter: false`
 
 ### Export from a Button Click Event
-You can use the export from the Grid Menu and/or you can simply create your own buttons to export. 
+You can use the export from the Grid Menu and/or you can simply create your own buttons to export.
 #### View
 ```html
 <button class="btn btn-default btn-sm" click.delegate="exportToFile('csv')">
@@ -95,7 +95,7 @@ You can use the export from the Grid Menu and/or you can simply create your own 
 ```
 
 ##### Component
-The code below is just an example and it can be configured in many ways, the delimiter used can also be anything you want. 
+The code below is just an example and it can be configured in many ways, the delimiter used can also be anything you want.
 ```javascript
 exportToFile(type = 'csv') {
   this.exportService.exportToFile({
@@ -107,7 +107,7 @@ exportToFile(type = 'csv') {
 ```
 
 ### Event Aggregators
-We added some Event Aggregators that could be helpful when starting an export to file. For example, user might want to display a spinner while exporting, to cover exactly, we added the following events: 
+We added some Event Aggregators that could be helpful when starting an export to file. For example, user might want to display a spinner while exporting, to cover exactly, we added the following events:
 - `asg:onBeforeExportToFile`
 - `asg:onAfterExportToFile`
 
@@ -131,5 +131,5 @@ export class Example13 {
 ```
 
 ### UI Sample
-The Export to File handles all characters well, from Latin, to Unicode, to even Unicorn emoji, it all works with all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to other versions apart from that). Here's a demo 
+The Export to File handles all characters well, from Latin, to Unicode, to even Unicorn emoji, it all works with all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to other versions apart from that). Here's a demo
 ![export-to-file](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)

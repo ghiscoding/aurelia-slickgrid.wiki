@@ -1,10 +1,10 @@
 ##### updated doc to `2.x` version
 
 ### Description
-Compound filters are a combination of 2 elements (Operator Select + Input Filter) used as a filter on a column. This is very useful to make it obvious to the user that there are Operator available and even more useful with a date picker (`Flatpickr`). 
+Compound filters are a combination of 2 elements (Operator Select + Input Filter) used as a filter on a column. This is very useful to make it obvious to the user that there are Operator available and even more useful with a date picker (`Flatpickr`).
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/examples/slickgrid/example4.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
 
 ### Available Types
 There are multiple types of compound filters available
@@ -18,16 +18,16 @@ There are multiple types of compound filters available
 You can change the `$flatpickr-bgcolor` and any of the `$compound-filter-X` SASS [variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss#L126) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Styling)
 
 ### How to use CompoundInput Filter
-Simply set the flag `filterable` to True and use the filter type `Filters.compoundInput`. Here is an example with a full column definition: 
-```javascript 
+Simply set the flag `filterable` to True and use the filter type `Filters.compoundInput`. Here is an example with a full column definition:
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
+this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
   { id: 'description', name: 'Description', field: 'description', filterable: true },
-  { id: 'complete', name: '% Complete', field: 'percentComplete', 
-    formatter: Formatters.percentCompleteBar, 
-    type: FieldType.number, 
-    filterable: true, 
+  { id: 'complete', name: '% Complete', field: 'percentComplete',
+    formatter: Formatters.percentCompleteBar,
+    type: FieldType.number,
+    filterable: true,
     filter: { model: Filters.compoundInput }
   }
 ];
@@ -42,15 +42,15 @@ The column definition `type` will affect the list of Operators shown, for exampl
 
 
 ### How to use CompoundDate Filter
-Again set the column definition flag `filterable: true` and use the filter type `Filters.compoundDate`. Here is an example with a full column definition: 
-```javascript 
+Again set the column definition flag `filterable: true` and use the filter type `Filters.compoundDate`. Here is an example with a full column definition:
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
+this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
   { id: 'description', name: 'Description', field: 'description', filterable: true },
-  { id: 'usDateShort', name: 'US Date Short', field: 'usDateShort', 
-    type: FieldType.dateUsShort, 
-    filterable: true, 
+  { id: 'usDateShort', name: 'US Date Short', field: 'usDateShort',
+    type: FieldType.dateUsShort,
+    filterable: true,
     filter: { model: Filters.compoundDate }
   }
 ];
@@ -61,21 +61,21 @@ this.gridOptions = {
 };
 ```
 #### Dealing with different input/ouput dates (example: UTC)
-What if your date input (from your dataset) has a different output on the screen (UI)? 
-In that case, you will most probably have a Formatter and type representing the input type, we also provided an `outputType` that can be used to deal with that case. 
+What if your date input (from your dataset) has a different output on the screen (UI)?
+In that case, you will most probably have a Formatter and type representing the input type, we also provided an `outputType` that can be used to deal with that case.
 
-For example, we an input date in UTC format and we want to display a Date ISO format to the screen (UI) and the date picker. 
+For example, we an input date in UTC format and we want to display a Date ISO format to the screen (UI) and the date picker.
 
-```javascript 
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
+this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
   { id: 'description', name: 'Description', field: 'description', filterable: true },
-  { id: 'utcDate', name: 'UTC Date', field: 'utcDate', 
-    type: FieldType.dateUtc, 
-    formatter: Formatters.dateTimeIso,     
-    outputType: FieldType.dateTimeIso, 
-    filterable: true, filter: { model: Filters.compoundDate } 
+  { id: 'utcDate', name: 'UTC Date', field: 'utcDate',
+    type: FieldType.dateUtc,
+    formatter: Formatters.dateTimeIso,
+    outputType: FieldType.dateTimeIso,
+    filterable: true, filter: { model: Filters.compoundDate }
   }
 ];
 
@@ -86,20 +86,20 @@ this.gridOptions = {
 ```
 
 #### Date and Time
-The date picker will automatically detect if the `type` or `outputType` has time inside, if it does then it will add a time picker at the bottom of the date picker. 
+The date picker will automatically detect if the `type` or `outputType` has time inside, if it does then it will add a time picker at the bottom of the date picker.
 
-For example, if we have an input date in UTC format and we want to display a Date ISO format with time to the screen (UI) and the date picker. 
+For example, if we have an input date in UTC format and we want to display a Date ISO format with time to the screen (UI) and the date picker.
 
-```javascript 
+```javascript
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [      
+this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
   { id: 'description', name: 'Description', field: 'description', filterable: true },
-  { id: 'utcDate', name: 'UTC Date', field: 'utcDate', 
-    type: FieldType.dateUtc, 
-    formatter: Formatters.dateTimeIsoAmPm, 
-    outputType: FieldType.dateTimeIsoAmPm, 
-    filterable: true, filter: { model: Filters.compoundDate } 
+  { id: 'utcDate', name: 'UTC Date', field: 'utcDate',
+    type: FieldType.dateUtc,
+    formatter: Formatters.dateTimeIsoAmPm,
+    outputType: FieldType.dateTimeIsoAmPm,
+    filterable: true, filter: { model: Filters.compoundDate }
   }
 ];
 
