@@ -119,6 +119,7 @@ this.gridOptions = {
         // add some options to the backend service to work
         options: {
           columnDefinitions: this.columnDefinitions,
+          executeProcessCommandOnInit: false, // true by default, which load the data on page load
           datasetName: 'users',
           paginationOptions: {
             first: 25,
