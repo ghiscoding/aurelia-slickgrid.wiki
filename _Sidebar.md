@@ -22,6 +22,7 @@
         * [AutoComplete Filter](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter)
         * [Custom Filter](/ghiscoding/aurelia-slickgrid/wiki/Custom-Filter)
         * [Styling Filled Filters](/ghiscoding/aurelia-slickgrid/wiki/Styling-Filled-Filters)
+        * [Single Search Filter](/ghiscoding/aurelia-slickgrid/wiki/Single-Search-Filter)
 * [Global Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Global-Options)
 * [Localization](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization)
 * Grid Functionalities
