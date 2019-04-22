@@ -37,13 +37,13 @@ this.columnDefinitions = [
 ```
 
 #### Editor Output Type
-You could also define an `outputType` to an inline editor. The only built-in Editor with this functionality for now is the `dateEditor`. For example, on a date field, we can call this `outputType: fieldType.dateIso` (by default it uses `dateUtc` as the output):
+You could also define an `outputType` to an inline editor. The only built-in Editor with this functionality for now is the `dateEditor`. For example, on a date field, we can call this `outputType: FieldType.dateIso` (by default it uses `dateUtc` as the output):
 ```javascript
 this.columnDefinitions = [
  {
    id: 'start', name: 'Start', field: 'start',
    type: FieldType.date,
-   editor: { model: Editors.date }, outputType: fieldType.dateIso
+   editor: { model: Editors.date }, outputType: FieldType.dateIso
   }
 ];
 ```
