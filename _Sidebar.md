@@ -26,6 +26,7 @@
 * [Global Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Global-Options)
 * [Localization](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization)
 * Grid Functionalities
+    * [Auto-Resize](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize)
     * [On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
     * [Add/Delete/Update or Highlight item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item)
     * [Dynamically Change Row CSS Classes](/ghiscoding/aurelia-slickgrid/wiki/Dynamically-Add-CSS-Classes-to-Item-Rows)
