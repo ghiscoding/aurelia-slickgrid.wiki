@@ -9,12 +9,12 @@ All you need to do is enable the Grid Option `enableAutoResize: true` and provid
 ##### View
 ```html
 <div id="demo-container">
-  <aurelia-slickgrid 
-    grid-id="gridId" 
-    column-definitions.bind="columnDefinitions" 
-    grid-options.bind="gridOptions" 
-    dataset.bind="dataset"
-  </aurelia-slickgrid>
+    <aurelia-slickgrid 
+        grid-id="gridId" 
+        column-definitions.bind="columnDefinitions" 
+        grid-options.bind="gridOptions" 
+        dataset.bind="dataset"
+    </aurelia-slickgrid>
 </div>
 ```
 
