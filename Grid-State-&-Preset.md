@@ -44,7 +44,7 @@ import { AureliaGridInstance, GridState } from 'aurelia-slickgrid';
 export class GridExample {
   aureliaGrid: AureliaGridInstance;
 
-  aureliaGridReady(aureliaGrid: any) {
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
     this.aureliaGrid = aureliaGrid;
   }
 
@@ -110,7 +110,7 @@ import { AureliaGridInstance, GridState } from 'aurelia-slickgrid';
 export class GridDemoComponent {
   aureliaGrid: AureliaGridInstance;
 
-  aureliaGridReady(aureliaGrid: any) {
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
     this.aureliaGrid = aureliaGrid;
   }
 
