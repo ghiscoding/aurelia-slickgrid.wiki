@@ -39,7 +39,7 @@ export class GridExample {
   gridObj: any;
   dataViewObj: any;
 
-  aureliaGridReady(aureliaGrid: any) {
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
     this.aureliaGrid = aureliaGrid;
 
     // the Aurelia Grid Instance exposes both Slick Grid & DataView objects
