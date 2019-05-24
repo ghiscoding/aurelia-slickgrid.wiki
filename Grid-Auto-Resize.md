@@ -37,6 +37,30 @@ There are multiple options you can pass to the `autoResize` in the Grid Options,
 ### Global `autoResize` options
 If you always use the same configuration over and over (for example your container is always the same name), then I suggest you to look at the [Global Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options). This is the recommended way of using the auto-resize. 
 
+### Delay a Grid Resize
+Note that you can also delay the resize via the 1st argument to the `resizeGrid()` call.
+```ts
+  openSidebar() {
+    this.isSidebarOpen = true;
+    const delay = 100; // delay in milliseconds
+    this.angularGrid.resizerService.resizeGrid(delay);
+  }
+```
+
+### Last Resize Dimensions
+The `resizeGrid()` returns a promise with the last used resize dimensions, that might be helpful to resize and fix another grid or DOM element height/width. For example, we use that in our project to resize a sidebar element to become the same height as the main grid.
+```ts
+async openSidebar() {
+  this.isSidebarOpen = true;
+
+  // resize the CPA list grid and resize the sidebar to the same height as the grid with it's pagination
+  const lastDimensions = await this.angularGrid.resizerService.resizeGrid();
+  if (lastDimensions && lastDimensions.heightWithPagination) {
+    this.sidebarMaxHeight = `${lastDimensions.heightWithPagination}px`;
+  }
+}
+```
+
 ## Troubleshooting
 ### Why is my grid not resizing?
 1. Have you put your grid in a `<div>` container referenced in your `autoResize` grid options?
