@@ -145,5 +145,37 @@ const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: 
 #### More Complex Example
 If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
 
+### Common Formatter Options
+You can set some defined common Formatter options in your Grid Options, as seen below.
+
+```ts
+loadGrid() {
+  this.columnDefinitions = [ /*...*/ ];
+
+  this.gridOptions = {
+    autoResize: {
+      containerId: 'demo-container',
+      sidePadding: 15
+    },
+    enableAutoResize: true,
+
+    // you customize the date separator through "formatterOptions"
+    formatterOptions: {
+      /** What separator to use to display a Date, for example using "." it could be "2002.01.01" */
+      dateSeparator?: '/' | '-' | '.' | ' ';
+
+      /** Defaults to false, option to display negative numbers wrapped in parentheses, example: -$12.50 becomes ($12.50) */
+      displayNegativeNumberWithParentheses?: boolean;
+
+      /** Defaults to undefined, minimum number of decimals */
+      minDecimal?: number;
+
+      /** Defaults to undefined, maximum number of decimals */
+      maxDecimal?: number;
+    },
+  }
+}
+```
+
 ## UI Sample
 ![Default Slickgrid Example](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/formatters.png)
