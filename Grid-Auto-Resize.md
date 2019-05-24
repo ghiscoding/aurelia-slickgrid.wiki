@@ -43,7 +43,7 @@ Note that you can also delay the resize via the 1st argument to the `resizeGrid(
   openSidebar() {
     this.isSidebarOpen = true;
     const delay = 100; // delay in milliseconds
-    this.angularGrid.resizerService.resizeGrid(delay);
+    this.aureliaGrid.resizerService.resizeGrid(delay);
   }
 ```
 
@@ -54,7 +54,7 @@ async openSidebar() {
   this.isSidebarOpen = true;
 
   // resize the CPA list grid and resize the sidebar to the same height as the grid with it's pagination
-  const lastDimensions = await this.angularGrid.resizerService.resizeGrid();
+  const lastDimensions = await this.aureliaGrid.resizerService.resizeGrid();
   if (lastDimensions && lastDimensions.heightWithPagination) {
     this.sidebarMaxHeight = `${lastDimensions.heightWithPagination}px`;
   }
