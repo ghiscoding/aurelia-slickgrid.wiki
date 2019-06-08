@@ -4,6 +4,8 @@
 - [Add Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#add-an-item-row)
 - [Delete Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#delete-an-item-row)
 - [Update Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#update-an-item-row)
+- [Upsert Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#upsert-an-item-row)
+- [Default Option Flags](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#crud-default-option-flags)
 - [Highlight a Row](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#highlight-a-row-item)
 
 ### Description
@@ -48,7 +50,7 @@ export class GridBasicComponent {
     };
 
     // add the item to the grid
-    this.aureliaGrid.gridService.addItemToDatagrid(newItem);
+    this.aureliaGrid.gridService.addItem(newItem);
   }
 }
 ```
@@ -82,10 +84,10 @@ export class GridBasicComponent {
 
   removeItem(itemId: number | string) {
     // remove the item from the grid
-    this.aureliaGrid.gridService.deleteDataGridItemById(itemId);
+    this.aureliaGrid.gridService.deleteItemById(itemId);
 
     // or multiple Ids passed as an array (number or string)
-    // this.aureliaGrid.gridService.deleteDataGridItemByIds([1, 2]); // e.g. remove user id 1 and 2
+    // this.aureliaGrid.gridService.deleteItemByIds([1, 2]); // e.g. remove user id 1 and 2
   }
 }
 ```
@@ -107,9 +109,39 @@ export class GridBasicComponent {
   }
 
   updateItem(upItem) {
-    this.aureliaGrid.gridService.updateDataGridItem(newItem);
+    this.aureliaGrid.gridService.updateItem(newItem);
   }
 }
+```
+
+### Upsert an Item (row)
+Upsert will do an Insert when not found or update if it found the item already exist in the grid. 
+
+##### Component
+```javascript
+import { AureliaGridInstance } from 'aurelia-slickgrid';
+
+export class GridBasicComponent {
+  columnDefinitions: Column[];
+  gridOptions: GridOption;
+  dataset: any[];
+
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
+  updateItem(upItem) {
+    this.aureliaGrid.gridService.upsertItem(upItem);
+  }
+}
+```
+
+### CRUD Default Option Flags
+All the CRUD methods have default option flags that can be changed which will do certain actions. The default option flags are the following for each of the CRUD method (upsert will use the flags of the insert or the update depending on which method it calls).
+```ts
+const GridServiceDeleteOptionDefaults: GridServiceDeleteOption = { triggerEvent: true };
+const GridServiceInsertOptionDefaults: GridServiceInsertOption = { highlightRow: true, resortGrid: false, selectRow: false, triggerEvent: true };
+const GridServiceUpdateOptionDefaults: GridServiceUpdateOption = { highlightRow: true, selectRow: false, triggerEvent: true };
 ```
 
 ## Highlight a row item
