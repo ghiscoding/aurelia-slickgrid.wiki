@@ -14,6 +14,7 @@
 - [Validators](/ghiscoding/aurelia-slickgrid/wiki/Editors#validators)
    - [Custom Validator](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-validator)
 - [Disabling specific cell Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#disabling-specific-cell-edit)
+- [Editors on Mobile Phone](/ghiscoding/aurelia-slickgrid/wiki/Editors#editors-on-mobile-phone)
 
 ## Inline Editors
 `Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/aurelia-slickgrid/tree/master/src/aurelia-slickgrid/editors).
@@ -389,5 +390,40 @@ With that in mind and the code from the SO answer, we end up with the following 
   verifyCellIsEditableBeforeEditing(e, args): boolean {
     // your logic here should return true/false if it's editable or not
     // args contains the dataContext and other Slickgrid arguments
+  }
+```
+
+### Editors on Mobile Phone
+If your grid uses the `autoResize` and you use Editors in your grid on a mobile phone, Android for example, you might have undesired behaviors. It might call a grid resize (and lose input focus) since the touch keyboard appears. This in term, is a bad user experience to your user, but there is a way to avoid this, you could use the `pauseResizer`
+
+##### View
+```
+<div id="grid1">
+  <aurelia-slickgrid 
+    grid-id="gridId" 
+    column-definitions.bind="columnDefs" 
+    grid-options.bind="gridOptions" 
+    dataset.bind="myDataset"
+    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+    sg-on-before-edit-cell.delegate="onBeforeEditCell($event.detail.eventData, $event.detail.args)"
+    sg-on-before-cell-editor-destroy.delegate="onAfterEditCell($event.detail.eventData, $event.detail.args)">
+  </aurelia-slickgrid>
+</div>
+```
+##### Component
+```
+ aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
+  onAfterEditCell($event) {
+    // resume autoResize feature,  and after leaving cell editing mode
+    // force a resize to make sure the grid fits the current dimensions
+    this.aureliaGrid.resizerService.pauseResizer(false);    
+    this.aureliaGrid.resizerService.resizeGrid();
+  }
+
+  onBeforeEditCell($event) {
+    this.aureliaGrid.resizerService.pauseResizer(true);
   }
 ```
