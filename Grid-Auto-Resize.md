@@ -1,3 +1,10 @@
+##### index
+- [Global Options](/ghiscoding/Angular-Slickgrid/wiki/Grid-Auto-Resize#global-autoresize-options)
+- [Delay a Grid Resize](/ghiscoding/Angular-Slickgrid/wiki/Grid-Auto-Resize#delay-a-grid-resize)
+- [Last Resize Dimension](/ghiscoding/Angular-Slickgrid/wiki/Grid-Auto-Resize#last-resize-dimensions)
+- [Pause Resizer](/ghiscoding/Angular-Slickgrid/wiki/Grid-Auto-Resize#pause-the-resizer-when-auto-resize-is-enabled)
+- [Troubleshooting](/ghiscoding/Angular-Slickgrid/wiki/Grid-Auto-Resize#troubleshooting)
+
 ### Description
 Almost all grids from the demos are using the auto-resize feature, and the feature does what its name suggest, it resizes the grid to fill entirely within the container it is contained. It also automatically resizes when the user changes its browser size. 
 
@@ -57,6 +64,40 @@ async openSidebar() {
   const lastDimensions = await this.aureliaGrid.resizerService.resizeGrid();
   if (lastDimensions && lastDimensions.heightWithPagination) {
     this.sidebarMaxHeight = `${lastDimensions.heightWithPagination}px`;
+  }
+}
+```
+### Pause the resizer (when auto-resize is enabled)
+User can pause the resizer at any time and later resume the auto-resize. This might be useful in some use case, for example if you don't want the grid to resize after a certain event, you can pause the resizer before the action. 
+
+##### View
+```html
+  <button class="btn btn-default btn-sm"
+    click.delegate="togglePauseResizer()">
+    Pause auto-resize: <b>${resizerPaused}</b>
+  </button>
+
+    <aurelia-slickgrid 
+        grid-id="gridId" 
+        column-definitions.bind="columnDefinitions" 
+        grid-options.bind="gridOptions" 
+        dataset.bind="dataset"
+        asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+    </aurelia-slickgrid>
+```
+
+##### Component
+```ts
+export class MyComponent {
+  resizerPaused = false;
+
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
+  togglePauseResizer() {
+    this.resizerPaused = !this.resizerPaused;
+    this.aureliaGrid.resizerService.pauseResizer(this.resizerPaused);
   }
 }
 ```
