@@ -16,9 +16,9 @@ The filtering uses `filterBy` with a structure which we think is flexible enough
   - `field`: field name to filter
   - `value`: search filter value
   - `operator`: a GraphQL enum (server side) that can have 1 of these choices:
-    - `LT`, `LE`, `GT`, `GE`, `NE`, `EQ`, `Contains`, `StartsWith`, `EndsWith`, `IN`, `NIN`
+    - `LT`, `LE`, `GT`, `GE`, `NE`, `EQ`, `Contains`, `Not_Contains`, `StartsWith`, `EndsWith`, `IN`, `NIN`
       - `Contains` is the default and will be used (by the grid) when operator is not provided
-      - `IN` and `NIN` (Not IN) are mainly used for multi-select filtering
+      - `IN` and `NIN` (alias to `NOT_IN`) are mainly used for multi-select filtering
 
 **Note:** the `filterBy` order is following the order of how the filter objects were entered in the array.
  
