@@ -15,13 +15,13 @@ To connect a backend service into `Aurelia-Slickgrid`, you simply need to modify
 ```javascript
 backendServiceApi: {
   // On init (or on page load), what action to perform?
-  onInit?: (query: string) => Promise<any> | Observable<any>;
+  onInit?: (query: string) => Promise<any>;
 
   // Before executing the query, what action to perform? For example, start a spinner
   preProcess?: () => void;
 
-  // On Processing, we get the query back from the service, and we need to provide a Promise/Observable. For example: this.http.get(myGraphqlUrl)
-  process: (query: string) => Promise<any> | Observable<any>;
+  // On Processing, we get the query back from the service, and we need to provide a Promise. For example: this.http.get(myGraphqlUrl)
+  process: (query: string) => Promise<any>;
 
   // After executing the query, what action to perform? For example, stop the spinner
   postProcess: (response: any) => void;
