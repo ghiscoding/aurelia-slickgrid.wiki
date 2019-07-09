@@ -99,10 +99,10 @@ export class Example {
   // Web API call
   getCustomerApiCall(odataQuery) {
     // regular Http Client call
-    return this.http.createRequest(`/api/getCustomers?${odataQuery}`).asGet().send().then(response => response.content);
+    return this.http.createRequest(`/api/customers?${odataQuery}`).asGet().send().then(response => response.content);
  
     // or with Fetch Client
-    // return this.http.fetch(`/api/getCustomers?${odataQuery}`).then(response => response.json());
+    // return this.http.fetch(`/api/customers?${odataQuery}`).then(response => response.json());
   }
 ```
 
