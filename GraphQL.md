@@ -92,7 +92,7 @@ export class Example {
 
         // define all the on Event callbacks
         preProcess: () => this.displaySpinner(true),
-        process: (query) => this.getCustomerApiCall(query),
+        process: (query) => this.getAllCustomers(query),
         postProcess: (response) => {
           this.displaySpinner(false);
           this.getCustomerCallback(response);
@@ -104,7 +104,7 @@ export class Example {
   }
 
   // Web API call
-  getCustomerApiCall(graphqlQuery) {
+  getAllCustomers(graphqlQuery) {
     // regular Http Client call
     return this.http.createRequest(`/api/customers?${graphqlQuery}`).asGet().send().then(response => response.content);
   
