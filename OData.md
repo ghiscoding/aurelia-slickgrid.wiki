@@ -21,13 +21,13 @@ backendServiceApi: {
   options: OdataOption | GraphqlServiceOption;
 
   // On init (or on page load), what action to perform?
-  onInit?: (query: string) => Promise<any> | Observable<any>;
+  onInit?: (query: string) => Promise<any>;
 
   // Before executing the query, what action to perform? For example, start a spinner
   preProcess?: () => void;
 
-  // On Processing, we get the query back from the service, and we need to provide a Promise/Observable. For example: this.http.get(myGraphqlUrl)
-  process: (query: string) => Promise<any> | Observable<any>;
+  // On Processing, we get the query back from the service, and we need to provide a Promise. For example: this.http.get(myGraphqlUrl)
+  process: (query: string) => Promise<any>;
 
   // After executing the query, what action to perform? For example, stop the spinner
   postProcess: (response: any) => void;
@@ -98,7 +98,11 @@ export class Example {
 
   // Web API call
   getCustomerApiCall(odataQuery) {
-    return this.http.createRequest(`/api/getCustomers?${odataQuery}`).asGet().send();
+    // regular Http Client call
+    return this.http.createRequest(`/api/getCustomers?${odataQuery}`).asGet().send().then(response => response.content);
+ 
+    // or with Fetch Client
+    // return this.http.fetch(`/api/getCustomers?${odataQuery}`).then(response => response.json());
   }
 ```
 
