@@ -24,7 +24,9 @@
         * [Styling Filled Filters](/ghiscoding/aurelia-slickgrid/wiki/Styling-Filled-Filters)
         * [Single Search Filter](/ghiscoding/aurelia-slickgrid/wiki/Single-Search-Filter)
 * [Global Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Global-Options)
-* [Localization](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization)
+* Localization
+    * [with Custom Locales](/ghiscoding/aurelia-slickgrid/wiki/Localization-with-Custom-Locales)
+    * [with I18N](/ghiscoding/aurelia-slickgrid/wiki/Localization)
 * Grid Functionalities
     * [Auto-Resize](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize)
     * [On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
