@@ -43,4 +43,4 @@ export function configure(aurelia: Aurelia) {
 You can alternatively provide Custom Locales through any grid declaration through the `locales` Grid Options (it's the same as the global one, except that it's per grid)
 
 #### 3. Use the lib (without I18N) 
-There's nothing else to do, just use the library without defining or providing I18N and you're good to go.
+There's nothing else to do, just use the library without defining or providing I18N and you're good to go. Read through the Wiki of the [HOWTO](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) for basic grid samples.
