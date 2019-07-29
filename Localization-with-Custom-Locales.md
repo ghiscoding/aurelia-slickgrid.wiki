@@ -7,6 +7,8 @@ Most of example that you will find across this library were made with `I18N` (dy
 [Demo Component](/aurelia-slickgrid-demos/blob/master/webpack-bs3-demo-with-locales)
 
 ## Installation
+There are 2 ways of using and defining Custom Locales, see below on how to achieve that.
+
 ### 1. Define your Custom Locales
 #### English Locale
 English is the default, if that is the locale you want to use then there's nothing to do, move along...
@@ -41,6 +43,22 @@ export function configure(aurelia: Aurelia) {
 ```
 ##### Through the Grid Option of any grid 
 You can alternatively provide Custom Locales through any grid declaration through the `locales` Grid Options (it's the same as the global one, except that it's per grid)
+
+```ts
+import { localeFrench } from 'locales/fr';
+
+export class MyGrid {
+  prepareGrid() {
+    this.columnDefinitions = [ /* ... */ ];
+    this.gridOptions = {
+      enableAutoResize: true,
+      
+      // provide Custom Locale to this grid only
+      locales: localeFrench
+    };
+  }
+}
+```
 
 #### 3. Use the lib (without I18N) 
 There's nothing else to do, just use the library without defining or providing I18N and you're good to go. Read through the Wiki of the [HOWTO](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) for basic grid samples.
