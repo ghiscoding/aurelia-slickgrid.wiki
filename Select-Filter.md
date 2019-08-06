@@ -70,6 +70,9 @@ this.columnDefinitions = [
           offsetLeft: 14,
           width: 100
        },
+
+       // you can also add an optional placeholder
+       placeholder: 'choose an option'
    }
 ];
 
