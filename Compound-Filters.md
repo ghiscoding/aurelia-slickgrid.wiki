@@ -51,7 +51,12 @@ this.columnDefinitions = [
   { id: 'usDateShort', name: 'US Date Short', field: 'usDateShort',
     type: FieldType.dateUsShort,
     filterable: true,
-    filter: { model: Filters.compoundDate }
+    filter: { 
+      model: Filters.compoundDate,
+
+      // you can also add an optional placeholder
+      placeholder: 'choose an option'
+    }
   }
 ];
 
