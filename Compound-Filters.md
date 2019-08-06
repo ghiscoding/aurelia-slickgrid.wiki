@@ -55,7 +55,7 @@ this.columnDefinitions = [
       model: Filters.compoundDate,
 
       // you can also add an optional placeholder
-      placeholder: 'choose an option'
+      placeholder: 'filter by date'
     }
   }
 ];
