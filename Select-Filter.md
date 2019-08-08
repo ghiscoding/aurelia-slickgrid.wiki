@@ -63,7 +63,6 @@ this.columnDefinitions = [
     filter: {
        collection: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
        model: Filters.multipleSelect,
-       searchTerms: [], // default selection
 
        // you can add "multiple-select" plugin options like styling the first row
        filterOptions: {
@@ -102,7 +101,6 @@ this.columnDefinitions = [
     filter: {
        collection: [ { value: '', label: '' }, { value: true, labelKey: 'TRUE' }, { value: false, label: 'FALSE' } ],
        model: Filters.singleSelect,
-       searchTerms: [], // default selection
    }
 ];
 ```
@@ -144,7 +142,6 @@ this.columnDefinitions = [
          value: 'customValue'
        },
        model: Filters.multipleSelect,
-       searchTerms: [], // default selection
    }
 ];
 ```
@@ -170,7 +167,6 @@ this.columnDefinitions = [
          value: 'customValue'
        },
        enableTranslateLabel: true,
-       searchTerms: [], // default selection
        model: Filters.multipleSelect,
    }
 ];
@@ -297,7 +293,6 @@ this.columnDefinitions = [
          value: 'customValue'
        },
        enableTranslateLabel: true,
-       searchTerms: [], // default selection
        model: Filters.multipleSelect,
    }
 ];
