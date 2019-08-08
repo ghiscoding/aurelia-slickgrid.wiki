@@ -52,7 +52,7 @@ You can change the `multipleSelect` and `singleSelect` styling with SASS [variab
 
 ### How to use Select Filter
 Simply set the flag `filterable` to True and and enable the filters in the Grid Options. Here is an example with a full column definition:
-```javascript
+```ts
 // define you columns, in this demo Effort Driven will use a Select Filter
 this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
@@ -83,10 +83,27 @@ this.gridOptions = {
 
 ### Default Search Term(s)
 If you want to load the grid with certain default filter(s), you can use the following optional property:
-- ~`searchTerms` (array of values)~
+- `searchTerms` (array of values)
 
 #### Note
-This property will be deprecated in the near future in favor to the more powerful `presets` grid options, please refer to the [Grid State & Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-presets) for more info.
+Even though the option of `searchTerms` it is much better to use the more powerful `presets` grid options, please refer to the [Grid State & Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-presets) for more info.
+
+#### Sample
+```ts
+// define you columns, in this demo Effort Driven will use a Select Filter
+this.columnDefinitions = [
+  { id: 'title', name: 'Title', field: 'title' },
+  { id: 'description', name: 'Description', field: 'description', filterable: true },
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    type: FieldType.boolean,
+    filterable: true,
+    filter: {
+       collection: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
+       model: Filters.multipleSelect,
+       searchTerms: [true],
+   }
+];
+```
 
 ### How to add Translation?
 #### LabelKey
