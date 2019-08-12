@@ -29,4 +29,4 @@ export function configure(aurelia) {
 ```
 
 ### List of Global Options
-For the complete list of available Grid Option, you can take a look at the [Default Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/global-grid-options.ts) file and/or technically any of the options from the [grid options - interface](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts) are configurable. 
+For the complete list of available Grid Option, you can take a look at the [Default Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/global-grid-options.ts) file and/or technically any of the options from the [grid options - interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/gridOption.interface.ts) are configurable. 
