@@ -80,7 +80,7 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
   "main": "i18nextXHRBackend"
 },
 ```
-### 4. CSS / SASS Styles
+### 3. CSS / SASS Styles
 Load the default Bootstrap theme style or scroll down for SASS customization.
 
 #### CSS
