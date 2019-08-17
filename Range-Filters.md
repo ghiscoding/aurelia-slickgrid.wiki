@@ -1,7 +1,10 @@
 ##### Requires at least version `2.13.x`
 
 #### Index
-
+- [Using an Inclusive Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-an-inclusive-range-default-is-exclusive)
+- [Using 2 dots (..) notation](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-2-dots--notation)
+- [Using a Slider Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-a-slider-range-filter)
+- [Using a Date Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-a-date-range-filter)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example23) | [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example23.ts)
@@ -9,7 +12,7 @@
 ### Introduction
 Range filters allows you to search for a value between 2 min/max values, the 2 most common use case would be to filter between 2 numbers or dates, you can do that with the new Slider & Date Range Filters. The range can also be defined as inclusive (`>= 0 and <= 10`) or exclusive (`> 0 and < 10`), the default is exclusive but you can change that, see below for more info.
 
-## Using an Inclusive Range (default is Exclusive)
+### Using an Inclusive Range (default is Exclusive)
 By default all the range filters are with exclusive range, which mean between value `x` and `y` but without including them. If you wish to include the `x` and `y` values, you can change that through the `operator` property. 
 
 For example
@@ -65,7 +68,7 @@ export class GridBasicComponent {
 }
 ```
 
-## Using a Slider Range Filter
+### Using a Slider Range Filter
 The slider range filter is very useful if you can just want to use the mouse to drag/slide a cursor, you can also optionally show/hide the slider values on screen (hiding them would giving you more room without but without the precision). 
 
 ##### Component
@@ -106,7 +109,7 @@ export class GridBasicComponent {
 }
 ```
 
-## Using a Date Range Filter
+### Using a Date Range Filter
 The date range filter allows you to search data between 2 dates (it uses [Flatpickr Range](https://flatpickr.js.org/examples/#range-calendar) feature). 
 
 ##### Component
