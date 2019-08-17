@@ -80,8 +80,7 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
   "main": "i18nextXHRBackend"
 },
 ```
-
-### 3. CSS / SASS Styles
+### 4. CSS / SASS Styles
 Load the default Bootstrap theme style or scroll down for SASS customization.
 
 #### CSS
@@ -139,7 +138,12 @@ export function configure(aurelia) {
 }
 ```
 
-### 5. Create a basic grid
+### 5. Install/Setup `I18N` for Localization
+To provide locales other than English (default locale), you have 2 options that you can go with. If you only use English, there is nothing to do (you can still change some of the texts in the grid via option 1.) 
+1. Using [Custom Locale](/ghiscoding/aurelia-slickgrid/wiki/Localization-with-Custom-Locales), that is when you use **only 1** locale (other thank English)
+2. Using [Localization with I18N](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization), that is when you want to use multiple locales dynamically. 
+
+### 6. Create a basic grid
 #### View
 ```html
 <aurelia-slickgrid 
@@ -207,14 +211,14 @@ export class Example1 {
 ```
 
 
-### 6. Client samples
+### 7. Client samples
 To help you get started, we included a few `client` samples to demo a variety of bundlers that you can choose from. 
 - [Client-CLI](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/client-cli) which uses the RequireJS bundler & ES6 syntax
 - [doc/github-demo](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/doc/github-demo) which is using the WebPack bundler and TypeScript syntax. The name, as it suggests, is what we use to create/build the [Github Demo page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid)
 
 Another reason to include a `client-cli` is that it is also used to test the RequireJS bundler before doing a new release. I personally prefer WebPack, but hey it's nice to have options :)
 
-### 7. Explore the Wiki page content
+### 8. Explore the Wiki page content
 The last step is really to explore all the pages that are available in this Wiki, all the documentation will be place in here and so you should visit it often. For example a good starter is to look at the following
 
 - for all the `Grid Options`, take a look at [Wiki - Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts)
@@ -225,10 +229,10 @@ The last step is really to explore all the pages that are available in this Wiki
 - ... and much more, just explorer the Wikis through the sidebar index (on your right)
   - it gets updated very frequently, we usually mention any new/updated wikis in any new version release
 
-### 8. How to load data with `Fetch-Client` or `Http-Client`?
+### 9. How to load data with `Fetch-Client` or `Http-Client`?
 You might notice that all demos are made with mocked dataset that are embedded in each examples, that is mainly for demo purposes, but you might be wondering how to connect this with an `FetchClient`? Easy... just replace the mocked data, assigned to the `dataset` property, by your `FetchClient` call and that's it. The `dataset` property can be changed at any time, which is why you can use local data and/or connect it to a `Promise` or an async call with `FetchClient` (internally it's just a SETTER that refreshes the grid). See [Example 22](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example22) for a demo showing how to load a JSON file with `FetchClient`.
 
-### 9. Missing Features? (fear not)
+### 10. Missing Features? (fear not)
 What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid`? Fear not and directly use the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-Slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-Slickgrid/wiki/Grid-&-DataView-Events)
 
 ### 10. Bootstrap support
@@ -236,7 +240,7 @@ What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid
 - [Bootstrap 3 demo](https://ghiscoding.github.io/aurelia-slickgrid) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/src/examples/slickgrid)
 - [Bootstrap 4 demo](https://ghiscoding.github.io/aurelia-slickgrid-bs4-demo) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-bs4-demo/tree/master/src/examples/slickgrid)
 
-### 11. Having some issues?
+### 12. Having some issues?
 After reading all this HOW TO, what if you have an issue with the grid? 
 Please start by searching any related [issues](/ghiscoding/aurelia-slickgrid/issues). If you can't find anything in the issues log and you made sure to also look through the multiple [wiki](/ghiscoding/aurelia-slickgrid/wiki) pages as well, then go ahead and fill in a [new issue](/ghiscoding/aurelia-slickgrid/issues/new) and we'll try to help.
 
