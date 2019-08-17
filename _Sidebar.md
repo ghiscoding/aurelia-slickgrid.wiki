@@ -20,6 +20,7 @@
         * [Select Filter (dropdown)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
         * [Compound Filters](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters)
         * [AutoComplete Filter](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter)
+        * [Range Filters](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters)
         * [Custom Filter](/ghiscoding/aurelia-slickgrid/wiki/Custom-Filter)
         * [Styling Filled Filters](/ghiscoding/aurelia-slickgrid/wiki/Styling-Filled-Filters)
         * [Single Search Filter](/ghiscoding/aurelia-slickgrid/wiki/Single-Search-Filter)
