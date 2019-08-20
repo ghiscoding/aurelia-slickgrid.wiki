@@ -140,7 +140,7 @@ export function configure(aurelia) {
 
 ### 5. Install/Setup `I18N` for Localization (optional) 
 To provide locales other than English (default locale), you have 2 options that you can go with. If you only use English, there is nothing to do (you can still change some of the texts in the grid via option 1.) 
-1. Using [Custom Locale](/ghiscoding/aurelia-slickgrid/wiki/Localization-with-Custom-Locales), that is when you use **only 1** locale (other thank English)
+1. Using [Custom Locale](/ghiscoding/aurelia-slickgrid/wiki/Localization-with-Custom-Locales), that is when you use **only 1** locale (other thank English)... this is a new feature starting from version `2.10.0` and up.
 2. Using [Localization with I18N](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization), that is when you want to use multiple locales dynamically. 
 
 ### 6. Create a basic grid
