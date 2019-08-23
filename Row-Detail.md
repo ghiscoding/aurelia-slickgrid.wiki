@@ -1,10 +1,17 @@
+#### index
+- [Usage](/ghiscoding/Angular-Slickgrid/wiki/Row-Detail#usage)
+- [Changing Addon Options Dynamically](/ghiscoding/Angular-Slickgrid/wiki/Row-Detail#changing-addon-options-dynamically)
+- [Calling Addon Methods Dynamically](/ghiscoding/Angular-Slickgrid/wiki/Row-Detail#calling-addon-methods-dynamically)
+- [Row Detail - Preload Component - Loading Spinner](/ghiscoding/Angular-Slickgrid/wiki/Row-Detail#row-detail---preload-component-loading-spinner)
+- [Row Detail - View Component](/ghiscoding/Angular-Slickgrid/wiki/Row-Detail#row-detail---view-component)
+
 ### Demo
 [Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/rowdetail) / [Demo Component](/ghiscoding/Angular-Slickgrid/blob/master/src/app/examples/grid-rowdetail.component.ts)
 
 ### Description
 A Row Detail allows you to open a detail panel which can contain extra and/or more detailed information about about a row. For example, we have a user list but we want to display detailed information about this user (his full address, account info, last purchasers, ...) but we don't want to display this in the user grid (for performance and real estate reasons), so a Row Detail is perfect for this.
 
-### Usage
+## Usage
 
 ##### View
 ```html
@@ -115,7 +122,7 @@ changeDetailViewRowCount() {
 }
 ```
 
-### Changing Addon Methods Dynamically
+### Calling Addon Methods Dynamically
 Same as previous paragraph, after we get the SlickGrid addon instance, we can call any of the addon methods, for the complete list of methods available you can refer to the [addon Row Detail](https://github.com/6pac/SlickGrid/blob/master/plugins/slick.rowdetailview.js#L27) on the `6pac/SlickGrid` repo.
 
 #### Examples 
@@ -166,7 +173,7 @@ export class RowDetailPreloadComponent {}
     };
 ```
 
-### Row Detail - View Component (loading spinner)
+### Row Detail - View Component
 Same concept as the preload, we pass an Angular Component to the `viewComponent` that will be used to render our Row Detail.
 
 ###### Grid Component
