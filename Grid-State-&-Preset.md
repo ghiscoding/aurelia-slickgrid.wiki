@@ -34,7 +34,7 @@ You can get the `Grid State` at any point in time. However if you wish to save t
     grid-options.bind="gridOptions"
     dataset.bind="myDataset"
     asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
-  </aurelia-slickgrid>
+</aurelia-slickgrid>
 ```
 
 ##### ViewModel
