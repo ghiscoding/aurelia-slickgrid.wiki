@@ -3,7 +3,7 @@
 - [Changing Addon Options Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#changing-addon-options-dynamically)
 - [Calling Addon Methods Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#calling-addon-methods-dynamically)
 - [Row Detail - Preload View/ViewModel - Loading Spinner](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---preload-view-or-viewmodel-loading-spinner)
-- [Row Detail - View Component](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---view-component)
+- [Row Detail - ViewModel](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---viewmodel)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example19) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example19.ts)
@@ -147,7 +147,7 @@ Most of the time we would get data asynchronously, during that time we can show 
     };
 ```
 
-### Row Detail - View Component
+### Row Detail - ViewModel
 Same concept as the preload, we pass an Aurelia ViewModel to the `viewModel` that will be used to render our Row Detail.
 
 ###### Grid Component
