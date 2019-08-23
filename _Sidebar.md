@@ -38,6 +38,7 @@
     * [Grid State & Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset)
     * [Grouping & Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators)
     * [Row Colspan](/ghiscoding/aurelia-slickgrid/wiki/Row-Colspan)
+    * [Row Detail](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail)
     * [Header Title Grouping](/ghiscoding/aurelia-slickgrid/wiki/Header-Title-Grouping)
     * SlickGrid Controls
       * [Column Picker](/ghiscoding/aurelia-slickgrid/wiki/Column-Picker)
