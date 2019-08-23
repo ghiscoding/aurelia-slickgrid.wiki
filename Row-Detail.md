@@ -2,7 +2,7 @@
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#usage)
 - [Changing Addon Options Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#changing-addon-options-dynamically)
 - [Calling Addon Methods Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#calling-addon-methods-dynamically)
-- [Row Detail - Preload Component - Loading Spinner](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---preload-component-loading-spinner)
+- [Row Detail - Preload View/ViewModel - Loading Spinner](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---preload-view-or-viewmodel-loading-spinner)
 - [Row Detail - View Component](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---view-component)
 
 ### Demo
