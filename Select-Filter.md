@@ -438,7 +438,7 @@ this.columnDefinitions = [
 ```
 
 #### Using Async Load when Collection is inside an Object Property
-What if my collection is not directly available in the response, but instead is inside a property of the response object? For that you can use `collectionInsideObjectProperty`
+What if my collection is nested under the response object? For that you can use `collectionInsideObjectProperty` to let the filter know how to get the collection.
 
 ```javascript
 this.columnDefinitions = [
