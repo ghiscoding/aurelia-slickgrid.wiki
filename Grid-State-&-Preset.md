@@ -220,7 +220,7 @@ mappedColumnDefinitions.pop();
 
 // then pass it to the preset
 this.gridOptions = {
-  preset: {
+  presets: {
     columns: mappedColumnDefinitions
   }
 };
