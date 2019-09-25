@@ -40,8 +40,8 @@ As you can see, you mainly need to define which service to use (GridODataService
 
 #### Grid Definition & call of `backendServiceApi`
 ##### Notes
-- Pagination is optional and if not defined, it will use what is set in the  [Aurelia-Slickgrid - Global Options](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/app/modules/aurelia-slickgrid/global-grid-options.ts)
-- `onInit` is optional and is there to initialize the grid with data on first page load (typically the same call as `process`)
+- Pagination is optional and if not defined, it will use what is set in the [Aurelia-Slickgrid - Global Options](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/global-grid-options.ts#L98)
+- `onInit` is optional and is there to initialize (pre-populate) the grid with data on first page load (typically the same call as `process`)
   - you could load the grid yourself outside of the `gridOptions` which is why it's optional
 - `filterTypingDebounce` is a timer (in milliseconds) that waits for user input pause before querying the backend server
   - this is meant to throttle the amount of requests sent to the backend (we don't really want to query every keystroke)
