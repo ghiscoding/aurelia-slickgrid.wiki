@@ -104,6 +104,15 @@ export class Example {
     // or with Fetch Client
     // return this.http.fetch(`/api/customers?${odataQuery}`).then(response => response.json());
   }
+
+  getCustomerCallback(response) {
+    // totalItems property needs to be filled for pagination to work correctly
+    // however we need to force Aurelia to do a dirty check, doing a clone object will do just that
+    this.gridOptions.pagination.totalItems = response.totalRecordCount;
+    this.gridOptions = Object.assign({}, this.gridOptions);
+
+    this.dataset = response.items as Customer[];
+  }
 ```
 
 ### UI Sample of the OData demo
