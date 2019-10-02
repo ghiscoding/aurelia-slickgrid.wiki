@@ -1,5 +1,3 @@
-##### updated doc to `2.x` version
-
 #### index
 - [Add Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#add-an-item-row)
 - [Delete Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#delete-an-item-row)
@@ -55,8 +53,8 @@ export class GridBasicComponent {
 }
 ```
 
-## Delete an Item (row)
-To delete a row, you need to provide the object `id` to delete and the method will find it in the grid and remove it from the grid. Also please note that it's only deleting from the grid (by removing it from the DataView), it won't remove it from your database.
+### Delete an Item (row)
+To delete a row, you can use `deleteItem(s)` and the pass the entire object(s) or use `deleteItemById(s) in which you need to provide the object `id` to delete and the method will find it in the grid and remove it from the grid. Also please note that it's only deleting from the grid (by removing it from the DataView), meaning that it won't remove it from your database. 
 
 ##### View
 ```html
@@ -92,8 +90,18 @@ export class GridBasicComponent {
 }
 ```
 
-## Update an Item (row)
-Updating an item is very similar to adding an item. It does not require you to know the row number, it will try to find it by itself (it uses the "id" for that).
+#### Change default flags
+When adding an item, you have access to change any of the default flags through the second argument of `addItem` method. 
+```ts
+// add the item to the end of grid
+this.angularGrid.gridService.deleteItemById(123, {
+  // the defaults are shown below
+  triggerEvent: true  // do we want to trigger an event after the insert
+});
+```
+
+### Update an Item (row)
+To update an item, you can use `updateItem(s)` and the pass the entire object(s) in this case it does not require you to know the row number, it will try to find the row by itself (it uses the "id" for that) and update the item. The other way would be to use `updateItemById` in which you need to provide the object `id` to update the item.
 
 ##### ViewModel
 ```javascript
@@ -112,6 +120,20 @@ export class GridBasicComponent {
     this.aureliaGrid.gridService.updateItem(newItem);
   }
 }
+```
+
+#### Change default flags
+When adding an item, you have access to change any of the default flags through the second argument of `addItem` method. 
+```ts
+// add the item to the end of grid
+this.angularGrid.gridService.updateItem(newItem, {
+  // the defaults are shown below
+  highlightRow: true,       // do we want to highlight the row after the update
+  resortGrid: false,        // do we want to resort the grid after the update
+  selectRow: false,         // do we want to select the row after the update
+  scrollRowIntoView: false, // do we want to scroll the row into the viewport after the update
+  triggerEvent: true        // do we want to trigger an event after the update
+});
 ```
 
 ### Upsert an Item (row)
@@ -137,11 +159,26 @@ export class GridBasicComponent {
 ```
 
 ### CRUD Default Option Flags
-All the CRUD methods have default option flags that can be changed which will do certain actions. The default option flags are the following for each of the CRUD method (upsert will use the flags of the insert or the update depending on which method it calls).
+All the CRUD methods have default option flags that can be changed which will do certain actions. The default option flags are the following for each of the CRUD method (`upsert` will use the flags of the insert or the update depending on which method it calls).
 ```ts
-const GridServiceDeleteOptionDefaults: GridServiceDeleteOption = { triggerEvent: true };
-const GridServiceInsertOptionDefaults: GridServiceInsertOption = { highlightRow: true, resortGrid: false, selectRow: false, triggerEvent: true };
-const GridServiceUpdateOptionDefaults: GridServiceUpdateOption = { highlightRow: true, selectRow: false, triggerEvent: true };
+const GridServiceDeleteOptionDefaults: GridServiceDeleteOption = { 
+  triggerEvent: true  // do we want to trigger an event after the insert
+};
+
+const GridServiceInsertOptionDefaults: GridServiceInsertOption = { 
+  highlightRow: true, // do we want to highlight the row after the insert
+  position: 'top',    // which position of the grid to add the item
+  resortGrid: false,  // do we want to resort the grid after the insert
+  selectRow: false,   // do we want to select the row after the insert
+  triggerEvent: true  // do we want to trigger an event after the insert
+};
+
+const GridServiceUpdateOptionDefaults: GridServiceUpdateOption = { 
+  highlightRow: true,       // do we want to highlight the row after the update
+  selectRow: false,         // do we want to select the row after the update
+  scrollRowIntoView: false, // do we want to scroll the row into the viewport after the update
+  triggerEvent: true        // do we want to trigger an event after the update
+};
 ```
 
 ## Highlight a row item
