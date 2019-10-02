@@ -53,6 +53,27 @@ export class GridBasicComponent {
 }
 ```
 
+#### Add Item Position (top/bottom)
+When adding an item, you can add it on top (default) of the grid or at the bottom of the grid. In order to change that, you can use the `position` property. 
+```ts
+// add the item to the end of grid
+this.angularGrid.gridService.addItem(newItem, { position: 'bottom' });
+```
+
+#### Change default flags
+When adding an item, you have access to change any of the default flags through the second argument of `addItem` method. 
+```ts
+// add the item to the end of grid
+this.angularGrid.gridService.addItem(newItem, {
+  // the defaults are shown below
+  highlightRow: true, // do we want to highlight the row after the insert
+  position: 'top',    // which position of the grid to add the item
+  resortGrid: false,  // do we want to resort the grid after the insert
+  selectRow: false,   // do we want to select the row after the insert
+  triggerEvent: true  // do we want to trigger an event after the insert
+});
+```
+
 ### Delete an Item (row)
 To delete a row, you can use `deleteItem(s)` and the pass the entire object(s) or use `deleteItemById(s) in which you need to provide the object `id` to delete and the method will find it in the grid and remove it from the grid. Also please note that it's only deleting from the grid (by removing it from the DataView), meaning that it won't remove it from your database. 
 
@@ -129,7 +150,6 @@ When adding an item, you have access to change any of the default flags through 
 this.angularGrid.gridService.updateItem(newItem, {
   // the defaults are shown below
   highlightRow: true,       // do we want to highlight the row after the update
-  resortGrid: false,        // do we want to resort the grid after the update
   selectRow: false,         // do we want to select the row after the update
   scrollRowIntoView: false, // do we want to scroll the row into the viewport after the update
   triggerEvent: true        // do we want to trigger an event after the update
