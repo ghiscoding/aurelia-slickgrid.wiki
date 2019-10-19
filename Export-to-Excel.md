@@ -9,7 +9,7 @@
 You can Export to Excel, it will create an Excel file with the `.xlsx` default extension (you can also change it to be `.xls`). If you wish to export to CSV or other delimiter like Tab Delimited, you can refer to the other [Wiki - Export to File](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Export-to-File).
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-alickgrid/#/localization) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/app/examples/grid-localization.component.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
 ### Grid Menu (hamburger menu)
 The Grid Menu already has the "Export to Excel" enabled by default, so you will see it automatically in your Grid Menu. You still have the options to show/hide from the Grid Menu if you wish
@@ -85,9 +85,9 @@ What we can see from the example, is that it will use all Formatters (when exist
 You can optionally add a custom header title (that will be shown on first row of the Excel file) through the `customExcelHeader` callback method. We use the library `Excel-Builder` to create the export, however note that this library is no longer supported (but still the best) and the documentation site no longer exist but you can find all info on [Web Archive - Excel Builder](http://web.archive.org/web/20160907052007/http://excelbuilderjs.com/cookbook/fontsAndColors.html)
 
 The example below shows a title which uses a merged cell from "B1" to "D1" with a red bold color (pay attention to the color code, you need to add an extra "FF" in front of an html color code). 
-#### Component
+#### ViewModel
 ```ts
-export class MyComponent implements OnInit {
+export class MyExample {
   prepareGrid() {
     this.columnDefinitions = [];
 
@@ -125,12 +125,12 @@ export class MyComponent implements OnInit {
 You can use the export from the Grid Menu and/or you can simply create your own buttons to export. 
 #### View
 ```html
-<button class="btn btn-default btn-sm" (click)="exportToExcel()">
+<button class="btn btn-default btn-sm" click.delegate="exportToExcel()">
    Download to Excel
 </button>
 ```
 
-##### Component
+##### ViewModel
 The code below is just an example and it can be configured in many ways, see the `excelExportOptions`. 
 ```javascript
 exportToFile() {
@@ -143,4 +143,5 @@ exportToFile() {
 
 ### UI Sample
 The Export to File handles all characters well, from Latin, to Unicode, to even Unicorn emoji, it all works with all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to other versions apart from that). Here's a demo 
+
 ![image](https://user-images.githubusercontent.com/643976/67049215-b1b2ed00-f103-11e9-8119-04f84d3e45c2.png)
