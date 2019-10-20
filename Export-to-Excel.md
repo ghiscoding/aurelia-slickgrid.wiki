@@ -31,11 +31,7 @@ this.gridOptions = {
 ```
 
 ### Column Definition and Options
-#### Options
-Inside the column definition there are couple of flags you can set in `excelExportOptions` in your Grid Options. You can also see the [excelExportOption.interface](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/excelExportOption.interface.ts) in case the following list is not up to date.
-- `addGroupIndentation` flag, enabled by default will add indentation and collapsed/expanded symbols when using grouping feature
-   - `groupCollapsedSymbol` will let you choose a different group collapsed symbol, it must be a unicode string (for example "\u25B9" or "\u25B7")
-   - `groupExpandedSymbol` will let you choose a different group collapsed symbol, it must be a unicode string (for example "\u25BF" or "\u25BD")
+#### Column Definition
 - `excludeFromExport` flag, which as it's name suggest will skip that column from the export
 - `exportWithFormatter` flag (same as Grid Options but this flag defined in the Column Definition has higher priority). 
   - So basically, if `exportWithFormatter` is set to True in the `excelExportOptions` of the Grid Options, but is set to False in the Column Definition, then the result will be False and will not evaluate it's Formatter. 
@@ -43,7 +39,21 @@ Inside the column definition there are couple of flags you can set in `excelExpo
   - For example, you might have `formatter: Formatters.checkmark` but you want to see a boolean translated value, in this case you would define an extra property of `customFormatter: Formatters.translateBoolean`. 
 - set `sanitizeDataExport` to remove any HTML/Script code from being export. For example if your value is `<span class="fa fa-check">True</span>` will export `True` without any HTML (data is sanitized).
    - this flag can be used in the Grid Options (all columns) or in a Column Definition (per column).
+
+#### Grid Options
+Inside the column definition there are couple of flags you can set in `excelExportOptions` in your Grid Options. You can also see the [excelExportOption.interface](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/excelExportOption.interface.ts) in case the following list is not up to date.
+- `addGroupIndentation` flag, enabled by default will add indentation and collapsed/expanded symbols when using grouping feature
+   - `groupCollapsedSymbol` will let you choose a different group collapsed symbol, it must be a unicode string (for example "\u25B9" or "\u25B7")
+   - `groupExpandedSymbol` will let you choose a different group collapsed symbol, it must be a unicode string (for example "\u25BF" or "\u25BD")
+- `exportWithFormatter` flag (same as Grid Options but this flag defined in the Column Definition has higher priority). 
+  - So basically, if `exportWithFormatter` is set to True in the `excelExportOptions` of the Grid Options, but is set to False in the Column Definition, then the result will be False and will not evaluate it's Formatter. 
+- `filename` name of the Excel file export (without extension)
+- `format` file extension format `.xls`/`.xlsx`
 - `sheetName` allows you to change the Excel Sheet Name (defaults to "Sheet1")
+- `groupingColumnHeaderTitle` The column header title (at A0 in Excel) of the Group by. If nothing is provided it will use "Group By"
+- `groupingAggregatorRowText` The default text to display in 1st column of the File Export, which will identify that the current row is a Grouping Aggregator
+- set `sanitizeDataExport` to remove any HTML/Script code from being export. For example if your value is `<span class="fa fa-check">True</span>` will export `True` without any HTML (data is sanitized).
+   - this flag can be used in the Grid Options (all columns) or in a Column Definition (per column).
 - `customExcelHeader` is a callback method that can be used to provide a custom Header Title to your Excel File
 
 #### Behaviors
