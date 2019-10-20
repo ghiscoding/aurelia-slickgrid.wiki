@@ -34,6 +34,7 @@
     * [Add/Delete/Update or Highlight item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item)
     * [Dynamically Change Row CSS Classes](/ghiscoding/aurelia-slickgrid/wiki/Dynamically-Add-CSS-Classes-to-Item-Rows)
     * [Excel Copy Buffer](/ghiscoding/aurelia-slickgrid/wiki/Excel-Copy-Buffer-Plugin)
+    * [Export to Excel](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel)
     * [Export to File](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File)
     * [Grid State & Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset)
     * [Grouping & Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators)
