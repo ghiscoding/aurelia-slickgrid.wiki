@@ -3,6 +3,7 @@
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#column-definition-and-options)
 - [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#export-from-a-button-click-event)
 - [Event Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#event-aggregators)
+- [Show Loading Process Spinner](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#show-loading-process-spinner)
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#ui-sample)
 
 ### Description
@@ -128,6 +129,34 @@ export class Example13 {
     this.subOnAfterExport.dispose();
     this.subOnBeforeExport.dispose();
   }
+```
+
+### Show Loading Process Spinner
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `asg:onBeforeExportToFile` to start your spinner and then `asg:onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
+
+##### View
+```html
+<span if.bind="!processing">
+   <i class="fa fa-refresh fa-spin fa-lg fa-fw"></i>
+</span>
+
+<aurelia-slickgrid 
+    grid-id="gridId" 
+    column-definitions.bind="columnDefs" 
+    grid-options.bind="gridOptions" 
+    dataset.bind="myDataset">
+  </aurelia-slickgrid>
+```
+##### ViewModel
+```ts
+export class MyExample() {
+  processing = false;
+
+  constructor(ea: EventAggregator) {
+    this.ea.subscribe(`asg:onBeforeExportToFile`, () => processing = true);
+    this.ea.subscribe(`asg:onAfterExportToFile`, () => processing = false);
+  }
+}
 ```
 
 ### UI Sample
