@@ -153,7 +153,7 @@ exportToFile() {
 ```
 
 ### Show Loading Process Spinner
-If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the Event Emitters `(onGridBeforeExportToExcel)` to start your spinner and then `(onGridAfterExportToExcel)` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/Angular-Slickgrid/#/grouping) demo which has this feature enabled. 
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `asg:onBeforeExportToFile` to start your spinner and then `asg:onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
 
 ##### View
 ```html
