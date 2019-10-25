@@ -157,7 +157,7 @@ If you have lots of data, you might want to show a spinner telling the user that
 
 ##### View
 ```html
-<span [hidden]="!processing">
+<span if.bind="!processing">
    <i class="fa fa-refresh fa-spin fa-lg fa-fw"></i>
 </span>
 
