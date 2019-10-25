@@ -3,7 +3,7 @@
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#column-definition-and-options)
 - [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#export-from-a-button-click-event)
 - [Event Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#event-aggregators)
-- [Show Loading Process Spinner](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#show-loading-process-spinner)
+- [Show Loading Process Spinner](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#show-loading-process-spinner)
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#ui-sample)
 
 ### Description
