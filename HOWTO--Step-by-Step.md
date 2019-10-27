@@ -41,11 +41,6 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
   "resources": ["multiple-select.css"]
 },
 {
-  "name": "jquery-event",
-  "path": "../node_modules/slickgrid/lib",
-  "main": "jquery.event.drag-2.3.0"
-},
-{
    "name": "jquery-ui-dist",
    "path": "../node_modules/jquery-ui-dist",
    "main": "jquery-ui"
@@ -56,8 +51,21 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
   "path": "../node_modules/slickgrid",
   "deps": [
     "jquery",
-    "jquery-event",
     "jquery-ui-dist"
+  ]
+},
+{
+  "name": "jszip",
+  "path": "../node_modules/jszip/dist",
+  "main": "jszip.min"
+},
+{
+  "name": "excel-builder-webpack",
+  "path": "../node_modules/excel-builder-webpack",
+  "main": "src/excel-builder",
+  "deps": [
+    "jszip",
+    "lodash"
   ]
 }
 ```
