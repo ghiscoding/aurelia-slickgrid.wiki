@@ -5,7 +5,7 @@ npm install --save aurelia-slickgrid slickgrid jquery bootstrap font-awesome
 # or with yarn add
 ```
 
-### 2. For `Aurelia-CLI`, modify the `aurelia.json` file
+### 2. For `Aurelia-CLI` with `RequireJS/SystemJS`, modify the `aurelia.json` file
 #### For `WebPack` users, you can skip this step and continue at [step 3](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#3-css--sass-styles).
 With `Aurelia-CLI`, some may try to import the packages with `au import [packageName]` or simply add the following to your `aurelia.json` file. 
 
