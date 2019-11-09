@@ -2,7 +2,7 @@
 - [Built-in Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#list-of-provided-formatters)
 - [Extra Params/Arguments](/ghiscoding/aurelia-slickgrid/wiki/Formatters#extra-argumentsparams)
 - [Custom Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#custom-formatter)
-- [Common Formatter Options](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters#common-formatter-options)
+- [Common Formatter Options](/ghiscoding/aurelia-slickgrid/wiki/Formatters#common-formatter-options)
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample)
 
 ### Demo
@@ -146,12 +146,15 @@ const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: 
 #### More Complex Example
 If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
 
-### Common Formatter Options
-You can set some defined common Formatter options in your Grid Options, as seen below.
+## Common Formatter Options
+You can set some defined common Formatter options in your Grid Options through the `formatterOptions` in the Grid Options (as seen below) and/or independently through the column definition `params` (the option names are the same in both location)
 
 ```ts
 loadGrid() {
-  this.columnDefinitions = [ /*...*/ ];
+  this.columnDefinitions = [ 
+    // through the column definition "params"
+    { id: 'price', field: 'price', params: { thousandSeparator: ',' } },
+  ];
 
   this.gridOptions = {
     autoResize: {
@@ -162,17 +165,23 @@ loadGrid() {
 
     // you customize the date separator through "formatterOptions"
     formatterOptions: {
-      /** What separator to use to display a Date, for example using "." it could be "2002.01.01" */
-      dateSeparator?: '/' | '-' | '.' | ' ';
+      // What separator to use to display a Date, for example using "." it could be "2002.01.01"
+      dateSeparator: '/', // can be any of '/' | '-' | '.' | ' ' | ''
 
-      /** Defaults to false, option to display negative numbers wrapped in parentheses, example: -$12.50 becomes ($12.50) */
-      displayNegativeNumberWithParentheses?: boolean;
+      // Defaults to dot ".", separator to use as the decimal separator, example $123.55 or $123,55
+      decimalSeparator: ',', // can be any of '.' | ','
 
-      /** Defaults to undefined, minimum number of decimals */
-      minDecimal?: number;
+      // Defaults to false, option to display negative numbers wrapped in parentheses, example: -$12.50 becomes ($12.50)
+      displayNegativeNumberWithParentheses: true,
 
-      /** Defaults to undefined, maximum number of decimals */
-      maxDecimal?: number;
+      // Defaults to undefined, minimum number of decimals
+      minDecimal: 2,
+
+      // Defaults to undefined, maximum number of decimals
+      maxDecimal: 4,
+
+      // Defaults to empty string, thousand separator on a number. Example: 12345678 becomes 12,345,678
+      thousandSeparator: '_', // can be any of ',' | '_' | ' ' | ''
     },
   }
 }
