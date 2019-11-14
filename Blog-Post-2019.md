@@ -27,10 +27,8 @@ Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I ha
 
 As of now, Angular-Slickgrid has (166) :star: while Aurelia-Slickgrid (56) :star: I would be happy to get more interest on the Aurelia side :wink:  
 
-I'll finish by saying that I'd also be curious to know if any of you are using Aurelia-Slickgrid on big projects? Perhaps more in the future since it's now fully tested!?! You can reach out on [Discourse](https://discourse.aurelia.io/)
+I'd also be curious to know if any of you are using Aurelia-Slickgrid on big projects? Perhaps more in the future since it's now fully tested!?! You can reach out on [Discourse](https://discourse.aurelia.io/)
 
 
 See below for a print screen of some of the functionalities. 
 
-
-![image|690x306](upload://xlDlRS28VvOsH4VVufGkNrp7mpK.png)
