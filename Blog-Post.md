@@ -1,1 +1,36 @@
-Hello I'm Ghislain B., I live in Montreal Quebec in Canada which is French speaking province and I speak both French and English almost every day (more on that later). 
+Hello I'm Ghislain B., I live in Montreal Quebec in Canada, which is French speaking province, and I speak both French and English nearly every day (more on that later). We use Angular at work, that was not my choice, but I'm much more interested in Aurelia and I use it for my personal projects. I also wrote a couple of plugins/libraries for Aurelia in hope of helping and growing the Aurelia community, and today I will talk about Aurelia-Slickgrid. Please note that this article will mention Angular quite a lot and you will understand why if you continue reading.
+
+What is Aurelia-Slickgrid you might ask? ...and what is the history behind the library?
+
+It's basically a datagrid and it's a wrapper on top of the popular [SlickGrid](https://github.com/mleibman/SlickGrid) jQuery library (which is about 10 years old). You might have heard about [Ag-Grid](https://www.ag-grid.com), well they basically got a big chunk of their ideas from SlickGrid when they started their library. At my work, nearly every project requires a datagrid for the business, we used SlickGrid few years ago with plain jQuery (good old days), then we moved to AngularJS with [UI-Grid](http://ui-grid.info/) and finally we wanted to upgrade to Angular 2+ (4 in our case) and we realized that there was not much free open source alternatives, well of course there are libraries like Ag-Grid and KendoUI which offer basic grid features for free but their best features are a little expensive and our budget was near zero. At the time I already had [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) but it was a crude and hard to use wrapper without much functionalities (that was my first ever Aurelia plugin). So at the beginning of our project, about 2 years ago, I shown my manager that I had done [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) already, even though it was a crude port, and it was working. So we decided that I take some time to analyze if it would be possible to do the same and use [SlickGrid](https://github.com/mleibman/SlickGrid) with Angular... and after a few days Angular-Slickgrid was born and Aurelia-Slickgrid eventually rewritten. Fast-forward to now and both libraries are alive and have had 2 major versions (3 in the case of Aurelia-Slickgrid)
+
+Alright so Aurelia-Slickgrid is just a simple wrapper then? Well actually no, it's a **lot** more than that... There's over 8000 lines of code (excluding all TypeScript related stuff) and a lot of functionalities that don't exist in SlickGrid itself or are complicated to code in SlickGrid, below is a few of these functionalities that only exist in Aurelia-Slickgrid 
+- OData/GraphQL Services
+- Excel Export
+- I18N support (in Canada we have 2 official languages so this is a must)
+- Bootstrap theme
+- written in TypeScript
+- and a lot more... 
+
+
+I'm also quite happy that recently, I reached a major milestone in the library, which is full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) (see the [demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) site) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). 
+
+#### Some Statistics on Testing
+- 99.6% test coverage (~30 lines are not quite testable)
+- 150 files tested 
+- ~8000 lines  of code tested
+- ~2200 unit tests
+- a few Cypress E2E tests but the bulk are Jest Unit Tests
+
+
+Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had couple of contributions,  thank you) and I only use Aurelia on personal projects. We sadly use Angular at work, and we needed a license free datagrid and not much was available at the time (and even now). I used SlickGrid few years back and started looking at the possibility of doing a wrapper in Angular... and so Angular-Slickgrid (for work) and Aurelia-Slickgrid (for pleasure) were born and greatly expanded since then. 
+
+As of now, Angular-Slickgrid has (166) :star: while Aurelia-Slickgrid (45) :star: I would be happy to get more interest on the Aurelia side :wink:  
+
+I'll finish by saying that I'd also be curious to know if any of you are using Aurelia-Slickgrid on big projects? Perhaps more in the future since it's now fully tested!?! You can reach out on [Discourse](https://discourse.aurelia.io/)
+
+
+See below for a print screen of some of the functionalities. 
+
+
+![image|690x306](upload://xlDlRS28VvOsH4VVufGkNrp7mpK.png)
