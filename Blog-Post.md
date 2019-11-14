@@ -1,0 +1,1 @@
+Hello I'm Ghislain B., I live in Montreal Quebec in Canada which is French speaking province and I speak both French and English almost every day (more on that later). 
