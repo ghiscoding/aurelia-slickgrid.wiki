@@ -147,7 +147,7 @@ const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: 
 If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
 
 ## Common Formatter Options
-You can set some defined common Formatter options in your Grid Options (or globally) through the `formatterOptions` in the Grid Options (as seen below) and/or independently through the column definition `params` (the option names are the same in both location)
+You can set some defined common Formatter Options in your Grid Options through the `formatterOptions` in the Grid Options (locally or globally) as seen below, and/or independently through the column definition `params` (the option names are the same in both locations)
 
 ```ts
 loadGrid() {
