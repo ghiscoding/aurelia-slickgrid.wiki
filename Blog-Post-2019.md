@@ -2,6 +2,8 @@ Hello I'm Ghislain B., I live in Montreal Quebec in Canada, which is French spea
 
 What is Aurelia-Slickgrid you might ask? ...and what is the history behind the library?
 
+You can start by taking a look at the [Bootstrap 3](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) or [Bootstrap 4](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid) demos
+
 It's basically a datagrid and it's a wrapper on top of the popular [SlickGrid](https://github.com/mleibman/SlickGrid) jQuery library (that's been around for about 10 years). You might have heard about [Ag-Grid](https://www.ag-grid.com), well they basically got a big chunk of their ideas from SlickGrid when they started their library. At my work, nearly every project requires a datagrid for the business, we used SlickGrid a few years ago with plain jQuery (good old days), then we moved to AngularJS with [UI-Grid](http://ui-grid.info/) and finally we wanted to upgrade to Angular 2+ and we realized that there were not much free open source alternatives, well of course there are libraries like Ag-Grid and KendoUI which offer basic grid features for free but their best features are a little expensive and our budget was near zero. We decided at the time that I spend few days to find if it's possible to use SlickGrid in Angular and after a few days playing around, Angular-Slickgrid was born and Aurelia-Slickgrid (which existed a year earlier) eventually rewritten. Fast-forward to today and both libraries are alive and have had 2 major versions (3 in the case of Aurelia-Slickgrid) and are aligned in terms of functionalities. So the good thing about Angular is that whatever feature was added to Angular-Slickgrid (for work), was also added to Aurelia-Slickgrid and vice versa, they are both in sync in terms of functionalities. 
 
 At the core, Aurelia-Slickgrid is a datagrid which requires the following 3 basic properties. 
@@ -30,7 +32,18 @@ this.columnDefinitions = [
 ```
 What is also nice is that I added over 10 type of Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (>, >=, <, <=, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
 
-I'm also quite happy to share that quite recently, I reached a major milestone in the library, which is full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) (see the [demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) site) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). 
+Since I created the library, I had contribution from 1 major contributor Jeremy (@jmzagorski) which helped me with a few functionalities and also to add some standards in the library. For example, Jeremy helped introduced me to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), which Aurelia itself also uses, this helps a lot when pushing a new version. With 1 task it pushes a new version, update the changelog and outputs a clean and standardized output that I then copy over to all [releases](https://github.com/ghiscoding/aurelia-slickgrid/releases) I do. 
+
+Some of the technologies and/or standards that Aurelia-Slickgrid uses
+- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+- [SASS](https://sass-lang.com/) and `node-sass` for custom styling (lib has over 300+ SASS variables) 
+- [TypeScript](https://www.typescriptlang.org/) and `TSLint` to have cleaner code and add typing and intellisense
+- [Jest](https://jestjs.io/) for unit testing
+- [Cypress](https://www.cypress.io/) for End to End testing (E2E)
+- [Codecov](https://codecov.io/) for unit tests code coverage
+- [CircleCI](https://circleci.com) to automate build process and unit testing
+
+I'm also happy to share that quite recently, I reached a major milestone in the library, which is full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) (see the [demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) site) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). 
 
 #### Some Statistics on Testing
 - 99.6% test coverage (~30 lines are not quite testable)
@@ -39,7 +52,7 @@ I'm also quite happy to share that quite recently, I reached a major milestone i
 - ~2200 unit tests
 - a few Cypress E2E tests but the bulk are Jest Unit Tests
 
-Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had couple of contributions,  thank you) and I only use Aurelia on personal projects. We sadly use Angular at work, and we needed a license free datagrid and not much was available at the time (and even now). I used SlickGrid few years back and started looking at the possibility of doing a wrapper in Angular... and so Angular-Slickgrid (for work) and Aurelia-Slickgrid (for pleasure) were born and greatly expanded since then. 
+Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had couple of contributions, thank you) and I only use Aurelia on personal projects (we sadly use Angular at work. If you use this great library on a commercial project, I would be happy to receive coffee via the sponsor [Ko-Fi](https://ko-fi.com/N4N679OT) link.
 
 As of now, Angular-Slickgrid has (166) :star: while Aurelia-Slickgrid (56) :star: I would be happy to get more interest on the Aurelia side :wink:  
 
