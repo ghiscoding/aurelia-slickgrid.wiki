@@ -30,7 +30,8 @@ this.columnDefinitions = [
 ```
 What is also nice is that I added over 10 type of Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (>, >=, <, <=, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
 
-I'm also quite happy that recently, I reached a major milestone in the library, which is full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) (see the [demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) site) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). 
+
+I'm also quite happy to share that quite recently, I reached a major milestone in the library, which is full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) (see the [demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) site) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). 
 
 #### Some Statistics on Testing
 - 99.6% test coverage (~30 lines are not quite testable)
