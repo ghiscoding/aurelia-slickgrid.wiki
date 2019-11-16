@@ -71,11 +71,13 @@ Alright so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no**
 - OData and GraphQL Backend Services
 - Export to Excel, CSV or even Tab Delimited
 - I18N support (in Canada we have 2 official languages, so I18N is a must)
+- Grid State & Grid Presets (allows to save the state of a grid in Local Storage then reload it with Grid Presets)
 - Bootstrap theme (you could create custom theme, there's over 300+ SASS variables)
 - written in TypeScript
-- and a lot more... 
+- has unit tests
+- and a lot more... for a detailed list of all the features (about 60 of them), see this closed [issue](https://github.com/ghiscoding/aurelia-slickgrid/issues/31)
 
-A good example of what is really easy to implement in Aurelia-Slickgrid, but requires quite a few lines of code in SlickGrid, are the Filters that can be added to the grid (on top of each column). The steps to do that in SlickGrid are the following
+A good example of what is really easy to implement in Aurelia-Slickgrid, but requires quite a few lines of code in SlickGrid, are the Filters (Editors follow the same concept) that can be added to the grid (on top of each column). The steps to do that in SlickGrid are the following
 1. loop through all column and add an `<input>` to filter the data
 2. bind a `keyup` event to the input
 3. and finally when the `keyup` event occurs filter the dataset and refresh the grid. 
@@ -86,7 +88,12 @@ this.columnDefinitions = [
   { id: 'description', field: 'description', filterable: true, filter: { model: Filters.input } }
 ];
 ```
-What is also nice is that I added over 10 type of Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (>, >=, <, <=, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
+What is also nice is that I added over 10 type of Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (`>`, `>=`, `<`, `<=`, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
+
+### SlickGrid Plugins
+SlickGrid is very customizable and over the years, a few plugins were created to add extra functionalities without affecting the core library. They are just external plugins that you can use with SlickGrid, some created by the author himself and some created by other users, you can see the full list [here](https://github.com/6pac/SlickGrid/tree/master/plugins). A few examples are (Cell Range Selector, Row Selection, Draggable Grouping, Header Menu, Grid Menu, Row Detail, ...). All of these plugins are available within Aurelia-Slickgrid and are easily accessible by simply enabling a simple flag (some plugins require a bit more setup), for example if you want to use the Grid Menu just set `enableGridMenu: true` in your Grid Options, Aurelia-Slickgrid will internally do all the setup for you.
+
+Also note that I am a major contributor to the SlickGrid core library. While developing Aurelia-Slickgrid, I found and fixed a few issues in the core library and I even created some of these plugins. For example I created the Grid Menu plugin and also contributed in the Row Detail plugin and even the frozen column/row feature. 
 
 ### Contributions
 Since I created the library, I had a few contributions and 1 major contributor Jeremy (@jmzagorski) which helped me with a few functionalities and also to add some standards in the library. For example, Jeremy introduced me to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), which Aurelia itself also uses, this helps a lot when pushing a new version. With 1 task it pushes a new version, update the changelog and outputs a clean and standardized changelog that I then copy over to all Aurelia-Slickgrid [releases](https://github.com/ghiscoding/aurelia-slickgrid/releases). 
