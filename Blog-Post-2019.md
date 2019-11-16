@@ -15,7 +15,7 @@ You can start by taking a look at the [Bootstrap 3](https://ghiscoding.github.io
 At the core, Aurelia-Slickgrid is a datagrid which requires the following 3 basic properties. 
 - `column-definitions` which define each column options, it's associated field, width, etc..
 - `grid-options` which define what the grid can do
-   - for example `this.gridOptions = { enableFiltering: true, ... }`
+   - for example `this.gridOptions = { enableFiltering: true, enableSorting: true }`
 - `dataset` which is the array of data that you will pass to the grid
 
 The most basic grid can be written with the following
