@@ -32,18 +32,18 @@ this.columnDefinitions = [
 ```
 What is also nice is that I added over 10 type of Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (>, >=, <, <=, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
 
-Since I created the library, I had contribution from 1 major contributor Jeremy (@jmzagorski) which helped me with a few functionalities and also to add some standards in the library. For example, Jeremy helped introduced me to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), which Aurelia itself also uses, this helps a lot when pushing a new version. With 1 task it pushes a new version, update the changelog and outputs a clean and standardized output that I then copy over to all [releases](https://github.com/ghiscoding/aurelia-slickgrid/releases) I do. 
+Since I created the library, I had a few contributions and 1 major contributor Jeremy (@jmzagorski) which helped me with a few functionalities and also to add some standards in the library. For example, Jeremy introduced me to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), which Aurelia itself also uses, this helps a lot when pushing a new version. With 1 task it pushes a new version, update the changelog and outputs a clean and standardized changelog that I then copy over to all Aurelia-Slickgrid [releases](https://github.com/ghiscoding/aurelia-slickgrid/releases). 
 
 Some of the technologies and/or standards that Aurelia-Slickgrid uses
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 - [SASS](https://sass-lang.com/) and `node-sass` for custom styling (lib has over 300+ SASS variables) 
-- [TypeScript](https://www.typescriptlang.org/) and `TSLint` to have cleaner code and add typing and intellisense
+- [TypeScript](https://www.typescriptlang.org/) and `TSLint` to have cleaner code, typing and intellisense
 - [Jest](https://jestjs.io/) for unit testing
 - [Cypress](https://www.cypress.io/) for End to End testing (E2E)
 - [Codecov](https://codecov.io/) for unit tests code coverage
 - [CircleCI](https://circleci.com) to automate build process and unit testing
 
-I'm also happy to share that quite recently, I reached a major milestone in the library, which is full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) (see the [demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) site) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). 
+I'm also happy to share that quite recently, I reached a major milestone in the library, a full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) (see the [demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) site) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). All in all, I'm sure that I've spent more than a thousand hours in this library. 
 
 #### Some Statistics on Testing
 - 99.6% test coverage (~30 lines are not quite testable)
@@ -52,8 +52,10 @@ I'm also happy to share that quite recently, I reached a major milestone in the 
 - ~2200 unit tests
 - a few Cypress E2E tests but the bulk are Jest Unit Tests
 
-Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had couple of contributions, thank you) and I only use Aurelia on personal projects (we sadly use Angular at work. If you use this great library on a commercial project, I would be happy to receive coffee via the sponsor [Ko-Fi](https://ko-fi.com/N4N679OT) link.
+Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had a couple of contributions, thank you ❤️) . If you use this great library on commercial projects, please consider buying my a coffee via the sponsor [Ko-Fi](https://ko-fi.com/N4N679OT) link.
 
-As of now, Angular-Slickgrid has (166) :star: while Aurelia-Slickgrid (56) :star: I would be happy to get more interest on the Aurelia side :wink:  
+If we now compare the usage of both libraries, Angular-Slickgrid has (166) :star: while Aurelia-Slickgrid (57) :star: I would be happy to get more interest and more usage on the Aurelia side :wink:  
 
-I'd also be curious to know if any of you are using Aurelia-Slickgrid on big projects? Perhaps more in the future since it's now fully tested!?! You can reach out on [Discourse](https://discourse.aurelia.io/)
+I'd also be curious to know if any of you are using Aurelia-Slickgrid on big projects? 
+Perhaps more in the future since it's now fully tested!?! 
+You can reach out on [Discourse](https://discourse.aurelia.io/)
