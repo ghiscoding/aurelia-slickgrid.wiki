@@ -14,8 +14,8 @@ At the core, Aurelia-Slickgrid is a datagrid which requires the following 3 basi
 Alright so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no**, it's a **lot more** than that... There's over 8000 lines of code (excluding all TypeScript related stuff) and a lot of functionalities just don't exist in SlickGrid itself (or at least, harder to use in SlickGrid), below is a few of these functionalities that only exist in Aurelia-Slickgrid 
 - OData/GraphQL Services
 - Excel Export / CSV
-- I18N support (in Canada we have 2 official languages, so this is a must)
-- Bootstrap theme (though you could make it look like Material, there's 300+ SASS variables)
+- I18N support (in Canada we have 2 official languages, so I18N is a must)
+- Bootstrap theme (it could themable, like Material, there's 300+ SASS variables)
 - written in TypeScript
 - and a lot more... 
 
