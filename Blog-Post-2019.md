@@ -68,10 +68,10 @@ export class GridBasicComponent {
 
 Alright so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no**, it's a **lot more** than that... There's over 8000 lines of code (excluding all TypeScript related stuff) and a lot of functionalities just don't exist in SlickGrid itself (or it's just harder in SlickGrid), below are a few of these functionalities that only exist in Aurelia-Slickgrid 
 - Built-in Filters & Editors
-- OData/GraphQL Services
-- Export to Excel / CSV
+- OData and GraphQL Backend Services
+- Export to Excel, CSV or even Tab Delimited
 - I18N support (in Canada we have 2 official languages, so I18N is a must)
-- Bootstrap theme (you could create custom there, there's over 300+ SASS variables)
+- Bootstrap theme (you could create custom theme, there's over 300+ SASS variables)
 - written in TypeScript
 - and a lot more... 
 
