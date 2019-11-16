@@ -113,7 +113,7 @@ Some of the technologies and/or standards that Aurelia-Slickgrid uses are as fol
 - [CircleCI](https://circleci.com) to automate build process and unit testing
 
 ### Unit Testing 
-I'm also happy to share that quite recently, I reached a major milestone in the library, a full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). All in all, I'm sure that I've spent more than a thousand hours in this library. 
+I'm also happy to share that quite recently, I reached a major milestone in the library, a full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). I'm sure that over the time, I've spent well over a thousand hours in this library. 
 
 #### Some Statistics on Testing
 - 99.6% test coverage (~30 lines are not quite testable)
