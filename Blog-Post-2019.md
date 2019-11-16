@@ -27,7 +27,7 @@ A good example of what is really easy to implement in Aurelia-Slickgrid, but req
 While in Aurelia-Slickgrid, you do this in 1 line of code, you change your column definitions with the following
 ```ts
 this.columnDefinitions = [
-  { field: 'description', filterable: true, filter: { model: Filters.input } }
+  { id: 'description', field: 'description', filterable: true, filter: { model: Filters.input } }
 ];
 ```
 What is also nice is that I added over 10 type of Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (>, >=, <, <=, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
