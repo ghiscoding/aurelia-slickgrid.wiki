@@ -1,5 +1,5 @@
 ### Quick Introduction
-Hello I'm Ghislain B., I live in Montreal Quebec in Canada, which is a French speaking province, and I speak both French and English almost every day (more on that later). We use Angular at work, that was not my first choice, but my interest is still Aurelia and I use it for my personal projects. I also wrote a couple of plugins/libraries for Aurelia in hope of helping and growing the Aurelia community, and today I will talk about Aurelia-Slickgrid. Please note that this article will mention Angular quite a lot and you will understand why if you continue reading.
+Hello I'm Ghislain B., I live in Montreal Quebec in Canada, which is a French speaking province, and I speak both French and English almost every day (more on that later). We use Angular at work, that was not my choice, but my interest is still with Aurelia and I use it on all my personal projects. I also wrote a couple of plugins/libraries for Aurelia in hope of helping and growing the Aurelia community, and today I will talk about Aurelia-Slickgrid.
 
 ### What is Aurelia-Slickgrid?
 
