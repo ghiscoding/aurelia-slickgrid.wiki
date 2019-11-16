@@ -1,22 +1,24 @@
 ### Quick Introduction
-Hello I'm Ghislain B., I live in Montreal Quebec in Canada, which is a French speaking province, and I speak both French and English almost every day (more on that later). We use Angular at work, that was not my choice, but my interest is still with Aurelia and I use it on all my personal projects. I also wrote a couple of plugins/libraries for Aurelia in hope of helping and growing the Aurelia community, and today I will talk about Aurelia-Slickgrid.
+Hello I'm Ghislain B., I live in Montreal Quebec in Canada, which is a French speaking province, and I speak both French and English almost every day (more on that later). We use Angular at work, obviously not my first choice, I still prefer Aurelia and use it on all my personal projects. I also wrote a couple of plugins/libraries for Aurelia in hope of helping the Aurelia community to grow, and today I will talk about Aurelia-Slickgrid.
 
 ### What is Aurelia-Slickgrid?
 
-It's basically a datagrid and it's a wrapper on top of the popular [SlickGrid](https://github.com/mleibman/SlickGrid) jQuery library (that's been around for well over 10 years). You might have heard about [Ag-Grid](https://www.ag-grid.com), well they basically got a big chunk of their ideas from SlickGrid when they started their library. Aurelia-Slickgrid offers a lot of the functionalities that Ag-Grid offers, except that it's totally open source and all features are available from the start. 
+It's basically a data grid and it's a wrapper on top of the popular [SlickGrid](https://github.com/mleibman/SlickGrid) jQuery library (it has been around for well over 10 years). You might have heard about [Ag-Grid](https://www.ag-grid.com), well they basically got a big chunk of their ideas from SlickGrid itself when they started their library. Aurelia-Slickgrid offers a lot of the functionalities that Ag-Grid offers, except that it's totally open source and all features are available from the start, there's no Pro version it's all in. 
 
-SlickGrid itself is described as "A lightning fast JavaScript grid/spreadsheet", it uses Virtual Rendering that makes it an extremely fast data grid, it can easily work with even a million row without sweating too much. Virtual Rendering will render what is visible on the screen and cache a few rows on top/bottom, when user starts scrolling up or down, it will render the necessary rows. 
+SlickGrid itself is described as **A lightning fast JavaScript grid/spreadsheet**, it uses Virtual Rendering that makes it an extremely fast data grid, it can easily work with even a million row without sweating. A Virtual Rendering will basically render only what is visible on the screen, when user starts scrolling up or down, it will render the necessary rows at that time, this allow for a much smaller DOM tree and an extremely fast rendering. 
 
 ### Little bit of History
-At my work, nearly every project/applications, requires a datagrid for the business. We used SlickGrid a few years ago with plain jQuery (good old days), then we moved to AngularJS with [UI-Grid](http://ui-grid.info/) and finally upgraded to Angular 2+ but we quickly realized that there were not much free open source datagrid alternatives. There are of course libraries like [Ag-Grid](https://www.ag-grid.com/) and [KendoUI](https://www.telerik.com/kendo-ui) which offer basic grid features for free but their best features require licensing and can become quite expensive and our budget was near zero. 
+At my work, nearly every project/application, requires a data grid for the business. We used SlickGrid a few years ago with plain jQuery (good old days), then we moved to AngularJS with [UI-Grid](http://ui-grid.info/) and finally upgraded to Angular 2+ but we quickly realized that there were not much free open source data grid available. You might think that there are some libraries like [Ag-Grid](https://www.ag-grid.com/) and [KendoUI](https://www.telerik.com/kendo-ui) which offer basic grid features but their best features require licensing and can become quite expensive and our budget was near zero.
 
-So we decided at the time, that I spend a few days to just to find out if it was possible to use SlickGrid (a jQuery library) in Angular. After a few days playing around, Angular-Slickgrid was born and Aurelia-Slickgrid (which I had create a year earlier) was eventually rewritten. Fast-forward to today and both libraries are well alive and have had 2 major versions (3 in the case of Aurelia-Slickgrid) and are aligned in terms of functionalities. So the good thing about Angular is that whatever feature was added to Angular-Slickgrid (for work), was also added to Aurelia-Slickgrid and vice versa, they are both in sync in terms of functionalities. 
+So we decided at the time, that I spend a few days to just to find out if it was possible to use SlickGrid (a jQuery library) in Angular. After a few days of playing around, Angular-Slickgrid was born and Aurelia-Slickgrid (which I had created a year earlier) was eventually rewritten to align both libraries. Fast-forward to today and both libraries are well alive with lots of users across the globe and have had 2 major versions (3 in the case of Aurelia-Slickgrid) and they are aligned in terms of functionalities. So the good thing about Angular is that, whatever feature was added to Angular-Slickgrid (for work), was also added to Aurelia-Slickgrid and vice versa. A lot of the functionalities were added by some of our projects requirement, but also some features were demanded by the community. The goal of this library was always to make it an easy and versatile library.
 
 ### Demos
-You can start by taking a look at the [Bootstrap 3](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) or [Bootstrap 4](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid) demos. You can also clone the [aurelia-slickgrid-demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) repo, it has demos for almost all bundlers (RequireJS, SystemJS and WebPack). A good place to start is the [HOWTO](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki, it has step by step instructions on how to get started with Aurelia-Slickgrid. 
+To give you an idea of what the grid can do, you can start by taking a look at the [Bootstrap 3](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) or [Bootstrap 4](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid) demos (they both include various grid examples, 23 of them). 
+
+You can also clone the [aurelia-slickgrid-demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) repo, it has demos for almost all bundlers (`RequireJS`, `SystemJS` and `WebPack`). A good place to start with, is the [HOWTO](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki, it has step by step instructions on how to get started with Aurelia-Slickgrid. 
 
 ### Basics
-At the core, Aurelia-Slickgrid is a datagrid which requires the following 3 basic properties. 
+At the core, Aurelia-Slickgrid is a data grid which requires the following 3 basic properties. 
 - `column-definitions` which define each column options, it's associated field, width, etc..
 - `grid-options` which define what the grid can do
    - for example `this.gridOptions = { enableFiltering: true, enableSorting: true }`
@@ -114,7 +116,7 @@ Some of the technologies and/or standards that Aurelia-Slickgrid uses are as fol
 - [CircleCI](https://circleci.com) to automate build process and unit testing
 
 ### Unit Testing 
-I'm also happy to share that quite recently, I reached a major milestone in the library, a full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years. I have been constantly adding new functionalities since then, but I also started adding Unit Tests with Jest sometime during the Spring of this year (about 8-9 months ago). I'm sure that over the time, I've spent well over a thousand hours in this library. 
+I'm also happy to share that quite recently, I reached a major milestone in the library, that being a full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years and I have been constantly adding new functionalities. I also started adding Unit Tests with [Jest](https://jestjs.io/) sometime during the Spring of this year (about 8-9 months ago). Also, I'm quite sure that over the time, I've spent well over a thousand hours in this library, so hopefully you'll find it useful. 
 
 #### Some Statistics on Testing
 - 99.6% test coverage (~30 lines are not quite testable)
@@ -135,3 +137,30 @@ If we now compare the usage of both libraries, Angular-Slickgrid has (166) :star
 I'd also be curious to know if any of you are using Aurelia-Slickgrid on big projects? 
 Perhaps more in the future since it's now fully tested!?! 
 You can reach out on [Discourse](https://discourse.aurelia.io/)
+
+### Slickgrid example with Formatters (last column shown is a custom Formatter)
+
+#### You can also see the Grid Menu opened (aka hambuger menu)
+
+![Default Slickgrid Example](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/formatters.png)
+
+### Filter and Sort (clientside with DataView)
+
+![Filter and Sort](/screenshots/filter_and_sort.png)
+
+### Editors and/or onCellClick
+
+![Editors](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/editors.png)
+
+### Pinned (aka frozen) Columns/Rows
+
+![Pinned Columns/Rows](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/frozen.png)
+
+### Draggable Grouping & Aggregators
+
+![Draggable Grouping](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/draggable-grouping.png)
+
+### Slickgrid Example with Server Side (Filter/Sort/Pagination)
+#### Comes with OData & GraphQL support (you can implement custom too)
+
+![Slickgrid Server Side](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/pagination.png)
