@@ -86,7 +86,7 @@ A good example of what is really easy to implement in Aurelia-Slickgrid, but req
 2. bind a `keyup` event to the input
 3. and finally when the `keyup` event occurs filter the dataset and refresh the grid. 
 
-While in Aurelia-Slickgrid, you do this in 1 line of code, you change your column definitions with the following
+While in Aurelia-Slickgrid, you do this with 1 line of code simply by updating your column definitions with the following
 ```ts
 this.columnDefinitions = [
   { id: 'description', field: 'description', filterable: true, filter: { model: Filters.input } }
