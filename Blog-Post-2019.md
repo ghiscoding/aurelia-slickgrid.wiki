@@ -5,6 +5,8 @@ Hello I'm Ghislain B., I live in Montreal Quebec in Canada, which is a French sp
 
 It's basically a datagrid and it's a wrapper on top of the popular [SlickGrid](https://github.com/mleibman/SlickGrid) jQuery library (that's been around for well over 10 years). You might have heard about [Ag-Grid](https://www.ag-grid.com), well they basically got a big chunk of their ideas from SlickGrid when they started their library. Aurelia-Slickgrid offers a lot of the functionalities that Ag-Grid offers, except that it's totally open source and all features are available from the start. 
 
+SlickGrid itself is described as "A lightning fast JavaScript grid/spreadsheet", it uses Virtual Rendering that makes it an extremely fast data grid, it can easily work with even a million row without sweating too much. Virtual Rendering will render what is visible on the screen and cache a few rows on top/bottom, when user starts scrolling up or down, it will render the necessary rows. 
+
 ### Little bit of History
 At my work, nearly every project, applications, requires a datagrid for the business. We used SlickGrid a few years ago with plain jQuery (good old days), then we moved to AngularJS with [UI-Grid](http://ui-grid.info/) and finally upgraded to Angular 2+ but we quickly realized that there were not much free open source datagrid alternatives. There are of course libraries like [Ag-Grid](https://www.ag-grid.com/) and [KendoUI](https://www.telerik.com/kendo-ui) which offer basic grid features for free but their best features require licensing and can become quite expensive and our budget was near zero. 
 
