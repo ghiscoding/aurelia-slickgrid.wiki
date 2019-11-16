@@ -138,29 +138,31 @@ I'd also be curious to know if any of you are using Aurelia-Slickgrid on big pro
 Perhaps more in the future since it's now fully tested!?! 
 You can reach out on [Discourse](https://discourse.aurelia.io/)
 
-### Slickgrid example with Formatters (last column shown is a custom Formatter)
+### Print Screens
 
-#### You can also see the Grid Menu opened (aka hambuger menu)
+#### Slickgrid example with Formatters (last column shown is a custom Formatter)
+
+##### You can also see the Grid Menu opened (aka hambuger menu)
 
 ![image](https://user-images.githubusercontent.com/643976/68999756-40499400-0893-11ea-8407-53d2f48af652.png)
 
-### Filter and Sort (clientside with DataView)
+#### Filter and Sort (clientside with DataView)
 
 ![image](https://user-images.githubusercontent.com/643976/68999763-65d69d80-0893-11ea-8f14-296ada02fccd.png)
 
-### Editors and/or onCellClick
+#### Editors and/or onCellClick
 
 ![image](https://user-images.githubusercontent.com/643976/68999766-8272d580-0893-11ea-89b6-a040974b1d0f.png)
 
-### Pinned (aka frozen) Columns/Rows
+#### Pinned (aka frozen) Columns/Rows
 
 ![image](https://user-images.githubusercontent.com/643976/68999779-a7ffdf00-0893-11ea-9316-fd8956d0a987.png)
 
-### Draggable Grouping & Aggregators
+#### Draggable Grouping & Aggregators
 
 ![image](https://user-images.githubusercontent.com/643976/68999800-dd0c3180-0893-11ea-8f70-c714cc469921.png)
 
-### Slickgrid Example with Server Side (Filter/Sort/Pagination)
-#### Comes with OData & GraphQL support (you can implement custom too)
+#### Slickgrid Example with Server Side (Filter/Sort/Pagination)
+##### Comes with OData & GraphQL support (you can implement custom too)
 
 ![image](https://user-images.githubusercontent.com/643976/68999811-10e75700-0894-11ea-8aca-f9368dd133a4.png)
