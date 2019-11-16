@@ -77,7 +77,7 @@ Alright so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no**
 - Bootstrap theme (you could create custom theme, there's over 300+ SASS variables)
 - written in TypeScript
 - has unit tests
-- and a lot more... for a detailed list of all the features (about 60 of them), see this closed [issue](https://github.com/ghiscoding/aurelia-slickgrid/issues/31)
+- and a lot more... for an exhaustive list of all the features implemented, see this closed tracking [issue](https://github.com/ghiscoding/aurelia-slickgrid/issues/31)
 
 A good example of what is really easy to implement in Aurelia-Slickgrid, but requires quite a few lines of code in SlickGrid, are the Filters (Editors follow the same concept) that can be added to the grid (on top of each column). The steps to do that in SlickGrid are the following
 1. loop through all column and add an `<input>` to filter the data
