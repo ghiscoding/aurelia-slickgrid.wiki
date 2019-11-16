@@ -142,25 +142,25 @@ You can reach out on [Discourse](https://discourse.aurelia.io/)
 
 #### You can also see the Grid Menu opened (aka hambuger menu)
 
-![Default Slickgrid Example](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/formatters.png)
+![image](https://user-images.githubusercontent.com/643976/68999756-40499400-0893-11ea-8407-53d2f48af652.png)
 
 ### Filter and Sort (clientside with DataView)
 
-![Filter and Sort](/screenshots/filter_and_sort.png)
+![image](https://user-images.githubusercontent.com/643976/68999763-65d69d80-0893-11ea-8f14-296ada02fccd.png)
 
 ### Editors and/or onCellClick
 
-![Editors](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/editors.png)
+![image](https://user-images.githubusercontent.com/643976/68999766-8272d580-0893-11ea-89b6-a040974b1d0f.png)
 
 ### Pinned (aka frozen) Columns/Rows
 
-![Pinned Columns/Rows](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/frozen.png)
+![image](https://user-images.githubusercontent.com/643976/68999779-a7ffdf00-0893-11ea-9316-fd8956d0a987.png)
 
 ### Draggable Grouping & Aggregators
 
-![Draggable Grouping](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/draggable-grouping.png)
+![image](https://user-images.githubusercontent.com/643976/68999800-dd0c3180-0893-11ea-8f70-c714cc469921.png)
 
 ### Slickgrid Example with Server Side (Filter/Sort/Pagination)
 #### Comes with OData & GraphQL support (you can implement custom too)
 
-![Slickgrid Server Side](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/screenshots/pagination.png)
+![image](https://user-images.githubusercontent.com/643976/68999811-10e75700-0894-11ea-8aca-f9368dd133a4.png)
