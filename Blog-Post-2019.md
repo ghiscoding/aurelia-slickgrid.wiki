@@ -70,6 +70,7 @@ export class GridBasicComponent {
 }
 ```
 
+### Some Features
 Alright so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no**, it's a **lot more** than that... There's over 8000 lines of code (excluding all TypeScript related stuff) and a lot of functionalities just don't exist in SlickGrid itself (or it's just harder in SlickGrid), below are a few of these functionalities that only exist in Aurelia-Slickgrid 
 - Built-in Filters & Editors
 - OData and GraphQL Backend Services
