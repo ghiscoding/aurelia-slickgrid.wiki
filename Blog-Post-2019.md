@@ -11,43 +11,21 @@ At my work, nearly every project, applications, requires a datagrid for the busi
 ### Demos
 You can start by taking a look at the [Bootstrap 3](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) or [Bootstrap 4](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid) demos
 
-### Basic
+### Basics
 At the core, Aurelia-Slickgrid is a datagrid which requires the following 3 basic properties. 
 - `column-definitions` which define each column options, it's associated field, width, etc..
 - `grid-options` which define what the grid can do, for example `this.gridOptions = { enableFiltering: true, ... }`
 - `dataset` which is the array of data that you will pass to the grid
 
-Alright so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no**, it's a **lot more** than that... There's over 8000 lines of code (excluding all TypeScript related stuff) and a lot of functionalities just don't exist in SlickGrid itself (or at least, harder to use in SlickGrid), below is a few of these functionalities that only exist in Aurelia-Slickgrid 
-- OData/GraphQL Services
-- Excel Export / CSV
-- I18N support (in Canada we have 2 official languages, so I18N is a must)
-- Bootstrap theme (it could themable, like Material, there's 300+ SASS variables)
-- written in TypeScript
-- and a lot more... 
-
-A good example of what is really easy to implement in Aurelia-Slickgrid, but requires quite a few lines of code in SlickGrid, are the Filters that can be added on top of each column. The steps to do that in SlickGrid are
-1. loop through all column and add an `<input>` to filter the data
-2. bind a `keyup` event to the input
-3. and finally when the `keyup` event occurs filter the dataset and refresh the grid. 
-
-While in Aurelia-Slickgrid, you do this in 1 line of code, you change your column definitions with the following
-```ts
-this.columnDefinitions = [
-  { id: 'description', field: 'description', filterable: true, filter: { model: Filters.input } }
-];
-```
-What is also nice is that I added over 10 type of Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (>, >=, <, <=, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
-
-### Code Sample
 The most basic grid can be written with the following
 
 #### View
 ```html
 <template>
   <aurelia-slickgrid grid-id="grid1"
-                     column-definitions.bind="columnDefinitions1"
-                     grid-options.bind="gridOptions1"
-                     dataset.bind="dataset1"
+                     column-definitions.bind="columnDefinitions"
+                     grid-options.bind="gridOptions"
+                     dataset.bind="dataset"
                      grid-height="300"
                      grid-width="800">
   </aurelia-slickgrid>
@@ -81,12 +59,33 @@ export class GridBasicComponent {
     ];
 
     this.gridOptions = {
-      enableAutoResize: true,
       enableSorting: true
     };    
   }
 }
 ```
+
+Alright so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no**, it's a **lot more** than that... There's over 8000 lines of code (excluding all TypeScript related stuff) and a lot of functionalities just don't exist in SlickGrid itself (or it's just harder in SlickGrid), below are a few of these functionalities that only exist in Aurelia-Slickgrid 
+- Built-in Filters & Editors
+- OData/GraphQL Services
+- Export to Excel / CSV
+- I18N support (in Canada we have 2 official languages, so I18N is a must)
+- Bootstrap theme (you could create custom there, there's over 300+ SASS variables)
+- written in TypeScript
+- and a lot more... 
+
+A good example of what is really easy to implement in Aurelia-Slickgrid, but requires quite a few lines of code in SlickGrid, are the Filters that can be added to the grid (on top of each column). The steps to do that in SlickGrid are the following
+1. loop through all column and add an `<input>` to filter the data
+2. bind a `keyup` event to the input
+3. and finally when the `keyup` event occurs filter the dataset and refresh the grid. 
+
+While in Aurelia-Slickgrid, you do this in 1 line of code, you change your column definitions with the following
+```ts
+this.columnDefinitions = [
+  { id: 'description', field: 'description', filterable: true, filter: { model: Filters.input } }
+];
+```
+What is also nice is that I added over 10 type of Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (>, >=, <, <=, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
 
 ### Contributions
 Since I created the library, I had a few contributions and 1 major contributor Jeremy (@jmzagorski) which helped me with a few functionalities and also to add some standards in the library. For example, Jeremy introduced me to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), which Aurelia itself also uses, this helps a lot when pushing a new version. With 1 task it pushes a new version, update the changelog and outputs a clean and standardized changelog that I then copy over to all Aurelia-Slickgrid [releases](https://github.com/ghiscoding/aurelia-slickgrid/releases). 
