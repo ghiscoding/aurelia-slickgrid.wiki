@@ -116,7 +116,7 @@ Some of the technologies and/or standards that Aurelia-Slickgrid uses are as fol
 - [CircleCI](https://circleci.com) to automate build process and unit testing
 
 ### Unit Testing 
-I'm also happy to share that quite recently, I reached a major milestone in the library, that being a full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years and I have been constantly adding new functionalities. I also started adding Unit Tests with [Jest](https://jestjs.io/) sometime during the Spring of this year (about 8-9 months ago). Also, I'm quite sure that over time, I've spent well over a thousand hours in this library, so hopefully you'll find it useful. 
+I'm also happy to share that quite recently, I reached a major milestone in the library, that being a full test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) :rocket: . I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) (and [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid)) for the past 2 years and I have been constantly adding new functionalities. I also started adding Unit Tests with [Jest](https://jestjs.io/) sometime during the Spring of this year (about 8-9 months ago). 
 
 #### Some Statistics on Testing
 - 99.6% test coverage (~30 lines are not quite testable)
@@ -129,7 +129,7 @@ I'm also happy to share that quite recently, I reached a major milestone in the 
 I created a ton a [Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki) pages to explain most of the functionalities and features of the grid. A good starting point is the [HOWTO - Step by Step](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki which will get you started in minutes. 
 
 ### Sponsoring
-Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had a couple of contributions, thank you ❤️). However, if you use this great library on commercial projects, I would be happy if you consider buying me one or more coffees via the [Ko-Fi](https://ko-fi.com/N4N679OT) sponsor link, thank you.
+Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had a couple of contributions, thank you ❤️) , and I probably spent thousand of hours in this great library, so hopefully you'll find it useful. A side note, if you use this great library on commercial projects, I would be happy if you consider buying me one or more coffees via the [Ko-Fi](https://ko-fi.com/N4N679OT) sponsor link, thank you.
 
 If we now compare the usage of both libraries, Angular-Slickgrid has (166) :star: while Aurelia-Slickgrid (57) :star:. I would be happy to get more interest and usage on the Aurelia side :wink:  
 
