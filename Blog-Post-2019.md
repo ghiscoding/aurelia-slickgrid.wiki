@@ -126,7 +126,7 @@ I'm also happy to share that quite recently, I reached a major milestone in the 
 - a few Cypress E2E tests but the bulk are Jest Unit Tests
 
 ### Documentation
-I create a ton a [Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki) pages to explain most of the functionalities of the grid. A good starting point is the [HOWTO - Step by Step](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki which will get you started in minutes. 
+I created a ton a [Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki) pages to explain most of the functionalities and features of the grid. A good starting point is the [HOWTO - Step by Step](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki which will get you started in minutes. 
 
 ### Sponsoring
 Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had a couple of contributions, thank you ❤️). However, if you use this great library on commercial projects, I would be happy if you consider buying me one or more coffees via the [Ko-Fi](https://ko-fi.com/N4N679OT) sponsor link, thank you.
