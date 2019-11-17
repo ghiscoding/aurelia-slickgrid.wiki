@@ -17,7 +17,7 @@ To give you an idea of what the grid can do, you can start by taking a look at t
 
 You can also clone the [aurelia-slickgrid-demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) repo, it has demos for almost all bundlers (`RequireJS`, `SystemJS` and `WebPack`). A good place to start with is the [HOWTO](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki, it has step by step instructions on how to get started with Aurelia-Slickgrid. 
 
-### Basics
+### Basic Usage
 At the core, Aurelia-Slickgrid is a data grid which requires the following 3 basic properties. 
 - `column-definitions` which define each column options, it's associated field, width, etc..
 - `grid-options` which define what the grid can do
