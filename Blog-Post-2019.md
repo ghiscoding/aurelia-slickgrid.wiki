@@ -107,7 +107,7 @@ Since I created the library, I had a few contributions and 1 major contributor J
 
 ### Technologies Used by the library
 Some of the technologies and/or standards that Aurelia-Slickgrid uses are as follow
-- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+- [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) combined with [conventional-changelog-cli](https://www.npmjs.com/package/conventional-changelog-cli)
 - [SASS](https://sass-lang.com/) and `node-sass` for custom styling (lib has over 300+ SASS variables) 
 - [TypeScript](https://www.typescriptlang.org/) and `TSLint` to have cleaner code, typing and intellisense
 - [Jest](https://jestjs.io/) for unit testing
