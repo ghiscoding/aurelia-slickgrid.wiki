@@ -96,7 +96,9 @@ this.columnDefinitions = [
   { id: 'description', field: 'description', filterable: true, filter: { model: Filters.input } }
 ];
 ```
-What is also nice is that I added over 10 types of Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (`>`, `>=`, `<`, `<=`, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
+What is also nice is that I added over 10 different Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (`>`, `>=`, `<`, `<=`, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
+
+I have been constantly adding features and what is currently in the work is to be able to Set Filters and/or Sorting dynamically (on the fly). This is a great addition to the already existing feature of Grid Presets. 
 
 ## SlickGrid Plugins
 SlickGrid is very customizable and over the years, a few plugins were created to add extra functionalities without affecting the core library. They are just external plugins that you can use with SlickGrid, some created by the author himself and some created by other users, you can see the full list [here](https://github.com/6pac/SlickGrid/tree/master/plugins). A few examples are (Cell Range Selector, Row Selection, Draggable Grouping, Header Menu, Grid Menu, Row Detail, ...). All of these plugins are available within Aurelia-Slickgrid and are easily accessible by enabling a simple flag (some plugins require a bit more setup), for example if you want to use the Grid Menu just set `enableGridMenu: true` in your Grid Options and you're good to go, Aurelia-Slickgrid will internally do all the setup for you.
@@ -134,7 +136,7 @@ I created a ton a [Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki) p
 ## Sponsoring
 Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had a couple of contributions, thank you ❤️), and I probably spent thousands of hours in this great library, so hopefully, you'll find it useful. A side note, if you use this great library on commercial projects, I would be happy if you consider buying me one or more coffees via the [Ko-Fi](https://ko-fi.com/N4N679OT) sponsor link, thank you.
 
-If we now compare the usage of both libraries, Angular-Slickgrid has (166) :star: while Aurelia-Slickgrid (57) :star:. I would be happy to get more interest and usage on the Aurelia side :wink:  
+If we now compare the usage of both libraries, Angular-Slickgrid has (166) :star: while Aurelia-Slickgrid (58) :star:. I would be happy to get more interest and usage on the Aurelia side :wink:  
 
 ## Final Word
 I'd also be curious to know if any of you are using Aurelia-Slickgrid on big projects? 
