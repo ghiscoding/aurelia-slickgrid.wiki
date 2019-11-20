@@ -3,7 +3,7 @@ Hello, I'm Ghislain B., I live in Montreal Quebec in Canada, which is a French-s
 
 ## What is Aurelia-Slickgrid?
 
-It's basically a data grid and it's a wrapper on top of the popular [SlickGrid](https://github.com/mleibman/SlickGrid) jQuery library (it has been around for well over 10 years). You might have heard about [Ag-Grid](https://www.ag-grid.com), well they got a big chunk of their ideas from SlickGrid itself when they started their library. Aurelia-Slickgrid offers a lot of the functionalities that Ag-Grid offers, except that it's totally open source and all features are available from the start, there's no Pro version it's all in. 
+It's basically a data grid and it's a wrapper on top of the popular [SlickGrid](https://github.com/mleibman/SlickGrid) jQuery library (which has been around for well over 10 years). You might have heard about [Ag-Grid](https://www.ag-grid.com), well they got a big chunk of their ideas from SlickGrid itself when they started their library. Aurelia-Slickgrid offers a lot of the functionalities that Ag-Grid offers, except that it's totally open source and all features are available from the start, there's no Pro version it's all in. 
 
 SlickGrid itself is described as **A lightning fast JavaScript grid/spreadsheet**, it uses Virtual Rendering that makes it an extremely fast data grid, it can easily work with even a million row without sweating. A Virtual Rendering will basically render only what is visible on the screen, when a user starts scrolling up or down, it will render the necessary rows at that time, this allows for a much smaller DOM tree and an extremely fast rendering. 
 
