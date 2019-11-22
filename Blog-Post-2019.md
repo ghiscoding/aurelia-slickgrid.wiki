@@ -87,7 +87,7 @@ Alright, so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no*
 A good example of what is really easy to implement in Aurelia-Slickgrid, but requires quite a few lines of code in SlickGrid, are the Filters (Editors follow the same concept) that can be added to the grid (on top of each column). The steps to do that in SlickGrid are the following
 1. loop through all column and add an `<input>` to filter the data
 2. bind a `keyup` event to each input
-3. and finally when the `keyup` event occurs filter the dataset and refresh the grid. 
+3. and finally when the `keyup` event occurs, we filter the dataset and refresh the grid. 
 
 While in Aurelia-Slickgrid, you do this with 1 line of code simply by updating your column definitions with the following
 ```TypeScript example.ts
