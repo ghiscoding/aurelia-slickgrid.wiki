@@ -15,13 +15,12 @@ So we decided at the time, that I spend a few days just to find out if it was po
 ## Demos
 To give you an idea of what the grid can do, you can start by taking a look at the [Bootstrap 3](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) or [Bootstrap 4](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid) demos (they both include various grid examples, 23 of them). 
 
-You can also clone the [aurelia-slickgrid-demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) repo, it has demos for almost all bundlers (`RequireJS`, `SystemJS` and `WebPack`) and it works with TypeScript and/or regular JavaScript. A good place to start with is the [HOWTO](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki, it has step by step instructions on how to get started with Aurelia-Slickgrid. 
+You can also clone the [aurelia-slickgrid-demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) repo, it has demos for almost all bundlers (`RequireJS`, `SystemJS` and `WebPack`) and it works with TypeScript and/or regular JavaScript. A good place to start with is the [HOWTO - Step by Step](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki, it has step by step instructions on how to get started with Aurelia-Slickgrid. 
 
 ## Basic Usage
 At the core, Aurelia-Slickgrid is a data grid which requires the following 3 basic properties. 
 - `column-definitions` which define each column options, it's associated field, width, etc..
-- `grid-options` which define what the grid can do
-   - for example `this.gridOptions = { enableFiltering: true, enableSorting: true }`
+- `grid-options` which define what the grid can do, for example `options = { enableSorting: true }`
 - `dataset` which is the array of data that you will pass to the grid
 
 The most basic grid can be written with the following
@@ -82,12 +81,12 @@ Alright, so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no*
 - Grid State & Grid Presets (allows to save the state of a grid in Local Storage then reload it with Grid Presets)
 - Bootstrap theme (you could create a custom theme, there are over 300+ SASS variables)
 - written in TypeScript
-- has unit tests
+- fully suite of unit tests
 - and a lot more... for an exhaustive list of all the features implemented, see this closed tracking [issue](https://github.com/ghiscoding/aurelia-slickgrid/issues/31)
 
 A good example of what is really easy to implement in Aurelia-Slickgrid, but requires quite a few lines of code in SlickGrid, are the Filters (Editors follow the same concept) that can be added to the grid (on top of each column). The steps to do that in SlickGrid are the following
 1. loop through all column and add an `<input>` to filter the data
-2. bind a `keyup` event to the input
+2. bind a `keyup` event to each input
 3. and finally when the `keyup` event occurs filter the dataset and refresh the grid. 
 
 While in Aurelia-Slickgrid, you do this with 1 line of code simply by updating your column definitions with the following
@@ -96,14 +95,14 @@ this.columnDefinitions = [
   { id: 'description', field: 'description', filterable: true, filter: { model: Filters.input } }
 ];
 ```
-What is also nice is that I added over 10 different Filters that you can use (input, singleSelect, multipleSelect, compoundDate, dateRange, slider, sliderRange, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown to choose an operator (`>`, `>=`, `<`, `<=`, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
+What is also nice is that I added over 10 different Filters that you can use (`input`, `singleSelect`, `multipleSelect`, `compoundDate`, `dateRange`, `slider`, `sliderRange`, ...). Also in that list are what I call the Compound Filters, they combine an extra dropdown which allows you to choose an operator (`>`, `>=`, `<`, `<=`, ...) with a Filter, so it's like a 2 in 1 Filter which can be useful with a date picker or a number filter. 
 
-The library is constantly evolving and lots of features were added over time, and what is currently in the work is to be able to Set Filters and/or Sorting dynamically (on the fly) at any point in time. This is a great addition to the already existing Grid Presets feature (which only works on first page load, hence the word Presets). 
+The library is constantly evolving and lots of features were added over time, and what is currently in the work is to be able to Set Filters and/or Sorting dynamically (on the fly) at any point in time, another recent and great addition was the Excel Export feature. 
 
 ## SlickGrid Plugins
-SlickGrid is very customizable and over the years, a few plugins were created to add extra functionalities without affecting the core library. They are just external plugins that you can use with SlickGrid, some created by the author himself and some created by other users, you can see the full list [here](https://github.com/6pac/SlickGrid/tree/master/plugins). A few examples are (Cell Range Selector, Row Selection, Draggable Grouping, Header Menu, Grid Menu, Row Detail, ...). All of these plugins are available within Aurelia-Slickgrid and are easily accessible by enabling a simple flag (some plugins require a bit more setup), for example if you want to use the Grid Menu just set `enableGridMenu: true` in your Grid Options and you're good to go, Aurelia-Slickgrid will internally do all the setup for you.
+SlickGrid is very customizable and over the years, a few plugins were created to add extra functionalities without affecting the core library. They are just external plugins that you can use with SlickGrid, some created by the author himself and some created by other users, you can see the full list [here](https://github.com/6pac/SlickGrid/tree/master/plugins). A few examples are (Cell Range Selector, Row Selection, Draggable Grouping, Header Menu, Grid Menu, Row Detail, ...). All of these plugins are available within Aurelia-Slickgrid and are easily accessible by enabling a simple flag (some plugins require a bit more setup), for example if you want to use the Grid Menu, just set `enableGridMenu: true` in your Grid Options and you're good to go, Aurelia-Slickgrid will internally do all the necessary setup for you.
 
-Also, note that I am a major contributor to the [SlickGrid](https://github.com/6pac/SlickGrid) core library. While developing Aurelia-Slickgrid, I found and fixed a few issues in the core library and I even created some of these plugins. For example, I created the Grid Menu plugin because I needed it and I also contributed to the Row Detail plugin and helped in merging the code for pinned (frozen) column/row feature. 
+Also, note that I am a major contributor to the [SlickGrid](https://github.com/6pac/SlickGrid) core library. While developing Aurelia-Slickgrid, I found and fixed a few issues in the core library and even created some of these plugins. For example, I created the Grid Menu plugin because I needed one and I also contributed to the Row Detail plugin and helped in merging the code for pinned (frozen) column/row feature. 
 
 ## Contributions
 Since I created the library, I had a few contributions and 1 major contributor Jeremy (@jmzagorski) which helped me with a few functionalities and also to add some standards in the library. For example, Jeremy introduced me to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) combined with `conventional-changelog-cli`, which I think Aurelia itself also uses, this helps a lot when pushing new versions. With one simple command, it pushes a new version on GitHub, updates the changelog and produces a clean and standardized changelog with all the commits, that I then copy over to all Aurelia-Slickgrid [releases](https://github.com/ghiscoding/aurelia-slickgrid/releases). 
@@ -127,7 +126,7 @@ I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-s
 - 99.6% test coverage (~30 lines are not quite testable)
 - 150 files tested 
 - ~8000 lines  of code tested
-- ~2200 unit tests
+- ~2300 unit tests
 - a few Cypress E2E tests but the bulk are Jest Unit Tests
 
 ## Documentation
