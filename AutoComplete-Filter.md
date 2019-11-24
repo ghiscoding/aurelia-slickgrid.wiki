@@ -2,6 +2,7 @@
 - [Using `collection` or `collectionAsync`](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#using-collection-or-collectionasync)
 - [Using Remote API](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#using-external-remote-api)
 - [Force User Input](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#autocomplete---force-user-input)
+- [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 - [Animated Gif Demo](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#animated-gif-demo)
 
 ### Demo
