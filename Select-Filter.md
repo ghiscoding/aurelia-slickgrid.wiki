@@ -18,6 +18,7 @@
 - [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#multiple-selectjs-options)
    - [Display shorter selected label text](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#display-shorter-selected-label-text)
 - [Query against a different field](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#query-against-another-field-property)
+- [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
 ### Description
 Multiple Select (dropdown) filter is useful when we want to filter the grid 1 or more search term value.
