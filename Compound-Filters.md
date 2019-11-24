@@ -1,5 +1,6 @@
 ##### index
 - [Compound Input Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compoundinput-filter)
+- [Compound Date Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compounddate-filter)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
 ### Description
