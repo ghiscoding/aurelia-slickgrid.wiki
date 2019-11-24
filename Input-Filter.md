@@ -95,7 +95,7 @@ You can update/change the Filters dynamically (on the fly) via the `updateFilter
 
 ##### View
 ```html
-<button class="btn btn-default btn-sm" data-test="set-dynamic-filter" (click)="setFiltersDynamically()">
+<button class="btn btn-default btn-sm" data-test="set-dynamic-filter" click.delegate="setFiltersDynamically()">
     Set Filters Dynamically
 </button>
 
