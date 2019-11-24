@@ -1,6 +1,3 @@
-#### index
-- [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
-
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Client Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts) / [Custom InputFilter.ts](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-inputFilter.ts)
 
