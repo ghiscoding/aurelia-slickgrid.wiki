@@ -1,3 +1,6 @@
+#### Index
+- [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
+
 ### Description
 Some users might want to have 1 main single search for filtering the grid data instead of using multiple column filters. You can see a demo of that below
 
