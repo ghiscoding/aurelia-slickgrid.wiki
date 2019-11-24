@@ -5,6 +5,7 @@
 - [Using 2 dots (..) notation](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-2-dots--notation)
 - [Using a Slider Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-a-slider-range-filter)
 - [Using a Date Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-a-date-range-filter)
+- [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example23) | [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example23.ts)
