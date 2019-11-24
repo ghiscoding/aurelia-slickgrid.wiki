@@ -1,7 +1,14 @@
-Sorting on the client side is really easy, you simply need to enable `sortable` (when not provided, it is considered as disabled) on each columns you want to sort and it will sort as a type string. Oh but wait, sorting as string might not always be ideal, what if we want to sort by number or by date? The answer is to simply pass a `type` as shown below.
+#### Index
+- [Usage](/ghiscoding/aurelia-slickgrid/wiki/Sorting#usage)
+- [Sorting Complex Objects](/ghiscoding/aurelia-slickgrid/wiki/Sorting#how-to-sort-complex-objects)
+- [Update Sorting Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Sorting#update-sorting-dynamically)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
+
+### Description
+Sorting on the client side is really easy, you simply need to enable `sortable` (when not provided, it is considered as disabled) on each columns you want to sort and it will sort as a type string. Oh but wait, sorting as string might not always be ideal, what if we want to sort by number or by date? The answer is to simply pass a `type` as shown below.
+
 #### Usage
 To use any of them, you need to import `FieldType` from `Aurelia-Slickgrid` as shown below. Also please note that `FieldType.string` is the default and you don't necessarily need to define it, though you could if you wish to see it in your column definition.
 ```javascript
@@ -51,3 +58,46 @@ this.columnDefinitions = [
    // id: 'street',  ...
 ];
 ```
+
+### Update Sorting Dynamically
+You can update/change the Sorting dynamically (on the fly) via the `updateSorting` method from the `SortService`. Note that calling this method will override all sorting (sorters) and replace them with the new array of sorters provided. For example, you could update the sorting from a button click or a select dropdown list with predefined filter set.
+
+##### View
+```html
+<button class="btn btn-default btn-sm" data-test="set-dynamic-sorting" click.delegate="setSortingDynamically()">
+    Set Sorting Dynamically
+</button>
+
+<aurelia-slickgrid grid-id="grid1" 
+   columnDefinitions.bind="columnDefinitions" 
+   gridOptions.bind="gridOptions"
+   dataset.bind="dataset"
+   asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+</aurelia-slickgrid>
+```
+
+##### Component
+```ts
+export class Example {
+  aureliaGrid: AureliaGridInstance;
+
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
+  setSortingDynamically() {
+    this.aureliaGrid.sortService.updateSorting([
+      // orders matter, whichever is first in array will be the first sorted column
+      { columnId: 'duration', direction: 'ASC' },
+      { columnId: 'start', direction: 'DESC' },
+    ]);
+  }
+}
+```
+
+#### Extra Arguments
+The `updateSorting` method has 2 extra arguments:
+- 2nd argument, defaults to true, is to emit a sort changed event (the GridStateService uses this event) 
+  - optional and defaults to true `updateSorting([], true)`
+- 3rd argument is to trigger a backend query (when using a Backend Service like OData/GraphQL), this could be useful when using updateFilters & updateSorting and you wish to only send the backend query once.
+  - optional and defaults to true `updateSorting([], true, true)`
