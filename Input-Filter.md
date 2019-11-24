@@ -1,7 +1,7 @@
 #### Index
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#ui-usage)
 - [Filtering with Localization](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filtering-with-localization-i18n)
-- [Filter Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filter-complex-object)
+- [Filter Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#how-to-filter-complex-objects)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
 ### Description
@@ -68,7 +68,7 @@ taskTranslateFormatter: Formatter = (row, cell, value, columnDef, dataContext) =
 }
 ```
 
-#### How to Filter Complex Objects?
+### How to Filter Complex Objects?
 You can filter complex objects using the dot (.) notation inside the `field` property defined in your Columns Definition.
 
 For example, let say that we have this dataset
