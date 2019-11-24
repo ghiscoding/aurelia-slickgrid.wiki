@@ -1,3 +1,9 @@
+#### Index
+- [Usage](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#ui-usage)
+- [Filtering with Localization](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filtering-with-localization-i18n)
+- [Filter Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filter-complex-object)
+- [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
+
 ### Description
 Input filter is the default filter when enabling filters.
 
@@ -83,3 +89,47 @@ this.columnDefinitions = [
    // id: 'street',  ...
 ];
 ```
+
+### Update Filters Dynamically
+You can update/change the Filters dynamically (on the fly) via the `updateFilters` method from the `FilterService`. Note that calling this method will override all filters and replace them with the new array of filters provided. For example, you could update the filters from a button click or a select dropdown list with predefined filter set.
+
+##### View
+```html
+<button class="btn btn-default btn-sm" data-test="set-dynamic-filter" (click)="setFiltersDynamically()">
+    Set Filters Dynamically
+</button>
+
+<aurelia-slickgrid grid-id="grid1" 
+   columnDefinitions.bind="columnDefinitions" 
+   gridOptions.bind="gridOptions"
+   dataset.bind="dataset"
+   asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+</aurelia-slickgrid>
+```
+
+##### Component
+```ts
+export class Example {
+  aureliaGrid: AureliaGridInstance;
+
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
+  setFiltersDynamically() {
+    // we can Set Filters Dynamically (or different filters) afterward through the FilterService
+    this.aureliaGrid.filterService.updateFilters([
+      { columnId: 'duration', searchTerms: [2, 25, 48, 50] },
+      { columnId: 'complete', searchTerms: [95], operator: '<' },
+      { columnId: 'effort-driven', searchTerms: [true] },
+      { columnId: 'start', operator: '>=', searchTerms: ['2001-02-28'] },
+    ]);
+  }
+```
+
+#### Extra Arguments
+The `updateFilters` method has 2 extra arguments:
+- 2nd argument, defaults to true, is to emit a filter changed event (the GridStateService uses this event) 
+  - optional and defaults to true `updateFilters([], true)`
+- 3rd argument is to trigger a backend query (when using a Backend Service like OData/GraphQL), this could be useful when using updateFilters & updateSorting and you wish to only send the backend query once.
+  - optional and defaults to true `updateFilters([], true, true)`
