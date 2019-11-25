@@ -71,7 +71,7 @@ this.columnDefinitions = [
        filterOptions: {
           offsetLeft: 14,
           width: 100
-       },
+       } as MultipleSelectOption,
 
        // you can also add an optional placeholder
        placeholder: 'choose an option'
@@ -571,7 +571,7 @@ this.columnDefinitions = [
         // please note the Custom Structure with optionLabel defined
         // or use "useSelectOptionLabelToHtml" to render HTML
         useSelectOptionLabel: true
-      }
+      } as MultipleSelectOption
     }
   }
 ];
