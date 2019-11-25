@@ -2,6 +2,7 @@
 
 ### index
 - [demo](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#demo)
+- [Filter Options (`MultipleSelectOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#filter-options-multipleselectoption-interface)
 - [SASS styling](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#sass-styling)
 - [How to use Select Filter](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-use-select-filter)
 - [Default Search Terms](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#default-search-terms)
@@ -39,15 +40,6 @@ For this filter to work you will need to add [Multiple-Select.js](http://wenzhix
 
 ##### UI Sample
 Scroll down below to see the [UI Print Screens](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#ui-sample-1)
-
-### Filter Options (`MultipleSelectOption` interface)
-if you use TypeScript you should cast it as that interface to make sure you use only valid options. 
-
-```ts
-filterOptions: {
-    maxHeight: 400
-} as MultipleSelectOption
-```
 
 ### Types
 There are 3 types of select filter
@@ -90,6 +82,15 @@ this.columnDefinitions = [
 this.gridOptions = {
    enableFiltering: true
 };
+```
+
+### Filter Options (`MultipleSelectOption` interface)
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [multipleSelectOption interface](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
+
+```ts
+filterOptions: {
+    maxHeight: 400
+} as MultipleSelectOption
 ```
 
 ### Default Search Term(s)
