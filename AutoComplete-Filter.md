@@ -64,6 +64,15 @@ export class GridBasicComponent {
 }
 ```
 
+### Filter Options (`AutocompleteOption` interface)
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [autocompleteOption interface](/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/models/autocompleteOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI autocomplete library. 
+
+```ts
+filterOptions: {
+    maxHeight: 400
+} as AutocompleteOption
+```
+
 ## Using External Remote API
 You could also use external 3rd party Web API (can be JSONP query or regular JSON). This will make a much shorter result since it will only return a small subset of what will be displayed in the AutoComplete Editor or Filter. For example, we could use GeoBytes which provide a JSONP Query API for the cities of the world, you can imagine the entire list of cities would be way too big to download locally, so this is why we use such API.
 
