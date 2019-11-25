@@ -88,9 +88,12 @@ this.gridOptions = {
 All the available options that can be provided as `filterOptions` to your column definitions can be found under this [multipleSelectOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
 
 ```ts
-filterOptions: {
+filter: {
+  model: Filters.singleSelect,
+  filterOptions: {
     maxHeight: 400
-} as MultipleSelectOption
+  } as MultipleSelectOption
+}
 ```
 
 ### Default Search Term(s)
