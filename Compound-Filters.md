@@ -3,7 +3,7 @@
 - [SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#sass-styling)
 - [Compound Input Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compoundinput-filter)
 - [Compound Date Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compounddate-filter)
-- [Filter Options (`FlatpickrOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#filter-options-flatpickroption-interface)
+  - [Filter Options (`FlatpickrOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#filter-options-flatpickroption-interface)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
 ### Description
@@ -120,11 +120,14 @@ this.gridOptions = {
 };
 ```
 
-### Filter Options (`FlatpickrOption` interface)
+#### Filter Options (`FlatpickrOption` interface)
 All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOptioninterface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/flatpickrOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the [Flatpickr](https://flatpickr.js.org/) library. 
 
 ```ts
-filterOptions: {
+filter: {
+  model: Filters.compoundDate,
+  filterOptions: {
     minDate: 'today'
-} as FlatpickrOption
+  } as FlatpickrOption
+}
 ```
