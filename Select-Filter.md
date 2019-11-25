@@ -4,7 +4,6 @@
 - [demo](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#demo)
 - [SASS styling](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#sass-styling)
 - [How to use Select Filter](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-use-select-filter)
-- [Filter Options (`MultipleSelectOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#filter-options-multipleselectoption-interface)
 - [Default Search Terms](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#default-search-terms)
 - [How to add Translation](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-add-translation)
 - [Custom Structure](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#custom-structure-keylabel-pair)
@@ -17,7 +16,8 @@
   - [CLI](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli)
   - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
 - [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#multiple-selectjs-options)
-   - [Display shorter selected label text](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#display-shorter-selected-label-text)
+  - [Filter Options (`MultipleSelectOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#filter-options-multipleselectoption-interface)
+  - [Display shorter selected label text](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#display-shorter-selected-label-text)
 - [Query against a different field](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#query-against-another-field-property)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
@@ -82,18 +82,6 @@ this.columnDefinitions = [
 this.gridOptions = {
    enableFiltering: true
 };
-```
-
-### Filter Options (`MultipleSelectOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [multipleSelectOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
-
-```ts
-filter: {
-  model: Filters.singleSelect,
-  filterOptions: {
-    maxHeight: 400
-  } as MultipleSelectOption
-}
 ```
 
 ### Default Search Term(s)
@@ -504,6 +492,18 @@ For example
       }
     }, 250);
   }
+```
+
+### Filter Options (`MultipleSelectOption` interface)
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [multipleSelectOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
+
+```ts
+filter: {
+  model: Filters.singleSelect,
+  filterOptions: {
+    maxHeight: 400
+  } as MultipleSelectOption
+}
 ```
 
 ### Multiple-select.js Options
