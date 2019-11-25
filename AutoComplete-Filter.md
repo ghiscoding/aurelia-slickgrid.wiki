@@ -70,7 +70,7 @@ All the available options that can be provided as `filterOptions` to your column
 
 ```ts
 filterOptions: {
-    maxHeight: 400
+    minLength: 3,
 } as AutocompleteOption
 ```
 
