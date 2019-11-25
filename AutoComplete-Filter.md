@@ -1,5 +1,6 @@
 #### Index
 - [Using `collection` or `collectionAsync`](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#using-collection-or-collectionasync)
+- [Filter Options (`AutocompleteOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#filter-options-autocompleteoption-interface)
 - [Using Remote API](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#using-external-remote-api)
 - [Force User Input](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#autocomplete---force-user-input)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
