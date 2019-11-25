@@ -7,7 +7,7 @@
   - [Filter Options (`JQueryUiSliderOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#filter-options-jqueryuislideroption-interface)
 - [Using a Date Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-a-date-range-filter)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
-   - [Filter Options (`FlatpickrOption` interface)]()
+   - [Filter Options (`FlatpickrOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#filter-options-flatpickroption-interface)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example23) | [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example23.ts)
