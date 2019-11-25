@@ -539,7 +539,7 @@ this.columnDefinitions = [
         // add any multiple-select.js options (from original or custom version)
         autoAdjustDropPosition: false, // by default set to True, but you can disable it
         position: 'top'
-      }
+      } as MultipleSelectOption
     }
   }
 ];
