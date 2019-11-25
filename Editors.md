@@ -7,6 +7,7 @@
 * [onClick Action Editor (icon click)](/ghiscoding/aurelia-slickgrid/wiki/Editors#onclick-action-editor-icon-click)
 * [AutoComplete Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#autocomplete-editor)
 * [Select (single/multi) Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#select-editors)
+  - [Editor Options (multipleSelectOption interface)](/ghiscoding/aurelia-slickgrid/wiki/Editors#editor-options-multipleselectoption-interface)
   - [Collection Async Load](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-async-load)
   - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-label-prefixsuffix)
   - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-label-render-html)
