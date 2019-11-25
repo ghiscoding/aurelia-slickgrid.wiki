@@ -165,6 +165,18 @@ this.columnDefinitions = [
 ];
 ```
 
+### Editor Options (`MultipleSelectOption` interface)
+All the available options that can be provided as `editorOptions` to your column definitions can be found under this [multipleSelectOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `editorOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
+
+```ts
+editor: {
+  model: Editors.SingleSelect,
+  editorOptions: {
+    maxHeight: 400
+  } as MultipleSelectOption
+}
+```
+
 ### Collection Async Load
 You can also load the collection asynchronously, but for that you will have to use the `collectionAsync` property, which expect a Promise to be passed (it actually accepts 3 types: `HttpClient`, `FetchClient` or regular `Promise`).
 
