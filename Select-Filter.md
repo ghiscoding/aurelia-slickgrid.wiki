@@ -2,9 +2,9 @@
 
 ### index
 - [demo](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#demo)
-- [Filter Options (`MultipleSelectOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#filter-options-multipleselectoption-interface)
 - [SASS styling](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#sass-styling)
 - [How to use Select Filter](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-use-select-filter)
+- [Filter Options (`MultipleSelectOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#filter-options-multipleselectoption-interface)
 - [Default Search Terms](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#default-search-terms)
 - [How to add Translation](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-add-translation)
 - [Custom Structure](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#custom-structure-keylabel-pair)
