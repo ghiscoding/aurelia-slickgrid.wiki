@@ -113,7 +113,7 @@ export class GridBasicComponent {
 ```
 
 ##### Filter Options (`JQueryUiSliderOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOptioninterface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/jQueryUiSliderOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI Slider library. 
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/jQueryUiSliderOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI Slider library. 
 
 ```ts
 filterOptions: {
@@ -158,7 +158,7 @@ export class GridBasicComponent {
 ```
 
 ##### Filter Options (`FlatpickrOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOptioninterface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/flatpickrOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the [Flatpickr](https://flatpickr.js.org/) library. 
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/flatpickrOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the [Flatpickr](https://flatpickr.js.org/) library. 
 
 ```ts
 filterOptions: {
