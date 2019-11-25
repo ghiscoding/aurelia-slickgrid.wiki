@@ -4,8 +4,10 @@
 - [Using an Inclusive Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-an-inclusive-range-default-is-exclusive)
 - [Using 2 dots (..) notation](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-2-dots--notation)
 - [Using a Slider Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-a-slider-range-filter)
+  - [Filter Options (`JQueryUiSliderOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#filter-options-jqueryuislideroption-interface)
 - [Using a Date Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-a-date-range-filter)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
+   - [Filter Options (`FlatpickrOption` interface)]()
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example23) | [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example23.ts)
@@ -110,7 +112,7 @@ export class GridBasicComponent {
 }
 ```
 
-#### Filter Options (`JQueryUiSliderOption` interface)
+##### Filter Options (`JQueryUiSliderOption` interface)
 All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOptioninterface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/jQueryUiSliderOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI Slider library. 
 
 ```ts
@@ -155,7 +157,7 @@ export class GridBasicComponent {
 }
 ```
 
-#### Filter Options (`FlatpickrOption` interface)
+##### Filter Options (`FlatpickrOption` interface)
 All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOptioninterface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/flatpickrOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the [Flatpickr](https://flatpickr.js.org/) library. 
 
 ```ts
