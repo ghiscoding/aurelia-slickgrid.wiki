@@ -1,11 +1,9 @@
 #### index
 - [Available Types](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#available-types)
 - [SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#sass-styling)
-- [CompoundInput Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compoundinput-filter)
-- [CompoundDate Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compounddate-filter)
-- [Filter Options (`FlatpickrOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#filter-options-flatpickroption-interface)
 - [Compound Input Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compoundinput-filter)
 - [Compound Date Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compounddate-filter)
+- [Filter Options (`FlatpickrOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#filter-options-flatpickroption-interface)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
 ### Description
