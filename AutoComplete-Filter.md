@@ -107,13 +107,13 @@ export class GridBasicComponent {
         id: 'cityOfOrigin', name: 'City of Origin', field: 'cityOfOrigin',
         filterable: true,
         minWidth: 100,
-        filter: {
-          model: Filters.autoComplete,
+        editor: {
+          model: Editors.autoComplete,
           placeholder: 'search city', //  you can provide an optional placeholder to help your users
 
           // use your own autocomplete options, instead of $.ajax, use http
           // here we use $.ajax just because I'm not sure how to configure http with JSONP and CORS
-          filterOptions: {
+          editorOptions: {
             minLength: 3, // minimum count of character that the user needs to type before it queries to the remote
             source: (request, response) => {
               $.ajax({
