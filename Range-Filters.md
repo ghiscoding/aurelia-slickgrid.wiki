@@ -116,10 +116,13 @@ export class GridBasicComponent {
 All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/jQueryUiSliderOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI Slider library. 
 
 ```ts
-filterOptions: {
-  min: 0, 
-  step: 5
-} as JQueryUiSliderOption
+filter: {
+  model: Filters.sliderRange,
+  filterOptions: {
+    min: 0, 
+    step: 5
+  } as JQueryUiSliderOption
+}
 ```
 
 ### Using a Date Range Filter
@@ -161,7 +164,10 @@ export class GridBasicComponent {
 All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/flatpickrOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the [Flatpickr](https://flatpickr.js.org/) library. 
 
 ```ts
-filterOptions: {
+filter: {
+  model: Filters.dateRange,
+  filterOptions: {
     minDate: 'today'
-} as FlatpickrOption
+  } as FlatpickrOption
+}
 ```
