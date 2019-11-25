@@ -20,6 +20,13 @@
 - [Query against a different field](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#query-against-another-field-property)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
+### Demo
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
+
+##### Demo with Localization
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
+
+
 ### Description
 Multiple Select (dropdown) filter is useful when we want to filter the grid 1 or more search term value.
 
@@ -30,14 +37,17 @@ For this filter to work you will need to add [Multiple-Select.js](http://wenzhix
 - `offsetLeft` option was added to make it possible to offset the dropdown. By default it is set to 0 and is aligned to the left of the select element. This option is particularly helpful when used as the last right column, not to fall off the screen.
 - `autoDropWidth` option was added to automatically resize the dropdown with the same width as the select filter element.
 
-### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
-
-##### Demo with Localization
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
-
 ##### UI Sample
 Scroll down below to see the [UI Print Screens](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#ui-sample-1)
+
+### Filter Options (`MultipleSelectOption` interface)
+if you use TypeScript you should cast it as that interface to make sure you use only valid options. 
+
+```ts
+filterOptions: {
+    maxHeight: 400
+} as MultipleSelectOption
+```
 
 ### Types
 There are 3 types of select filter
