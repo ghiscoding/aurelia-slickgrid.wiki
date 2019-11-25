@@ -69,9 +69,12 @@ export class GridBasicComponent {
 All the available options that can be provided as `filterOptions` to your column definitions can be found under this [AutocompleteOption interface](/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/models/autocompleteOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI autocomplete library. 
 
 ```ts
-filterOptions: {
+filter: {
+  model: Filters.autoComplete,
+  filterOptions: {
     minLength: 3,
-} as AutocompleteOption
+  } as AutocompleteOption
+}
 ```
 
 ## Using External Remote API
@@ -104,13 +107,13 @@ export class GridBasicComponent {
         id: 'cityOfOrigin', name: 'City of Origin', field: 'cityOfOrigin',
         filterable: true,
         minWidth: 100,
-        editor: {
-          model: Editors.autoComplete,
+        filter: {
+          model: Filters.autoComplete,
           placeholder: 'search city', //  you can provide an optional placeholder to help your users
 
           // use your own autocomplete options, instead of $.ajax, use http
           // here we use $.ajax just because I'm not sure how to configure http with JSONP and CORS
-          editorOptions: {
+          filterOptions: {
             minLength: 3, // minimum count of character that the user needs to type before it queries to the remote
             source: (request, response) => {
               $.ajax({
@@ -165,9 +168,9 @@ If you want to add the autocomplete functionality but want the user to be able t
         name: 'Area',
         field: 'area',
         type: FieldType.string,
-        editor: {
-          model: Editors.autoComplete,
-          editorOptions: {
+        filter: {
+          model: Filters.autoComplete,
+          filterOptions: {
             minLength: 0,
             forceUserInput: true,
             source: this.areas, // add here the array
