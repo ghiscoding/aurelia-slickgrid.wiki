@@ -125,7 +125,7 @@ I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-s
 #### Some Statistics on Testing
 - 99.7% test coverage (~25 lines are not quite testable)
 - 150 files tested 
-- ~8000 lines  of code tested
+- ~8500 lines  of code tested
 - ~2300 unit tests
 - a few Cypress E2E tests but the bulk are Jest Unit Tests
 
