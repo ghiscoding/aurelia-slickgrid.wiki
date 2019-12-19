@@ -2,6 +2,7 @@
 
 #### Context Menu with Grouping
 [Grouping Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
+
 [Context Menu Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example24.ts)
 
 ### Description
