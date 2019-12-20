@@ -50,7 +50,7 @@ That is when you want to define a list of Options (only 1 list) that the user ca
 this.gridOptions = {
   contextMenu: {
     hideCloseButton: false,
-    optionTitle: 'Change Priority', // optional, add title
+    optionTitle: 'Change Effort Driven Flag', // optional, add title
     optionItems: [       
       { option: true, title: 'True', iconCssClass: 'fa fa-check-square-o' },
       { option: false, title: 'False', iconCssClass: 'fa fa-square-o' },
