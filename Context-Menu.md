@@ -45,17 +45,15 @@ this.gridOptions = {
       { option: false, title: 'False', iconCssClass: 'fa fa-square-o' },
       { divider: true, command: '', positionOrder: 60 },
     ],
-    // you can use the "action" callback and/or use "onOptionSelected" callback from the grid options, they both have the same arguments
-    onOptionSelected: (e, args) = {
-      const columnDef = args.columnDef;
-      const command = args.command;
-      const dataContext = args.dataContext;
-
-      switch (command) {
-        case 'command1': alert('Command 1'); break;
-        case 'command2': alert('Command 2'); break;
+    // subscribe to Context Menu onOptionSelected event (or use the "action" callback on each option)
+    onOptionSelected: (e, args) => {
+      // change Priority
+      const dataContext = args && args.dataContext;
+      if (dataContext && dataContext.hasOwnProperty('priority')) {
+        dataContext.priority = args.item.option;
+        this.aureliaGrid.gridService.updateItem(dataContext);
       }
-    }
+    },
   }
 };
 ```
