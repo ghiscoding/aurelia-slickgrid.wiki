@@ -1,3 +1,6 @@
+##### index
+- [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
+
 ### Demo
 
 #### Context Menu with Grouping
