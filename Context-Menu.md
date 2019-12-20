@@ -188,3 +188,6 @@ this.gridOptions = {
    enableContextMenu: false
 };
 ```
+
+### UI Sample
+![image](https://user-images.githubusercontent.com/643976/71233046-57c8d200-22c2-11ea-82b1-52873d36f49c.png)
