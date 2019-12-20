@@ -3,7 +3,6 @@
 - [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#action-callback-methods)
 - [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#override-callback-methods)
 - [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-add-translations)
-- [Show only over Certain Columns](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#show-menu-only-over-certain-columns)
 - [How to Disable Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-disable-the-cell-menu)
 
 ### Demo
@@ -181,14 +180,6 @@ this.columnDefinitions = [
     }
   }
 ];
-```
-
-### Show Menu only over Certain Columns
-Say you want to show the Cell Menu only when the user is over certain columns of the grid. For that, you could use the `commandShownOverColumnIds` array (or `optionShownOverColumnIds`), by default these arrays empty and when that is the case then the menu will show over all columns. So if we want to have the Cell Menu available only over the first 2 columns, we would have an array of the 2 column ids. For example, the following would show the Cell Menu everywhere except the last 2 columns (priority, action) since they are not part of the array
-```ts
-cellMenu: {
-  commandShownOverColumnIds: ['title', 'percentComplete', 'start', 'finish', 'completed'. /* 'priority', 'action' */],
-}
 ```
 
 ### How to Disable the Cell Menu?
