@@ -155,7 +155,7 @@ contextMenu: {
 ```
 
 ### Show Menu only over Certain Columns
-Say you want to show the Context Menu only when the user is over certain columns of the grid. For that you could use the `commandShownOverColumnIds` array (or `optionShownOverColumnIds`), by default these arrays empty and when that is the case then the menu will show over all columns. So if we want to have the Context Menu available only over the first 2 columns, we would have an array of the 2 column ids. For example, the following would show the Context Menu everywhere except the last 2 columns (priority, action) since they are not part of the array
+Say you want to show the Context Menu only when the user is over certain columns of the grid. For that, you could use the `commandShownOverColumnIds` (or `optionShownOverColumnIds`) array, by default these arrays are empty and when that is the case then the menu will be accessible from any columns. So if we want to have the Context Menu available only over the first 2 columns, we would have an array of those 2 column ids. For example, the following would show the Context Menu everywhere except the last 2 columns (priority, action) since they are not part of the array.
 ```ts
 cellMenu: {
   commandShownOverColumnIds: ['title', 'percentComplete', 'start', 'finish', 'completed'. /* 'priority', 'action' */],
