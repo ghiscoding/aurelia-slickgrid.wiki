@@ -87,8 +87,8 @@ contextMenu: {
 ```ts
 contextMenu: {
   commandItems: [
-    { command: 'command1', title: 'Command 1', action: (e, args) => console.log(args) }
-    { command: 'command2', title: 'Command 2', action: (e, args) => console.log(args) }
+    { command: 'command1', title: 'Command 1' }
+    { command: 'command2', title: 'Command 2' }
     // ...
   ],
   onCommand(e, args) => {
