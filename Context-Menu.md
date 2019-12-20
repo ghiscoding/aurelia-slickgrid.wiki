@@ -35,6 +35,7 @@ this.gridOptions = {
 ```
 
 #### with Options
+That is when you want to define a list of Options (only 1 list) that the user can choose from and once is selected we would do something (for example change the value of a cell in the grid). 
 ```ts
 this.gridOptions = {
   contextMenu: {
@@ -96,8 +97,8 @@ contextMenu: {
 ```
 
 ### Override Callback Methods
-What if you want to disable or hide a Command/Option or even disable the menu entirely in certain circumstances? For theses cases, you would use the override callback methods, the method must return a `boolean`. The list of override available are the following
-- `menuUsabilityOverride` when returning false, then the menu would not be available to the user
+What if you want to dynamically disable or hide a Command/Option or even disable the entire menu in certain circumstances? For theses cases, you would use the override callback methods, the method must return a `boolean`. The list of override available are the following
+- `menuUsabilityOverride` when returning false, then the Context Menu would not be available to the user
 - `itemVisibilityOverride` when returning false, the item (command/option) would not show in the list
 - `itemUsabilityOverride` when return false, the item (command/option) would be disabled and not usable
 
