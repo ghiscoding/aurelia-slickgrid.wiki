@@ -1,6 +1,7 @@
 #### index
 - [Default Usage](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-usage)
 - [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#action-callback-methods)
+- [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#override-callback-methods)
 - [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
 
 ### Demo
@@ -103,9 +104,10 @@ contextMenu: {
 
 ### Override Callback Methods
 What if you want to dynamically disable or hide a Command/Option or even disable the entire menu in certain circumstances? For theses cases, you would use the override callback methods, the method must return a `boolean`. The list of override available are the following
-- `menuUsabilityOverride` when returning false, then the Context Menu would not be available to the user
-- `itemVisibilityOverride` when returning false, the item (command/option) would not show in the list
-- `itemUsabilityOverride` when return false, the item (command/option) would be disabled and not usable
+- `menuUsabilityOverride` returning false would make the Context Menu unavailable to the user
+- `itemVisibilityOverride` returning false would hide the item (command/option) from the list
+- `itemUsabilityOverride` return false would disabled the item (command/option) from the list
+  - **note** there is also a `disabled` property that you could use, however it is defined at the beginning while the override is meant to be used with certain logic dynamically. 
 
 For example, say we want the Context Menu to only be available on the first 20 rows of the grid, we could use the override this way
 ```ts
