@@ -57,3 +57,70 @@ this.gridOptions = {
   }
 };
 ```
+
+### `action` versus `onCommand` or `onOptionSelected`
+So there are 2 ways to execute an action after a Command is clicked (or an Option is selected), you could do it via the `action` callback or via the `onCommand` callback. You might be wondering why 2 and what's the difference? Well the `action` would have to be defined on every single Command/Option while the `onCommand` (or `onOptionSelected`) are more of a global subscriber which triggers every time any Command/Option is clicked/selected, so for that you would typically need to use `if/else` or a `switch/case`... hmm ok but I still don't understand when would I use the `onCommand`? Let say you combine the Context Menu with the (Action) Cell Menu and some of the commands are the same, well in that case it might be better to use the `onCommand` and centralize your commands in that callback, while in most cases if you do only 1 thing with a command, then using the `action` would be better. 
+
+So if you decide to use the `action` callback, then your code would look like this
+##### with `action` callback
+```ts
+contextMenu: {
+  commandItems: [
+    { command: 'command1', title: 'Command 1', action: (e, args) => console.log(args) }
+    { command: 'command2', title: 'Command 2', action: (e, args) => console.log(args) }
+    // ...
+  ]
+}
+```
+
+##### with `onCommand` callback
+```ts
+contextMenu: {
+  commandItems: [
+    { command: 'command1', title: 'Command 1', action: (e, args) => console.log(args) }
+    { command: 'command2', title: 'Command 2', action: (e, args) => console.log(args) }
+    // ...
+  ],
+  onCommand(e, args) => {
+    const columnDef = args.columnDef;
+    const command = args.command;
+    const dataContext = args.dataContext;
+
+    switch (command) {
+      case 'command1': alert('Command 1'); break;
+      case 'command2': alert('Command 2'); break;
+      default: break;
+    }
+  }
+}
+```
+
+
+### Default Internal Commands
+By defaults, the Context Menu will come with a few different preset Commands (copy, export). The Copy is straightforward, it allows you to copy the cell value, on the other hand the export command(s) is dependent on the flags you have enabled in your Grid Options. For example if you have only `enableExport` then you will get the `Export to CSV` and you might get as well `Export Tab-Delimited`, again that depends on which Grid Options you have enabled. 
+
+Another set of possible Commands would be related to Grouping, so if you are using Grouping in your grid then you will get 3 extra Commands (clear grouping, collapse groups, expand groups). 
+
+All of these internal commands, you can choose to hide them and/or change their icons, the default global options are the following and you can change any of them. 
+```ts
+contextMenu: {
+    autoAdjustDrop: true,
+    autoAlignSide: true,
+    hideCloseButton: true,
+    hideClearAllGrouping: false,
+    hideCollapseAllGroups: false,
+    hideCommandSection: false,
+    hideCopyCellValueCommand: false,
+    hideExpandAllGroups: false,
+    hideExportCsvCommand: false,
+    hideExportExcelCommand: false,
+    hideExportTextDelimitedCommand: true,
+    hideMenuOnScroll: true,
+    hideOptionSection: false,
+    iconCopyCellValueCommand: 'fa fa-clone',
+    iconExportCsvCommand: 'fa fa-download',
+    iconExportExcelCommand: 'fa fa-file-excel-o text-success',
+    iconExportTextDelimitedCommand: 'fa fa-download',
+    width: 200,
+  },
+```
