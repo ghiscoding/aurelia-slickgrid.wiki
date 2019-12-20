@@ -58,7 +58,7 @@ this.gridOptions = {
 };
 ```
 
-### `action` versus `onCommand` or `onOptionSelected`
+### Action Callback Methods
 So there are 2 ways to execute an action after a Command is clicked (or an Option is selected), you could do it via the `action` callback or via the `onCommand` callback. You might be wondering why 2 and what's the difference? Well the `action` would have to be defined on every single Command/Option while the `onCommand` (or `onOptionSelected`) are more of a global subscriber which triggers every time any Command/Option is clicked/selected, so for that you would typically need to use `if/else` or a `switch/case`... hmm ok but I still don't understand when would I use the `onCommand`? Let say you combine the Context Menu with the (Action) Cell Menu and some of the commands are the same, well in that case it might be better to use the `onCommand` and centralize your commands in that callback, while in most cases if you do only 1 thing with a command, then using the `action` would be better. 
 
 So if you decide to use the `action` callback, then your code would look like this
@@ -95,6 +95,38 @@ contextMenu: {
 }
 ```
 
+### Override Callback Methods
+What if you want to disable or hide a Command/Option or even disable the menu entirely in certain circumstances? For theses cases, you would use the override callback methods, the method must return a `boolean`. The list of override available are the following
+- `menuUsabilityOverride` when returning false, then the menu would not be available to the user
+- `itemVisibilityOverride` when returning false, the item (command/option) would not show in the list
+- `itemUsabilityOverride` when return false, the item (command/option) would be disabled and not usable
+
+For example, say we want the Context Menu to only be available on the first 20 rows of the grid, we could use the override this way
+```ts
+contextMenu: {
+  menuUsabilityOverride: (args) => {
+    const dataContext = args && args.dataContext;
+    return (dataContext.id < 21); // say we want to display the menu only from Task 0 to 20
+  },
+```
+
+To give another example, with Options this time, we could say that we enable the `n/a` option only when the row is Completed. So we could do it this way
+```ts
+contextMenu: {
+  optionItems: [
+  {
+    option: 0, title: 'n/a', textCssClass: 'italic',
+    // only enable this option when the task is Not Completed
+    itemUsabilityOverride: (args) => {
+      const dataContext = args && args.dataContext;
+      return !dataContext.completed;
+    },
+    { option: 1, iconCssClass: 'fa fa-star-o yellow', titleKey: 'LOW' },
+    { option: 2, iconCssClass: 'fa fa-star-half-o orange', titleKey: 'MEDIUM' },
+    { option: 3, iconCssClass: 'fa fa-star red', titleKey: 'HIGH' },
+  ]
+}
+```
 
 ### Default Internal Commands
 By defaults, the Context Menu will come with a few different preset Commands (copy, export). The Copy is straightforward, it allows you to copy the cell value, on the other hand the export command(s) is dependent on the flags you have enabled in your Grid Options. For example if you have only `enableExport` then you will get the `Export to CSV` and you might get as well `Export Tab-Delimited`, again that depends on which Grid Options you have enabled. 
