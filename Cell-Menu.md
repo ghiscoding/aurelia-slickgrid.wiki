@@ -31,14 +31,15 @@ this.columnDefinitions = [
       commandItems: [
         // array of command item objects, you can also use the "positionOrder" that will be used to sort the items in the list
         { 
-        command: 'command1', title: 'Command 1', positionOrder: 61,
-        // you can use the "action" callback and/or use "onCommand" callback from the grid options, they both have the same arguments
-        action: (e, args) => {
-          console.log(args.dataContext, args.column); // action callback.. do something
-        }
-      },
-      { command: 'help', title: 'HELP', iconCssClass: 'fa fa-question-circle', positionOrder: 62 }
-    ],
+          command: 'command1', title: 'Command 1', positionOrder: 61,
+          // you can use the "action" callback and/or use "onCommand" callback from the grid options, they both have the same arguments
+          action: (e, args) => {
+            console.log(args.dataContext, args.column); // action callback.. do something
+          }
+        },
+        { command: 'help', title: 'HELP', iconCssClass: 'fa fa-question-circle', positionOrder: 62 }
+      ],
+    }
   }
 ]
 ```
