@@ -1,4 +1,5 @@
-##### index
+#### index
+- [Default Usage](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-usage)
 - [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
 
 ### Demo
