@@ -4,6 +4,7 @@
 - [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#override-callback-methods)
 - [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-add-translations)
 - [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
+- [How to Disable Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-disable-the-context-menu)
 
 ### Demo
 
