@@ -6,7 +6,7 @@
 [Context Menu Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example24.ts)
 
 ### Description
-A Context Menu is triggered by a mouse right+click and can show a list of Commands (execute an action) and/or Options (to change the value of a field). The lib comes with a default list of custom internal commands (copy cell, export, grouping commands). 
+A Context Menu is triggered by a mouse right+click and can show a list of Commands (execute an action) and/or Options (to change the value of a field). The lib comes with a default list of custom internal commands (copy cell, export, grouping commands). Also note that the Commands list is following the same structure used in the Cell Menu, Header Menu & Grid Menu.
 
 ### Default Usage
 Technically, the Context Menu is enabled by default (copy, export) and so you don't have anything to do to enjoy it (you could disable it at any time). However, if you want to customize the content of the Context Menu, then continue reading. You can customize the menu with 2 different lists, Commands and/or Options, they can be used separately or at the same time. 
@@ -122,9 +122,23 @@ contextMenu: {
       const dataContext = args && args.dataContext;
       return !dataContext.completed;
     },
-    { option: 1, iconCssClass: 'fa fa-star-o yellow', titleKey: 'LOW' },
-    { option: 2, iconCssClass: 'fa fa-star-half-o orange', titleKey: 'MEDIUM' },
-    { option: 3, iconCssClass: 'fa fa-star red', titleKey: 'HIGH' },
+    { option: 1, iconCssClass: 'fa fa-star-o yellow', title: 'Low' },
+    { option: 2, iconCssClass: 'fa fa-star-half-o orange', title: 'Medium' },
+    { option: 3, iconCssClass: 'fa fa-star red', title: 'High' },
+  ]
+}
+```
+
+### How to add Translations?
+It works exactly like the rest of the library, when `enableTranslate` is set, all we have to do is to provide translations with the `Key` suffix, so for example without translations, we would use `title` and that would become `titleKey` with translations, easy. So for example, a list of Options could be defined as follow:
+```ts
+contextMenu: {
+  commandTitleKey: 'COMMANDS', // optionally pass a title to show over the Options
+  optionItems: [
+  {
+    { option: 1, titleKey: 'LOW', iconCssClass: 'fa fa-star-o yellow' },
+    { option: 2, titleKey: 'MEDIUM', iconCssClass: 'fa fa-star-half-o orange' },
+    { option: 3, titleKey: 'HIGH', iconCssClass: 'fa fa-star red' },
   ]
 }
 ```
