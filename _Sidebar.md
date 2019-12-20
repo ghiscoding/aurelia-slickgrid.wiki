@@ -33,6 +33,7 @@
     * [On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
     * [Add/Delete/Update or Highlight item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item)
     * [Dynamically Change Row CSS Classes](/ghiscoding/aurelia-slickgrid/wiki/Dynamically-Add-CSS-Classes-to-Item-Rows)
+    * [Cell Menu (Action Menu)](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu)
     * [Column Picker](/ghiscoding/aurelia-slickgrid/wiki/Column-Picker)
     * [Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu)
     * [Excel Copy Buffer](/ghiscoding/aurelia-slickgrid/wiki/Excel-Copy-Buffer-Plugin)
