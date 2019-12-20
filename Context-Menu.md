@@ -179,3 +179,11 @@ contextMenu: {
     width: 200,
   },
 ```
+
+### How to Disable the Context Menu?
+You can disable the Context Menu, by calling `enableContextMenu: false` from the Grid Options.
+```javascript
+this.gridOptions = {
+   enableContextMenu: false
+};
+```
