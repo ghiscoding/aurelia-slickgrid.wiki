@@ -5,7 +5,7 @@
 - [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-add-translations)
 - [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
 - [Show only over Certain Columns](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#show-menu-only-over-certain-columns)
-- [How to Disable Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-disable-the-context-menu)
+- [How to Disable Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-disable-the-cell-menu)
 
 ### Demo
 [Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example24.ts)
