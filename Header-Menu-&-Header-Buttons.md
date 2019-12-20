@@ -54,7 +54,7 @@ this.gridOptions = {
 };
 ```
 #### Callback Hooks
-There are 3 callback hooks which are accessible in the Grid Options
+There are 2 callback hooks which are accessible in the Grid Options
 - `onBeforeMenuShow`
 - `onCommand`
 
