@@ -6,7 +6,7 @@
 [Context Menu Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example24.ts)
 
 ### Description
-A Context Menu is triggered by a mouse right+click and can show a list of Commands (execute a command) and/or Options (to change the value of a field). The lib comes with a default list of custom internal commands (copy cell, export, grouping commands). 
+A Context Menu is triggered by a mouse right+click and can show a list of Commands (execute an action) and/or Options (to change the value of a field). The lib comes with a default list of custom internal commands (copy cell, export, grouping commands). 
 
 ### Default Usage
 Technically, the Context Menu is enabled by default (copy, export) and so you don't have anything to do to enjoy it (you could disable it at any time). However, if you want to customize the content of the Context Menu, then continue reading. You can customize the menu with 2 different lists, Commands and/or Options, they can be used separately or at the same time. 
