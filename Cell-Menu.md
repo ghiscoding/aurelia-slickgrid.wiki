@@ -3,7 +3,6 @@
 - [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#action-callback-methods)
 - [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#override-callback-methods)
 - [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-add-translations)
-- [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#default-internal-commands)
 - [Show only over Certain Columns](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#show-menu-only-over-certain-columns)
 - [How to Disable Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-disable-the-cell-menu)
 
