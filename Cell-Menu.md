@@ -1,11 +1,11 @@
 #### index
-- [Default Usage](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-usage)
-- [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#action-callback-methods)
-- [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#override-callback-methods)
-- [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-add-translations)
-- [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
-- [Show only over Certain Columns](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#show-menu-only-over-certain-columns)
-- [How to Disable Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-disable-the-cell-menu)
+- [Default Usage](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#default-usage)
+- [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#action-callback-methods)
+- [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#override-callback-methods)
+- [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-add-translations)
+- [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#default-internal-commands)
+- [Show only over Certain Columns](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#show-menu-only-over-certain-columns)
+- [How to Disable Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-disable-the-cell-menu)
 
 ### Demo
 [Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example24.ts)
@@ -72,7 +72,7 @@ this.columnDefinitions = [
 ```
 
 ### Action Callback Methods
-There are 2 ways to execute an action after a Command is clicked (or an Option is selected), you could do it via the `action` callback or via the `onCommand` callback. You might be wondering why 2 and what's the difference? Well the `action` would have to be defined on every single Command/Option while the `onCommand` (or `onOptionSelected`) is more of a global subscriber which gets triggered every time any of the Command/Option is clicked/selected, so for that, you would typically need to use `if/else` or a `switch/case`... hmm ok but I still don't understand when would I use the `onCommand`? Let say you combine the Context Menu with the (Action) Cell Menu and some of the commands are the same, well in that case it might be better to use the `onCommand` and centralize your commands in that callback, while in most cases if you do only 1 thing with a command, then using the `action` might be better. Also, note that they could also both be used if you wish. 
+There are 2 ways to execute an action after a Command is clicked (or an Option is selected), you could do it via the `action` callback or via the `onCommand` callback. You might be wondering why 2 and what's the difference? Well, the `action` would have to be defined on every single Command/Option while the `onCommand` (or `onOptionSelected`) is more of a global subscriber which gets triggered every time any of the Command/Option is clicked/selected, so for that, you would typically need to use `if/else` or a `switch/case`... hmm ok but I still don't understand when would I use the `onCommand`? Let say you combine the Cell Menu with the Context Menu and some of the commands are the same, well, in that case, it might be better to use the `onCommand` and centralize your commands in that callback, while in most other cases if you wish to do only 1 thing with a command, then using the `action` might be better. Also, note that they could also both be used if you wish. 
 
 So if you decide to use the `action` callback, then your code would look like this
 ##### with `action` callback
@@ -126,12 +126,12 @@ this.gridOptions = {
 
 ### Override Callback Methods
 What if you want to dynamically disable or hide a Command/Option or even disable the entire menu in certain circumstances? For these cases, you would use the override callback methods, the method must return a `boolean`. The list of override available are the following
-- `menuUsabilityOverride` returning false would make the Context Menu unavailable to the user
+- `menuUsabilityOverride` returning false would make the Cell Menu unavailable to the user
 - `itemVisibilityOverride` returning false would hide the item (command/option) from the list
 - `itemUsabilityOverride` return false would disabled the item (command/option) from the list
   - **note** there is also a `disabled` property that you could use, however it is defined at the beginning while the override is meant to be used with certain logic dynamically. 
 
-For example, say we want the Context Menu to only be available on the first 20 rows of the grid, we could use the override this way
+For example, say we want the Cell Menu to only be available on the first 20 rows of the grid, we could use the override this way
 ```ts
 this.columnDefinitions = [
   { id: 'action', field: 'action', name: 'Action',
@@ -185,7 +185,7 @@ this.columnDefinitions = [
 ```
 
 ### Show Menu only over Certain Columns
-Say you want to show the Context Menu only when the user is over certain columns of the grid. For that you could use the `commandShownOverColumnIds` array (or `optionShownOverColumnIds`), by default these arrays empty and when that is the case then the menu will show over all columns. So if we want to have the Context Menu available only over the first 2 columns, we would have an array of the 2 column ids. For example, the following would show the Context Menu everywhere except the last 2 columns (priority, action) since they are not part of the array
+Say you want to show the Cell Menu only when the user is over certain columns of the grid. For that, you could use the `commandShownOverColumnIds` array (or `optionShownOverColumnIds`), by default these arrays empty and when that is the case then the menu will show over all columns. So if we want to have the Cell Menu available only over the first 2 columns, we would have an array of the 2 column ids. For example, the following would show the Cell Menu everywhere except the last 2 columns (priority, action) since they are not part of the array
 ```ts
 cellMenu: {
   commandShownOverColumnIds: ['title', 'percentComplete', 'start', 'finish', 'completed'. /* 'priority', 'action' */],
@@ -193,7 +193,7 @@ cellMenu: {
 ```
 
 ### How to Disable the Cell Menu?
-You can disable the Context Menu, by calling `enableCellMenu: false` from the Grid Options.
+You can disable the Cell Menu, by calling `enableCellMenu: false` from the Grid Options.
 ```javascript
 this.gridOptions = {
    enableCellMenu: false
