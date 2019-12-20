@@ -1,5 +1,6 @@
 #### index
 - [Default Usage](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-usage)
+- [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#action-callback-methods)
 - [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
 
 ### Demo
