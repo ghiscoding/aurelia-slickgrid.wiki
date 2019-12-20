@@ -4,6 +4,7 @@
 - [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#override-callback-methods)
 - [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-add-translations)
 - [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
+- [Show only over Certain Columns](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#show-menu-only-over-certain-columns)
 - [How to Disable Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-disable-the-context-menu)
 
 ### Demo
@@ -152,7 +153,7 @@ contextMenu: {
 }
 ```
 
-### Show Menu over Certain Columns
+### Show Menu only over Certain Columns
 Say you want to show the Context Menu only when the user is over certain columns of the grid. For that you could use the `commandShownOverColumnIds` array (or `optionShownOverColumnIds`), by default these arrays empty and when that is the case then the menu will show over all columns. So if we want to have the Context Menu available only over the first 2 columns, we would have an array of the 2 column ids. For example, the following would show the Context Menu everywhere except the last 2 columns (priority, action) since they are not part of the array
 ```ts
 cellMenu: {
