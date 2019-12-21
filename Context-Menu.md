@@ -6,6 +6,7 @@
 - [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
 - [Show only over Certain Columns](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#show-menu-only-over-certain-columns)
 - [How to Disable Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-disable-the-context-menu)
+- [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#ui-sample)
 
 ### Demo
 
