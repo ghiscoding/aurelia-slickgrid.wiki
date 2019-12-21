@@ -8,5 +8,5 @@ this.gridOptions = {
   enableColumnPicker: true
 }
 ```
-#### Sample
-![Column Picker](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/columnPicker.png)
+#### UI Sample
+![image](https://user-images.githubusercontent.com/643976/71301681-6cfc3a00-2370-11ea-9c84-be880f345bcd.png)
