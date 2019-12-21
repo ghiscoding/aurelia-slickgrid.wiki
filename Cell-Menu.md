@@ -189,3 +189,6 @@ this.gridOptions = {
    enableCellMenu: false
 };
 ```
+
+### UI Sample
+![image](https://user-images.githubusercontent.com/643976/71301668-3aead800-2370-11ea-8ae5-acd124aff054.png)
