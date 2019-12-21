@@ -4,6 +4,7 @@
 - [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#override-callback-methods)
 - [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-add-translations)
 - [How to Disable Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-disable-the-cell-menu)
+- [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#ui-sample)
 
 ### Demo
 [Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example24.ts)
