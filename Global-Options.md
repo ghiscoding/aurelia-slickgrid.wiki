@@ -15,7 +15,7 @@ export function configure(aurelia) {
   aurelia.start().then(() => aurelia.setRoot('app'));
 }
 ```
-##### or with aurelia-webpack-plugin 2.0 :
+##### or with aurelia-webpack-plugin:
 ```ts
 export function configure(aurelia) {
   aurelia.use.standardConfiguration().developmentLogging();
