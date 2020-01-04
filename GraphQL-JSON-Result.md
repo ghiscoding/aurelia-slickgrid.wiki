@@ -2,17 +2,38 @@ The GraphQL JSON result will always follow a certain structure where only the da
 
 #### `GraphqlResult` TypeScript interface
 The `datasetName` is the only dynamic portion of the structure and in our demo will be `users`.
-```javascript
-export interface GraphqlResult {
+
+##### with Pagination
+```ts
+export interface GraphqlPaginatedResult {
   data: {
     [datasetName: string]: {
-      nodes: any[],
-      totalCount: number
+      nodes: any[];
+      pageInfo: {
+        hasNextPage: boolean;
+      };
+      totalCount: number;
     }
-  }
+  };
+
+  /** Some metrics of the last executed query (startTime, endTime, executionTime, itemCount, totalItemCount) */
+  metrics?: Metrics;
 }
 ```
 
+##### without Pagination
+```ts
+export interface GraphqlResult {
+  data: {
+    [datasetName: string]: any[];
+  };
+
+  /** Some metrics of the last executed query (startTime, endTime, executionTime, itemCount, totalItemCount) */
+  metrics?: Metrics;
+}
+```
+
+### Result Set
 #### Users demo (with Pagination)
 If we consider that we defined a grid of Users and we provided the `datasetName: 'users'` with 3 defined columns (firstName, lastName, email). The JSON result could look like the following:
 
