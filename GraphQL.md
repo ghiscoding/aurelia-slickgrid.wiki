@@ -204,7 +204,7 @@ changeQueryArguments() {
 }
 ```
 
-### without Pagination
+### GraphQL without Pagination
 By default, the Pagination is enabled and will produce a GraphQL query which includes page related information but you could also use the GraphQL Service without Pagination if you wish by disabling the flag `enablePagination: false` in the Grid Options. However please note that the GraphQL Query will be totally different since it won't include any page related information. 
 
 ##### Code Example
