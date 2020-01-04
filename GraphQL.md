@@ -1,6 +1,7 @@
 ###### index
 - [Extra Query Arguments](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#extra-query-arguments)
 - [Changing/Updating Options Dynamically](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#changingupdating-options-dynamically)
+- [GraphQL without Pagination](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#graphql-without-pagination)
 
 #### Description
 GraphQL Backend Service (for Pagination purposes) to get data from a backend server with the help of GraphQL.
@@ -210,7 +211,7 @@ changeQueryArguments() {
 ### GraphQL without Pagination
 By default, the Pagination is enabled and will produce a GraphQL query which includes page related information but you could also use the GraphQL Service without Pagination if you wish by disabling the flag `enablePagination: false` in the Grid Options. However please note that the GraphQL Query will be totally different since it won't include any page related information. 
 
-##### Code Example
+#### Code Example
 ```ts
 this.gridOptions = {
   enablePagination: false,
@@ -221,14 +222,14 @@ this.gridOptions = {
 };
 ```
 
-##### Query Change Example
+#### Query Change Example
 If we take for example a GrahQL Query that includes Pagination versus without Pagination, you will see a much simpler query string. Also, note that the filtering and sorting won't be affected, they will remain as query input.
 
-###### with Pagination
+##### with Pagination
 1. `query{ users(first:20, offset:40){ totalCount, nodes{ id, field1, field2 }}}`
 2. `query{ users(first:20, offset:40, filterBy: [{ field: field1, value: 'test', operator: StartsWith }]){ totalCount, nodes{ id, field1, field2 }}}`
 
-###### without Pagination
+##### without Pagination
 1. `query{ users{ id, field1, field2 }}`
 2. `query{ users(filterBy: [{ field: field1, value: 'test', operator: StartsWith }]){ id, field1, field2 }}`
 
