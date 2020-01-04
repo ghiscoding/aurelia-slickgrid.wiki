@@ -5,7 +5,7 @@ The implementation of a GraphQL Service requires a certain structure to follow f
 ### Implementation
 For the implementation in your code, refer to the [GraphQL Service](/ghiscoding/aurelia-slickgrid/wiki/GraphQL) section.
 
-### Without Cursor
+### Without Cursor (recommended)
 Pagination without cursor, this is the simplest implementation and is what we use on our side. The query can have any of the 3 arguments:
 - `first`: integer representing how many rows of data to get from the start of dataset
 - `last`: integer representing how many rows of data to get from the end of dataset
