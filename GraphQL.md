@@ -2,6 +2,7 @@
 - [Extra Query Arguments](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#extra-query-arguments)
 - [Changing/Updating Options Dynamically](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#changingupdating-options-dynamically)
 - [GraphQL without Pagination](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#graphql-without-pagination)
+- [GraphQL Server Definitions](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#graphql-server-definitions)
 
 #### Description
 GraphQL Backend Service (for Pagination purposes) to get data from a backend server with the help of GraphQL.
@@ -233,7 +234,7 @@ If we take for example a GrahQL Query that includes Pagination versus without Pa
 1. `query{ users{ id, field1, field2 }}`
 2. `query{ users(filterBy: [{ field: field1, value: 'test', operator: StartsWith }]){ id, field1, field2 }}`
 
-## GraphQL Server Definition
+## GraphQL Server Definitions
 For the implementation of all 3 actions (filtering, sorting, pagination) with your GraphQL Server, please refer to the sections below to configure your GraphQL Schema accordingly.
 - [Pagination](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Pagination)
 - [Sorting](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Sorting)
