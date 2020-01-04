@@ -176,7 +176,7 @@ export class Example {
     this.aureliaGrid = aureliaGrid;
   }
 
-  ngOnInit(): void {
+  activate(): void {
     this.columnDefinitions = [
       // ...
     ];
@@ -203,6 +203,31 @@ changeQueryArguments() {
   this.aureliaGrid.pluginService.refreshBackendDataset();
 }
 ```
+
+### without Pagination
+By default, the Pagination is enabled and will produce a GraphQL query which includes page related information but you could also use the GraphQL Service without Pagination if you wish by disabling the flag `enablePagination: false` in the Grid Options. However please note that the GraphQL Query will be totally different since it won't include any page related information. 
+
+##### Code Example
+```ts
+this.gridOptions = {
+  enablePagination: false,
+  backendServiceApi: {
+    service: this.graphqlService,
+    // ...
+  }
+};
+```
+
+##### Query Change Example
+If we take for example a GrahQL Query that includes Pagination versus without Pagination, you will see a much simpler query string. Also, note that the filtering and sorting won't be affected, they will remain as query input.
+
+###### with Pagination
+1. `query{ users(first:20, offset:40){ totalCount, nodes{ id, field1, field2 }}}`
+2. `query{ users(first:20, offset:40, filterBy: [{ field: field1, value: 'test', operator: StartsWith }]){ totalCount, nodes{ id, field1, field2 }}}`
+
+###### without Pagination
+1. `query{ users{ id, field1, field2 }}`
+2. `query{ users(filterBy: [{ field: field1, value: 'test', operator: StartsWith }]){ id, field1, field2 }}`
 
 ## GraphQL Server Definition
 For the implementation of all 3 actions (filtering, sorting, pagination) with your GraphQL Server, please refer to the sections below to configure your GraphQL Schema accordingly.
