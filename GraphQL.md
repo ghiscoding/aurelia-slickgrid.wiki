@@ -1,4 +1,5 @@
-##### updated doc to `2.x` version
+###### index
+- [Extra Query Arguments](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#extra-query-arguments)
 
 GraphQL Backend Service (for Pagination purposes) to get data from a backend server with the help of GraphQL.
 
