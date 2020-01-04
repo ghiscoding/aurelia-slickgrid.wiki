@@ -1,16 +1,18 @@
 ###### index
 - [Extra Query Arguments](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#extra-query-arguments)
+- [Changing/Updating Options Dynamically](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#changingupdating-options-dynamically)
 
+#### Description
 GraphQL Backend Service (for Pagination purposes) to get data from a backend server with the help of GraphQL.
+
+### Demo
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example6.ts)
 
 ### Note
 Use it when you need to support **Pagination** (that is when your dataset is rather large, more than 5k rows) with a GraphQL endpoint. If your dataset is small (less than 5k rows), then go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) with the "dataset.bind" property. SlickGrid can easily handle million of rows using a DataView object, but personally when the dataset is known to be large, I usually use a backend service (OData or GraphQL) and when it's small I go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid).
 
 ## Implementation
 To connect a backend service into `Aurelia-Slickgrid`, you simply need to modify your `gridOptions` and add a declaration of `backendServiceApi`. See below for the signature and an example further down below.
-
-### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example6.ts)
 
 ### TypeScript Signature
 ```javascript
