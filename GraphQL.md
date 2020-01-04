@@ -3,6 +3,9 @@
 - [Changing/Updating Options Dynamically](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#changingupdating-options-dynamically)
 - [GraphQL without Pagination](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#graphql-without-pagination)
 - [GraphQL Server Definitions](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#graphql-server-definitions)
+  - [Pagination](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Pagination)
+  - [Sorting](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Sorting)
+  - [Filtering](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Filtering)
 
 #### Description
 GraphQL Backend Service (for Pagination purposes) to get data from a backend server with the help of GraphQL.
