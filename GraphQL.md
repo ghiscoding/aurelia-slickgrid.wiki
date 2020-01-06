@@ -43,6 +43,45 @@ backendServiceApi: {
 ```
 As you can see, you mainly need to define which service to use (GridODataService or GraphQLService) and finally add the `process` and `postProcess` callback, while all the rest are totally optional. 
 
+### Typescript GraphQL Service Options 
+You can also pass certain options to the `backendServiceApi` through the `options` property. The list of options is the following
+```typescript
+export interface GraphqlServiceOption extends BackendServiceOption {
+  /**
+   * When using Translation, we probably want to add locale in the query for the filterBy/orderBy to work
+   * ex.: users(first: 10, offset: 0, locale: "en-CA", filterBy: [{field: name, operator: EQ, value:"John"}]) {
+   */
+  addLocaleIntoQuery?: boolean;
+
+  /** Array of column ids that are included in the column definitions */
+  columnIds?: string[];
+
+  /** What is the dataset, this is required for the GraphQL query to be built */
+  datasetName?: string;
+
+  /** Column definitions, you can pass this instead of "columnIds" */
+  columnDefinitions?: Column[];
+
+  /** (NOT FULLY IMPLEMENTED) Is the GraphQL Server using cursors? */
+  isWithCursor?: boolean;
+
+  /** What are the pagination options? ex.: (first, last, offset) */
+  paginationOptions?: GraphqlPaginationOption | GraphqlCursorPaginationOption;
+
+  /** array of Filtering Options, ex.: { field: name, operator: EQ, value: "John" }  */
+  filteringOptions?: GraphqlFilteringOption[];
+
+  /** array of Filtering Options, ex.: { field: name, direction: DESC }  */
+  sortingOptions?: GraphqlSortingOption[];
+
+  /**
+   * Do we want to keep double quotes on field arguments of filterBy/sortBy (field: "name" instead of field: name)
+   * ex.: { field: "name", operator: EQ, value: "John" }
+   */
+  keepArgumentFieldDoubleQuotes?: boolean;
+}
+```
+
 #### Grid Definition & call of `backendServiceApi`
 ##### Notes
 - Pagination is optional and if not defined, it will use what is set in the  [Aurelia-Slickgrid - Global Options](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/app/modules/aurelia-slickgrid/global-grid-options.ts)
@@ -123,7 +162,7 @@ export class Example {
 
 ### Extra Query Arguments
 You can pass extra query arguments to the GraphQL query via the `extraQueryArguments` property defined in the `backendServiceApi.options`. For example let say you have a list of users and your GraphQL query accepts an optional `userId`, you can write it in code this way:
-```javascript
+```ts
 this.gridOptions = {
       backendServiceApi: {
         service: new GraphqlService(),
@@ -151,8 +190,9 @@ this.gridOptions = {
     };
   }
 ```
+
 The GraphQL query built with these options will be
-```javascript
+```ts
 // extraQueryArguments will change the userId with
 {
   users(first: 20, offset: 0, userId: 567) {
@@ -170,7 +210,7 @@ The GraphQL query built with these options will be
 You might want to change certain options dynamically, for example passing new set of values to `extraQueryArguments`. For that you will have to first keep a reference to your `GraphqlService` instance and then you can call the `updateOptions` method.
 
 ##### Code Example
-```javascript
+```ts
 export class Example {
   graphqlService: GraphqlService;
   columnDefinitions: Column[];
