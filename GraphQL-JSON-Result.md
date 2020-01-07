@@ -8,7 +8,7 @@ The `datasetName` is the only dynamic portion of the structure and in our demo w
 export interface GraphqlPaginatedResult {
   data: {
     [datasetName: string]: {
-      /** data resultset of nodes */
+      /** result set of data objects (array of data) */
       nodes: any[];
 
       /** Total count of items in the table (needed for the Pagination to work) */
