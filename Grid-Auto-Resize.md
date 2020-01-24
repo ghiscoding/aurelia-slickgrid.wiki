@@ -102,6 +102,23 @@ export class MyComponent {
 }
 ```
 
+### Resize the Grid with fixed Dimensions
+You can call `resizeGrid()` method at any point in time by passing dimensions as the 2nd argument of that method, that would in terms bypass the auto-resize (if enabled that is). 
+
+##### Component
+```ts
+export class MyComponent {
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
+  togglePauseResizer() {
+    const delay = 0;
+    this.aureliaGrid.resizerService.gridResize(delay, { height: 800: width: 600 });
+  }
+}
+```
+
 ## Troubleshooting
 ### Why is my grid not resizing?
 1. Have you put your grid in a `<div>` container referenced in your `autoResize` grid options?
