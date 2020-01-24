@@ -90,6 +90,7 @@ User can pause the resizer at any time and later resume the auto-resize. This mi
 ##### Component
 ```ts
 export class MyComponent {
+  aureliaGrid: AureliaGridInstance;
   resizerPaused = false;
 
   aureliaGridReady(aureliaGrid: AureliaGridInstance) {
@@ -109,6 +110,8 @@ You can call `resizeGrid()` method at any point in time by passing dimensions as
 ##### Component
 ```ts
 export class MyComponent {
+  aureliaGrid: AureliaGridInstance;
+
   aureliaGridReady(aureliaGrid: AureliaGridInstance) {
     this.aureliaGrid = aureliaGrid;
   }
