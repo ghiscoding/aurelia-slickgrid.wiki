@@ -132,7 +132,7 @@ This feature uses `window.resize` event and if you change the size of your DIV p
 
 ```ts
   aureliaGridReady(aureliaGrid: AureliaGridInstance) {
-    this.aureliaGrid= aureliaGrid;
+    this.aureliaGrid = aureliaGrid;
   }
 
   closeSidebar() {
