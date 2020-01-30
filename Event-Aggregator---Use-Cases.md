@@ -3,7 +3,7 @@ A typical use case is to use the Event Aggregator as a global pub/sub (publish/s
 
 #### Example with Parent/Child communication
 ```ts
-// Child
+// Child (sending user form)
 import { EventAggregator } from 'aurelia-event-aggregator';
 
 @inject(EventAggregator)
@@ -18,7 +18,7 @@ export class HelloChild{
 ```
 
 ```ts
-// Parent
+// Parent (listening to user form)
 import { EventAggregator, Subscription } from 'aurelia-event-aggregator';
 
 @inject(EventAggregator)
