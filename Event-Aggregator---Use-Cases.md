@@ -1,23 +1,18 @@
 ### Use Case #1 (typical)
 A typical use case is to use the Event Aggregator as a global pub/sub (publish/subscribe). A user would typically send (publish) data (which could be any type of data) with a key identifier which is used as a Singleton Service. 
 
-##### Example
+#### Example with Parent/Child communication
 ```ts
 // Child
-import { EventAggregator, Subscription } from 'aurelia-event-aggregator';
+import { EventAggregator } from 'aurelia-event-aggregator';
 
 @inject(EventAggregator)
-export class MyChildExample {
-  subscription: Subscription;
+export class HelloChild{
 
   constructor(private ea: EventAggregator) { }
 
-  dispose() {
-    this.subscription.dispose();
-  }
-
-  save(formData) {
-    this.subscription = this.ea.publish('form:saved', formData);
+  save(user) {
+    this.ea.publish('form:saved', user);
   }
 }
 ```
@@ -27,13 +22,16 @@ export class MyChildExample {
 import { EventAggregator, Subscription } from 'aurelia-event-aggregator';
 
 @inject(EventAggregator)
-export class MyChildExample {
+export class HelloParent {
   subscription: Subscription;
 
-  constructor(private ea: EventAggregator) { }
+  constructor(private ea: EventAggregator) {
+    this.subscription = this.ea.subscribe('form:saved', (user) => alert(`Hello ${user.firstName}`));
+  }
 
-  save(formData) {
-    this.ea.publish('form:saved', formData);
+  dispose() {
+    // don't forget to dispose of the subscription to avoid any side effect
+    this.subscription.dispose();
   }
 }
 ```
