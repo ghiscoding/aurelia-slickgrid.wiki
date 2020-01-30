@@ -131,3 +131,50 @@ export class PaginationService {
   }
 }
 ```
+
+### Use Case #4 (Extending Event Aggregator)
+In some cases, we maybe want to extend the Event Aggregator and add some functionalities. For example, say we want to know the entire list of subscribe events.
+
+#### Example
+##### Extending the Event Aggregator
+```ts
+export class ExtendedEventAggregator extends EventAggregator {
+  subscriberNames: string[] = [];
+
+  getAllSubscribedEventNames(): string {
+    return this.subscriberNames;
+  }
+ 
+  // override the EA parent method with our own implementation and call the parent method when we're done
+  // in our demo we'll simply keep track of the event key identifier pushed into an array
+  subscribe(event: string, callback: (data: any) => void): Disposable {
+    this.subscriberNames.push(event); 
+    return super.subscribe(event, callback);
+  }
+}
+```
+
+##### Use our extended EA
+```ts
+// Parent (listening to user form)
+import { EventAggregator, Subscription } from 'aurelia-event-aggregator';
+import { ExtendedEventAggregator } from './extendedEventAggregator';
+
+@inject(ExtendedEventAggregator)
+export class HelloParent {
+  subscription: Subscription;
+  subEventNames: string;
+
+  constructor(private ea: EventAggregator) {
+    this.subscription = this.ea.subscribe('form:saved', (user) => alert(`Hello ${user.firstName}`));
+  }
+
+  getSubscribedEvents() {
+    this.subEventNames = this.ea.getAllSubscribedEventNames().join(', ');
+  }
+
+  dispose() {
+    this.subscription.dispose();
+  }
+}
+```
