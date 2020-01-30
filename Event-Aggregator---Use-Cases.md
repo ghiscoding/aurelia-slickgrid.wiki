@@ -165,11 +165,12 @@ export class HelloParent {
   subscription: Subscription;
   subEventNames: string;
 
-  constructor(private ea: EventAggregator) {
-    this.subscription = this.ea.subscribe('form:saved', (user) => alert(`Hello ${user.firstName}`));
+  constructor(private extendedEa: ExtendedEventAggregator) {
+    this.subscription = this.extendedEa.subscribe('form:saved', (user) => alert(`Hello ${user.firstName}`));
   }
 
   getSubscribedEvents() {
+    // should return:: "form:saved"
     this.subEventNames = this.ea.getAllSubscribedEventNames().join(', ');
   }
 
