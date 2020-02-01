@@ -4,12 +4,13 @@
 - [Calling Addon Methods Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#calling-addon-methods-dynamically)
 - [Row Detail - Preload View/ViewModel - Loading Spinner](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---preload-view-or-viewmodel-loading-spinner)
 - [Row Detail - ViewModel](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---viewmodel)
+- [Access Parent Component (grid) from the Child Component (row detail)](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#access-parent-component-grid-from-the-child-component-row-detail)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example19) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example19.ts)
 
 ### Description
-A Row Detail allows you to open a detail panel which can contain extra and/or more detailed information about about a row. For example, we have a user list but we want to display detailed information about this user (his full address, account info, last purchasers, ...) but we don't want to display this in the user grid (for performance and real estate reasons), so a Row Detail is perfect for this.
+A Row Detail allows you to open a detail panel which can contain extra and/or more detailed information about a row. For example, we have a user list but we want to display detailed information about this user (his full address, account info, last purchasers, ...) but we don't want to display this in the user grid (for performance and real estate reasons), so a Row Detail is perfect for this.
 
 ## Usage
 
@@ -77,6 +78,9 @@ export class GridExample {
 
         // ViewModel Template to load when row detail data is ready
         viewModel: PLATFORM.moduleName('examples/detail-view'),
+
+        // Optionally pass your Parent Component reference to your Child Component (row detail component)
+        parent: this
       }
     };
   }
@@ -224,6 +228,104 @@ export class DetailViewCustomElement {
     } else {
       alert('No one is assigned to this task.');
     }
+  }
+}
+```
+
+### Access Parent Component (grid) from the Child Component (row detail)
+The Row Detail provides you access to the following references (SlickGrid, DataView, Parent Component and the Addon (3rd party plugin)), however please note that all of these references are available from the start **except** the Parent Component instance, for that one you need to reference it inside your Row Detail Grid Options like so:
+
+```ts
+// Parent Component (grid)
+this.gridOptions = {
+  enableRowDetailView: true,
+  rowDetailView: {
+    // ...
+    // ViewModel Template to load when row detail data is ready
+    viewModel: PLATFORM.moduleName('examples/slickgrid/example19-detail-view'),
+
+    // Optionally pass your Parent Component reference to your Child Component (row detail component)
+    parent: this  // <-- THIS REFERENCE
+  }
+
+  // a Parent Method that we want to access
+  showFlashMessage(message: string, alertType = 'info') {
+    this.message = message;
+    this.flashAlertType = alertType;
+  }
+}
+```
+
+Then in our Child Component, we can do some action on the Grid, the DataView or even call a method form the Parent Component (the `showFlashMessage` in our demo), with that in mind, here is the code of the Child Component
+
+##### View
+```html
+<div class="container-fluid">
+  <h3>${model.title}</h3>
+
+    <-- delete a row using the DataView & SlickGrid objects -->
+    <button class="btn btn-primary btn-danger btn-sm" click.delegate="deleteRow(model)" data-test="delete-btn">
+      Delete Row
+    </button>
+
+    <!-- calling a Parent Component method -->
+    <button class="btn btn-default btn-sm" click.delegate="callParentMethod(model)" data-test="parent-btn">
+      Call Parent Method
+    </button>
+</div>
+```
+
+##### Component
+```ts
+import { Component } from '@angular/core';
+import { GridRowDetailComponent } from './grid-rowdetail.component';
+
+export class DetailViewCustomElement{
+  model: {
+    duration: Date;
+    percentComplete: number;
+    reporter: string;
+    start: Date;
+    finish: Date;
+    effortDriven: boolean;
+    assignee: string;
+    title: string;
+  };
+
+  // you also have access to the following objects (it must match the exact property names shown below)
+  addon: any; // row detail addon instance
+  grid: any;
+  dataView: any;
+
+  // you can also optionally use the Parent Component reference
+  // NOTE that you MUST provide it through the "parent" property in your "rowDetail" grid options
+  parent: GridRowDetail;
+
+  constructor() { }
+
+  alertAssignee(name: string) {
+    if (typeof name === 'string') {
+      alert(`Assignee on this task is: ${name.toUpperCase()}`);
+    } else {
+      alert('No one is assigned to this task.');
+    }
+  }
+
+  deleteRow(model) {
+    if (confirm(`Are you sure that you want to delete ${model.title}?`)) {
+      // you first need to collapse all rows (via the 3rd party addon instance)
+      this.addon.collapseAll();
+
+      // then you can delete the item from the dataView
+      this.dataView.deleteItem(model.id);
+
+      // and perhaps display a flash message by calling a method on the Parent Component 
+      this.parent.showFlashMessage(`Deleted row with ${model.title}`, 'danger');
+    }
+  }
+
+  callParentMethod(model) {
+    this.parent.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
   }
 }
 ```
