@@ -69,6 +69,22 @@ export class GridExample {
 }
 ```
 
+#### Available Internal Dispatched Events
+
+| Dispatched Events             | Event Aggregator (deprecated) |
+|-------------------------------|-------------------------------|
+| asg-on-before-export-to-excel | excelExportService:onBeforeExportToExcel |
+| asg-on-after-export-to-excel | excelExportService:onAfterExportToExcel |
+| asg-on-before-export-to-file | exportService:onBeforeExportToFile |
+| asg-on-after-export-to-file | exportService:onAfterExportToFile |
+| asg-on-grid-state-changed | gridStateService:changed |
+| asg-on-item-added | gridService:onItemAdded |
+| asg-on-item-deleted | gridService:onItemDeleted |
+| asg-on-item-updated | gridService:onItemUpdated |
+| asg-on-item-upserted | gridService:onItemUpserted |
+| asg-on-before-resize | resizerService:onBeforeResize |
+| asg-on-after-resize | resizerService:onAfterResize |
+
 ### 2. Example with Bindable Grid/Dataview
 ##### View
 Bind `dataview.bind` and `grid.bind`
