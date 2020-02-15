@@ -524,8 +524,7 @@ Couple of small options were added to suit Aurelia-SlickGrid needs, which is why
    - `adjustHeightPadding` (defaults to 10, to use when `autoAdjustDropHeight` is enabled), when using `autoAdjustDropHeight` we might want to add a bottom (or top) padding instead of taking the entire available space
    - `maxHeight` (defaults to 275, to use when `autoAdjustDropHeight` is enabled)
 - useSelectOptionLabel` to show different selected label text (on the input select element itself)
-   - `useSelectOptionLabelToHtml` is also available if you wish to render label text as HTML
-   - for these to work, you have define the `optionLabel` in Custom Structure
+   - `useSelectOptionLabelToHtml` is also available if you wish to render label text as HTML for these to work, you have define the `optionLabel` in the `customStructure`
 
 ##### Code
 ```javascript
