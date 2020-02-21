@@ -3,6 +3,7 @@
 #### index
 * [Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
    * [Custom Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-inline-editor)
+   * [Custom Editor from an Aurelia Custom Element](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-editor-with-aurelia-custom-element)
 * [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
 * [onClick Action Editor (icon click)](/ghiscoding/aurelia-slickgrid/wiki/Editors#onclick-action-editor-icon-click)
 * [AutoComplete Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#autocomplete-editor)
