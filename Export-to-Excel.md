@@ -1,6 +1,7 @@
 #### index
 - [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-options)
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#column-definition-and-options)
+- [Custom Column Width](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#custom-column-width)
 - [Provide Custom Header Title](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#provide-a-custom-header-title)
 - [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#export-from-a-button-click-event)
 - [Show Loading Process Spinner](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#show-loading-process-spinner)
