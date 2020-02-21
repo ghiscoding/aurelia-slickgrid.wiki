@@ -1,5 +1,5 @@
 #### index
-- [Filter Complex Object](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filter-complex-object)
+- [Filter Complex Object](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#how-to-filter-complex-objects)
 - [Update Filters Dynamically](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 - [Custom Filter with Aurelia Custom Elements](/ghiscoding/aurelia-slickgrid/wiki/Custom-Filter#custom-filter-with-aurelia-custom-element)
 
