@@ -23,7 +23,12 @@
 **Note:** For the Float Editor, you can provide decimal places with `params: { decimalPlaces: 2 }` to your column definition else it will be 0 decimal places by default.
 
 ### Demo
+##### with plain javascript/jQuery
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example3.ts)
+
+##### with Aurelia Custom Components
+[Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example26.ts)
+
 
 ### How to use Inline Editors
 Simply call the editor in your column definition with the `Editors` you want, as for example (`editor: { model: Editors.text }`). Here is an example with a full column definition:
