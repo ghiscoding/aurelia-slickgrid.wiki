@@ -92,6 +92,42 @@ this.gridOptions = {
 ```
 What we can see from the example, is that it will use all Formatters (when exist) on this grid, except for the last column "Completed" since that column has explicitly defined `exportWithFormatter: false`
 
+### Custom Column Width
+You can define a custom Excel column width (the width Excel's own width which is not in pixel). You can define a custom width per column (in your column definitions) and/or for the entire grid (in your grid options). 
+
+#### Per Column
+You could set a custom width per column
+```ts
+this.columnDefinitions = [
+  { id: 'firstName', name: 'FirstName', exportColumnWidth: 10, },
+  // ...
+];
+```
+
+#### For the entire Grid
+You could also set a custom width for the entire grid export via the `excelExportOptions`
+```ts
+this.gridOptions = {
+  // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+  excelExportOptions: {
+    customColumnWidth: 15,
+  }
+};
+```
+
+### Styling Header Titles
+By default the header titles (first row) will be styled as Bold text, however you can choose to style them differently with custom styles as shown below. To find out what styling you can use, you can take a look [Web Archive - Excel Builder](http://web.archive.org/web/20160907052007/http://excelbuilderjs.com/cookbook/fontsAndColors.html) website.
+
+```ts
+this.gridOptions = {
+  // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+  excelExportOptions: {
+    // you can customize how the header titles will be styled (defaults to Bold)
+    columnHeaderStyle: { font: { bold: true, italic: true } }
+  }
+};
+```
+
 ### Provide a Custom Header Title 
 You can optionally add a custom header title, you can see the UI Sample below, (that will be shown on first row of the Excel file) through the `customExcelHeader` callback method. We use the library `Excel-Builder` to create the export, however note that this library is no longer supported (but still the best) and the documentation site no longer exist but you can find all info on [Web Archive - Excel Builder](http://web.archive.org/web/20160907052007/http://excelbuilderjs.com/cookbook/fontsAndColors.html)
 
