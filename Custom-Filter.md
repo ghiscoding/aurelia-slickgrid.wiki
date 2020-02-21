@@ -98,7 +98,7 @@ By default, the library uses the [inputFilter](https://github.com/ghiscoding/aur
 ```typescript
   aurelia.use.feature(PLATFORM.moduleName('aurelia-slickgrid/index'), config => {
     // change any of the default global options
-    config.options.defaultFilter = CustomInputEditor // or you can use another library Filter
+    config.options.defaultFilter = CustomInputFilter // or you can use another library Filter
 });
 ```
 
@@ -166,3 +166,13 @@ this.columnDef.filter.collection.forEach((option: SelectOption) => {
   options += `<option value="${option[valueName]}">${textLabel}</option>`;
 });
 ```
+
+## Custom Filter with Aurelia Custom Element
+I added a new [Example 26](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example26) which have both Custom Editors & Filters which uses Aurelia Custom Elements. The 2nd column "Assignee" is the column that uses both (it's a simple select dropdown created as an Aurelia Custom Elements [here](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/filter-select.ts)) and you need to create a Custom Filter like [here](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-aureliaViewModelFilter.ts) and use that Custom Filter in your column definition like [here](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example26.ts#L110).
+
+Personally I don't find this very straightforward and I don't recommend using Aurelia Custom Elements for Editors/Filters as it adds a lot of boilerplate (compare to 1 step with a jQuery Custom Filter) but if you really wish to go that route, it's now possible following the steps shown below. 
+
+The steps to use an Aurelia Custom Element as a Custom Filter are the following:
+1. Create a Custom Filter that will handle the creation or compilation of the Aurelia Custom Element into a SlickGrid Filter. For that you can take a look at this [Custom Filter](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-aureliaViewModelFilter.ts)
+2. Define your Aurelia Custom Element, for example take a look at this simple [Select Custom Element](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/filter-select.ts)
+3. Use the Custom Filter inside your Column Definitions, for that you can see previous paragraph [here](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Editors#use-it-in-your-column-definition)
