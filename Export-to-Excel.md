@@ -116,7 +116,7 @@ this.gridOptions = {
 };
 ```
 
-### Styling Header Titles
+### Styling the Header Titles
 By default the header titles (first row) will be styled as Bold text, however you can choose to style them differently with custom styles as shown below. To find out what styling you can use, you can take a look [Web Archive - Excel Builder](http://web.archive.org/web/20160907052007/http://excelbuilderjs.com/cookbook/fontsAndColors.html) website.
 
 ```ts
