@@ -1,3 +1,8 @@
+#### index
+- [Filter Complex Object](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filter-complex-object)
+- [Update Filters Dynamically](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
+- [Custom Filter with Aurelia Custom Elements](/ghiscoding/aurelia-slickgrid/wiki/Custom-Filter#custom-filter-with-aurelia-custom-element)
+
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Client Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts) / [Custom InputFilter.ts](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-inputFilter.ts)
 
