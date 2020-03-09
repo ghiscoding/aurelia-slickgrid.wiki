@@ -163,6 +163,7 @@ module.exports = ... {
       'window.$': 'jquery'
     })
 });
+```
 
 ### 5. Install/Setup `I18N` for Localization (optional) 
 #### If you don't want to use any Translate Service and use only 1 Locale then take a look at this [demo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs3-demo-with-locales)
