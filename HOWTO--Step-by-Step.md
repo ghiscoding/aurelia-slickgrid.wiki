@@ -146,6 +146,24 @@ export function configure(aurelia) {
 }
 ```
 
+#### Modify `webpack.config.js`
+When using WebPack, you will also need to add jQuery in the global window object, you can do so by modifying your `webpack.config.js` with the following changes
+
+```js
+const { ProvidePlugin } = require('webpack');
+
+module.exports = ... {
+  // ...
+
+  // add jQuery to the global window object
+  new ProvidePlugin({
+      '$': 'jquery',
+      'jQuery': 'jquery',
+      'window.jQuery': 'jquery',
+      'window.$': 'jquery'
+    })
+});
+
 ### 5. Install/Setup `I18N` for Localization (optional) 
 #### If you don't want to use any Translate Service and use only 1 Locale then take a look at this [demo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs3-demo-with-locales)
 To provide locales other than English (default locale), you have 2 options that you can go with. If you only use English, there is nothing to do (you can still change some of the texts in the grid via option 1.) 
