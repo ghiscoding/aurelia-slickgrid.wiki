@@ -125,7 +125,7 @@ const renderSparklineFormatter: Formatter = (row: number, cell: number, value: a
 export type Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any, grid?: any) => string | FormatterResultObject;
 ```
 
-#### FormatterResultObject
+### FormatterResultObject
 The most common return result of a Formatter is a `string` but you could also use the `FormatterResultObject` which is an object with the following signature
 ```ts
 export interface FormatterResultObject {
@@ -136,7 +136,7 @@ export interface FormatterResultObject {
 }
 ```
 
-#### Example of a Custom Formatter
+### Example of a Custom Formatter with string output
 For example, we will use `Font-Awesome` with a `boolean` as input data, and display a (fire) icon when `True` or a (snowflake) when `False`. This custom formatter is actually display in the [UI sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample) shown below.
 ```ts
 // create a custom Formatter with the Formatter type
@@ -152,7 +152,7 @@ const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: 
   value ? { addClasses: 'fa fa-fire', text: '', tooltip: 'burning fire' } : '<i class="fa fa-snowflake-o" aria-hidden="true"></i>';
 ```
 
-#### More Complex Example
+### More Complex Example
 If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
 
 ## Common Formatter Options
