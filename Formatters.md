@@ -2,8 +2,8 @@
 - [Built-in Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#list-of-provided-formatters)
 - [Extra Params/Arguments](/ghiscoding/aurelia-slickgrid/wiki/Formatters#extra-argumentsparams)
 - [Custom Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#custom-formatter)
-- [PostRenderer Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#postrender-formatter)
 - [Common Formatter Options](/ghiscoding/aurelia-slickgrid/wiki/Formatters#common-formatter-options)
+- [PostRenderer Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#postrender-formatter)
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample)
 
 ### Demo
@@ -127,36 +127,6 @@ const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: 
 ### More Complex Example
 If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
 
-### PostRender Formatter
-SlickGrid also support Post Render Formatter (asynchronously) via the Column property `asyncPostRender` (you will also need to enable in the grid options via `enableAsyncPostRender`). When would you want to use this? It's useful if your formatter is expected to take a while to render, like showing a graph with Sparklines, and you don't want to delay rendering your grid, the Post Render will happen after all the grid is loaded.
-
-To see it in action, from the 6pac samples, click [here](http://6pac.github.io/SlickGrid/examples/example10-async-post-render.html)
-Code example:
-```ts
-const renderSparklineFormatter: Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) => {
-    var vals = [
-      dataContext["n1"],
-      dataContext["n2"],
-      dataContext["n3"],
-      dataContext["n4"],
-      dataContext["n5"]
-    ];
-    $(cellNode).empty().sparkline(vals, {width: "100%"});
-  }
-
- defineGrid() {
-   this.columnDefinitions = [
-      { id: 'title', name: 'Title', field: 'title' },
-      { id: "chart", name: "Chart", sortable: false, width: 60,
-         formatter: waitingFormatter,
-         rerenderOnResize: true,
-         asyncPostRender: renderSparklineFormatter
-      }
-    ];
- }
-```
-
-
 ## Common Formatter Options
 You can set some defined common Formatter Options in your Grid Options through the `formatterOptions` in the Grid Options (locally or globally) as seen below, and/or independently through the column definition `params` (the option names are the same in both locations)
 
@@ -196,6 +166,35 @@ loadGrid() {
     },
   }
 }
+```
+
+### PostRender Formatter
+SlickGrid also support Post Render Formatter (asynchronously) via the Column property `asyncPostRender` (you will also need to enable in the grid options via `enableAsyncPostRender`). When would you want to use this? It's useful if your formatter is expected to take a while to render, like showing a graph with Sparklines, and you don't want to delay rendering your grid, the Post Render will happen after all the grid is loaded.
+
+To see it in action, from the 6pac samples, click [here](http://6pac.github.io/SlickGrid/examples/example10-async-post-render.html)
+Code example:
+```ts
+const renderSparklineFormatter: Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) => {
+    var vals = [
+      dataContext["n1"],
+      dataContext["n2"],
+      dataContext["n3"],
+      dataContext["n4"],
+      dataContext["n5"]
+    ];
+    $(cellNode).empty().sparkline(vals, {width: "100%"});
+  }
+
+ defineGrid() {
+   this.columnDefinitions = [
+      { id: 'title', name: 'Title', field: 'title' },
+      { id: "chart", name: "Chart", sortable: false, width: 60,
+         formatter: waitingFormatter,
+         rerenderOnResize: true,
+         asyncPostRender: renderSparklineFormatter
+      }
+    ];
+ }
 ```
 
 ## UI Sample
