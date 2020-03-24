@@ -2,6 +2,7 @@
 - [Built-in Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#list-of-provided-formatters)
 - [Extra Params/Arguments](/ghiscoding/aurelia-slickgrid/wiki/Formatters#extra-argumentsparams)
 - [Custom Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#custom-formatter)
+- [PostRenderer Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#postrender-formatter)
 - [Common Formatter Options](/ghiscoding/aurelia-slickgrid/wiki/Formatters#common-formatter-options)
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample)
 
