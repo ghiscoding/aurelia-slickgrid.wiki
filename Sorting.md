@@ -1,6 +1,7 @@
 #### Index
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/Sorting#usage)
 - [Sorting Complex Objects](/ghiscoding/aurelia-slickgrid/wiki/Sorting#how-to-sort-complex-objects)
+- [Custom Sort Comparer](/ghiscoding/aurelia-slickgrid/wiki/Sorting#custom-sort-comparer)
 - [Update Sorting Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Sorting#update-sorting-dynamically)
 
 ### Demo
@@ -57,6 +58,16 @@ this.columnDefinitions = [
     id: 'zip', name: 'ZIP', field: 'buyer.address.zip', sortable: true
    // id: 'street',  ...
 ];
+```
+
+### Custom Sort Comparer
+If the builtin sort comparer methods are not sufficient for your use case, you could add your own custom Sort Comparer in your Column Definitions as shown below. Note that we are only showing a simple numeric sort, just adjust it to your needs.
+```ts
+this.columnDefinitions = [{ 
+  id: 'myField', name: 'My Field',
+  sorter: (a, b) => a > b ? 1 : -1,
+  formatter: myCustomFormatter
+}];
 ```
 
 ### Update Sorting Dynamically
