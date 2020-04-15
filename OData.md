@@ -115,6 +115,27 @@ export class Example {
   }
 ```
 
+### OData v4
+By default the OData version is set to 2 because it was implemented with that version. If you wish to use version 4, then just change the `version: 4` 
+
+```ts
+this.gridOptions = {      
+  backendServiceApi: {
+    service: new GridOdataService(),
+      options: {
+        enableCount: true, // add the count in the OData query, which will return a property named "odata.count" (v2) or "@odata.count" (v4)
+        version: 4        // defaults to 2, the query string is slightly different between OData 2 and 4
+      },
+      process: (query) => this.getCustomerApiCall(query),
+      postProcess: (response) => {
+        this.metrics = response.metrics;
+        this.displaySpinner(false);
+        this.getCustomerCallback(response);
+      }
+  } as OdataServiceApi
+};
+```
+
 ### UI Sample of the OData demo
 
 ![Slickgrid Server Side](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/pagination.png)
