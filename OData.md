@@ -1,6 +1,7 @@
-###### index
+##### index
 - [TypeScript signature](/ghiscoding/aurelia-slickgrid/wiki/OData#typescript-signature)
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/OData#grid-definition--call-of-backendserviceapi)
+- [OData v4](/ghiscoding/aurelia-slickgrid/wiki/OData#odata-v4)
 
 #### Description
 OData Backend Service (for Pagination purposes) to get data from a backend server with the help of OData.
