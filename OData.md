@@ -1,4 +1,4 @@
-##### updated doc to `2.x` version
+- [TypeScript signature](/ghiscoding/aurelia-slickgrid/wiki/OData#typescript-signature)
 
 OData Backend Service (for Pagination purposes) to get data from a backend server with the help of OData.
 
