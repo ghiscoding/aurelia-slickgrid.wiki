@@ -7,9 +7,12 @@
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#ui-sample)
 
 ### Description
-You can Export to File in multiple formats, the following format are currently supported
-- Export to CSV format
-- Export to Text file with a delimiter of your choice (Tab delimited is a good one to use)
+You can Export to File in 2 formats (csv/txt), the following formats are currently supported
+- Export to CSV format (`.csv`)
+- Export to Text file (`.txt`) with a delimiter of your choice (Tab delimited is a good one to use)
+
+#### Note
+Export to CSV was the default prior to version `2.12.0`, the new default is [Export to Excel](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel). All options are still available, you just need to enable the proper flags that are described below.
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
