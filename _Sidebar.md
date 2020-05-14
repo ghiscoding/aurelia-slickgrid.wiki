@@ -38,7 +38,7 @@
     * [Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu)
     * [Excel Copy Buffer](/ghiscoding/aurelia-slickgrid/wiki/Excel-Copy-Buffer-Plugin)
     * [Export to Excel](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel)
-    * [Export to File CSV/Tab-Delimited](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File)
+    * [Export to File (CSV/Txt)](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File)
     * [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu)
     * [Grid State & Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset)
     * [Grouping & Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators)
