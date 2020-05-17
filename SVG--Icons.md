@@ -1,3 +1,7 @@
+#### index
+- [Using built-in Themes](/ghiscoding/aurelia-slickgrid/wiki/SVG-Icons#using-built-in-themes)
+- [Using SVG with SASS](/ghiscoding/aurelia-slickgrid/wiki/SVG-Icons#using-custom-svgs-with-sass)
+
 ### Description
 Aurelia-Slickgrid was built with a Font set, mainly Font-Awesome 4, and if you use SASS it was easy enough to replace Font-Awesome to any other Font based set. The question is how do we use SVG instead of a Font? Most frameworks are switching to SVGs instead of Fonts (for smaller size and also efficiency). Aurelia-Slickgrid now has 2/3 Styling Themes that support SVGs which are Material Design & Salesforce Themes. These 2 new Themes use a subset of [Material Design Icons](https://materialdesignicons.com/) SVGs (even a portion of the Salesforce theme). 
 
@@ -22,7 +26,7 @@ The Material & Salesforce Themes are now using SVGs for the icons used by the gr
 ```
 
 ### Using Custom SVGs with SASS
-You could use Custom SVGs and create your own Theme and/or a different set of SVG Icons, each of the icons used in Aurelia-Slickgrid have an associated SASS variables which allow you to override any one of them. All grid of the icons are loaded with the `content` property of the `:before` pseudo (for example, see this [line](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/slick-bootstrap.scss#L357)) and the difference between Font and SVG is simple, if you want to use a Font then you use the Font unicode but if you want an SVG then you use a `url` with `svg+xml` as shown below. 
+You could use Custom SVGs and create your own Theme and/or a different set of SVG Icons, each of the icons used in Aurelia-Slickgrid has an associated SASS variables which allow you to override any one of them. All grid of the icons are loaded with the `content` property of the `:before` pseudo (for example, see this [line](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/slick-bootstrap.scss#L357)) and the difference between Font and SVG is simple, if you want to use a Font then you use the Font Unicode but if you want an SVG then you use a `url` with `svg+xml` as shown below. 
 
 ##### with Font
 ```scss
