@@ -5,6 +5,7 @@
 * Installation
     * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
     * [NPM Package](/ghiscoding/aurelia-slickgrid/wiki/Download-and-Install-it)
+* Styling
     * [CSS / SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling)
        * [Display Column Header in 3+ Rows](/ghiscoding/aurelia-slickgrid/wiki/Multiple-Column-Header-Rows-(3--rows))
     * [Exclude 3rd party libs](/ghiscoding/aurelia-slickgrid/wiki/Exclude-3rd-Party-libs)
