@@ -15,11 +15,11 @@ If you use SASS, you will find out that it's super easy to use either (Font) or 
 The Material & Salesforce Themes are now using SVGs for the icons used by the grid. Each built-in Themes have CSS and SASS files associated with each theme. To take benefit of this, just import whichever CSS/SASS file associated to the Theme you wish to use.
 
 ##### with CSS
-```css
+```scss
 /* style.css */
 @import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css';
 
-// or other Themes
+/* or other Themes */
 // @import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-material.css'
 // @import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-salesforce.css'
 ```
