@@ -8,6 +8,7 @@
 * Styling
     * [CSS / SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling)
        * [Display Column Header in 3+ Rows](/ghiscoding/aurelia-slickgrid/wiki/Multiple-Column-Header-Rows-(3--rows))
+    * [SVG Icons](https://github.com/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons)
     * [Exclude 3rd party libs](/ghiscoding/aurelia-slickgrid/wiki/Exclude-3rd-Party-libs)
 * Interfaces/Models
     * [Column](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/column.interface.ts)
