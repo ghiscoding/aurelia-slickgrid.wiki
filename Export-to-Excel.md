@@ -9,7 +9,7 @@
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#ui-sample)
 
 ### Description
-You can Export to Excel, it will create an Excel file with the `.xlsx` default extension (you can also change it to be `.xls`). If you wish to export to CSV or other delimiter like Tab Delimited, you can refer to the other [Wiki - Export to File](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Export-to-File).
+You can Export to Excel, it will create an Excel file with the `.xlsx` default extension (you can also change it to be `.xls`). If you wish to export to CSV or other delimiter like Tab Delimited, you can refer to the other [Wiki - Export to File](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File).
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
