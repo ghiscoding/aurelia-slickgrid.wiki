@@ -12,7 +12,7 @@ You can Export to File in 2 formats (csv/txt), the following formats are current
 - Export to Text file (`.txt`) with a delimiter of your choice (Tab delimited is a good one to use)
 
 #### Note
-Export to CSV was the default prior to version `2.12.0`, the new default is [Export to Excel](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel). All options are still available, you just need to enable the proper flags that are described below.
+Export to CSV was the default prior to version `2.12.0`, the new default is [Export to Excel](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel). All options are still available, you just need to enable the proper flags that are described below.
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
@@ -163,5 +163,5 @@ export class MyExample() {
 ```
 
 ### UI Sample
-The Export to File handles all characters well, from Latin, to Unicode, to even Unicorn emoji, it all works with all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to other versions apart from that). Here's a demo
+The Export to Excel handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo
 ![export-to-file](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)
