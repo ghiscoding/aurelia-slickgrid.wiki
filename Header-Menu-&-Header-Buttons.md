@@ -17,7 +17,7 @@ Technically, it's enable by default and so you don't have anything to do to enjo
 
 ## Customization
 ### Custom Commands
-The Header Menu also comes, by default, with a list of custom commands
+The Header Menu also comes, by default, with a list of built-in custom commands (all their `positionOrder` are in the reserved range of 40 to 60)
 - Sort Ascending (you can hide it with `hideSortCommands: true`)
 - Sort Descending (you can hide it with `hideSortCommands: true`)
 - Hide Column (you can hide it with `hideColumnHideCommand: true`)
