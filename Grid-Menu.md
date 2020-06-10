@@ -14,7 +14,7 @@ Technically, it's enable by default and so you don't have anything to do to enjo
 The Grid Menu comes, by default, with a `Column Picker`. This brings an easy way to show/hide certain column(s) from the grid. This functionality was copied from the [Column Picker Plugin](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-Controls-&-Plugins#column-picker) and brought over to the Grid Menu.
 
 ### Custom Commands
-The Grid Menu also comes, by default, with a list of custom commands
+The Grid Menu also comes, by default, with a list of built-in custom commands (all their `positionOrder` are in the range of 40-60)
 - Clear all Filters (you can hide it with `hideClearAllFiltersCommand: true`)
 - Clear all Sorting (you can hide it with `hideClearAllSortingCommand: true`)
 - Toggle the Filter Row (you can hide it with `hideToggleFilterCommand: true`)
