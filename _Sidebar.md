@@ -14,6 +14,7 @@
     * [Column](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/column.interface.ts)
     * [Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/gridOption.interface.ts)
 * Column Functionalities
+    * [Cell Menu (Action Menu)](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu)
     * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
     * [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
     * [Sorting](/ghiscoding/aurelia-slickgrid/wiki/Sorting)
@@ -32,6 +33,7 @@
     * [with I18N](/ghiscoding/aurelia-slickgrid/wiki/Localization)
 * Grid Functionalities
     * [Auto-Resize / Resizer Service](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize)
+    * [Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu)
     * [On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
     * [Add/Delete/Update or Highlight item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item)
     * [Dynamically Change Row CSS Classes](/ghiscoding/aurelia-slickgrid/wiki/Dynamically-Add-CSS-Classes-to-Item-Rows)
