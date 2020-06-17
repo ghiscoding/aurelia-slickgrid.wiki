@@ -7,6 +7,7 @@
 - [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#export-from-a-button-click-event)
 - [Show Loading Process Spinner](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#show-loading-process-spinner)
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#ui-sample)
+- [Installation with SystemJS](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel-with-SystemJS)
 
 ### Description
 You can Export to Excel, it will create an Excel file with the `.xlsx` default extension (you can also change it to be `.xls`). If you wish to export to CSV or other delimiter like Tab Delimited, you can refer to the other [Wiki - Export to File](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File).
