@@ -197,5 +197,7 @@ const renderSparklineFormatter: Formatter = (row: number, cell: number, value: a
  }
 ```
 
+A **Better Solution** is to use Custom Formatters **as much as possible** because using an Angular Components with `asyncPostRender` are **SLOW**. They are slow because they require a full cycle, cannot be cached and are rendered **after** (because of it's asynchronous nature) the entire row (while Custom Formatters are rendered at the same time as the row itself because they are synchronous in nature). 
+
 ## UI Sample
 ![Default Slickgrid Example](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/formatters.png)
