@@ -3,7 +3,8 @@
 - [Extra Params/Arguments](/ghiscoding/aurelia-slickgrid/wiki/Formatters#extra-argumentsparams)
 - [Custom Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#custom-formatter)
 - [Common Formatter Options](/ghiscoding/aurelia-slickgrid/wiki/Formatters#common-formatter-options)
-- [PostRenderer Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#postrender-formatter)
+- [Using Aurelia Component with AsyncPostRenderer](/ghiscoding/aurelia-slickgrid/wiki/Formatters#postrender-formatter)
+  - they are **slower** by nature, you should always focus on using Custom Formatters instead
 - [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Formatters#ui-sample)
 
 ### Demo
