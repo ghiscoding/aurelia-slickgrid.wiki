@@ -90,6 +90,29 @@ this.columnDefinitions = [
       },
 ```
 
+## Using Multiple Formatters
+SlickGrid only has 1 `formatter` property but if you want to use more than 1 Formatter then you'll want to use the `Formatters.multiple` and pass every Formatters inside your column definition `params: { formatters: [] }` as shown below.
+
+**Note:** please note that combining multiple Formatters has a the side effect that the `value` output will cascade to the next Formatter. So for example if you use the `complexObject` and `dollar` Formatters, you want to make sure to define them in the correct order in your `formatters: []` array as shown below.
+- what if you want to avoid overwriting the `value` with a Custom Formatter? 
+   - in this case you can have your Formatter return a `FormatterResultObject`, see below.
+
+```ts
+// Data Example:: 
+// data = [{ shipping: { cost: 123.22, address: { zip: 123456 } } }];
+
+this.columnDefinitions = [
+  { 
+    id: 'shippingCost', field: 'shipping.cost', name: 'Shipping Cost',
+    formatter: Formatters.multiple,
+    params: {
+      // list of Formatters (the order is very important)
+      formatters: [Formatters.complexObject, Formatters.dollar],
+    }
+  },
+];
+```
+
 ## Custom Formatter
 You could also create your own custom `Formatter` by simply following the structure shown below.
 
