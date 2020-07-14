@@ -1,6 +1,7 @@
 ### Index
 - [Built-in Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#list-of-provided-formatters)
 - [Extra Params/Arguments](/ghiscoding/aurelia-slickgrid/wiki/Formatters#extra-argumentsparams)
+- [Using Multiple Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters#using-multiple-formatters)
 - [Custom Formatter](/ghiscoding/aurelia-slickgrid/wiki/Formatters#custom-formatter)
 - [Common Formatter Options](/ghiscoding/aurelia-slickgrid/wiki/Formatters#common-formatter-options)
 - [Using Aurelia Component with AsyncPostRenderer](/ghiscoding/aurelia-slickgrid/wiki/Formatters#postrender-formatter)
