@@ -95,7 +95,7 @@ SlickGrid only has 1 `formatter` property but if you want to use more than 1 For
 
 **Note:** please note that combining multiple Formatters has a the side effect that the `value` output will cascade to the next Formatter. So for example if you use the `complexObject` and `dollar` Formatters, you want to make sure to define them in the correct order in your `formatters: []` array as shown below.
 - what if you want to avoid overwriting the `value` with a Custom Formatter? 
-   - in this case you can have your Formatter return a `FormatterResultObject`, see below.
+   - in this case you can have your Formatter return a [FormatterResultObject](/ghiscoding/aurelia-slickgrid/wiki/Formatters#formatterresultobject), see below.
 
 ```ts
 // Data Example:: 
