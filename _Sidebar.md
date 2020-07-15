@@ -53,6 +53,7 @@
     * [Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
 * [SlickGrid & DataView objects](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects)
 * Backend Services
+    * [Custom Backend Service](/ghiscoding/aurelia-slickgrid/wiki/Custom-Backend-Service)
     * [OData](/ghiscoding/aurelia-slickgrid/wiki/OData)
     * [GraphQL](/ghiscoding/aurelia-slickgrid/wiki/GraphQL)
       * [JSON Result Structure](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-JSON-Result)
