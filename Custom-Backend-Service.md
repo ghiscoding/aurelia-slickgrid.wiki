@@ -1,5 +1,5 @@
 ### Intro
-The lib currently supports OData and GraphQL, if you want to use and create a different Backend Service, then follow the steps below.
+The lib currently supports OData and GraphQL with built-in Services, if you want to use and create a different and Custom Backend Service, then follow the steps below.
 
 ### Instructions
 To create your own Custom Backend Service, I suggest you take the code of the [GraphqlService](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/services/graphql.service.ts) and rewrite the internal of each methods. The thing to remember is that you have to implement the `BackendService` as defined in the GraphqlService (`export class GraphqlService implements BackendService`). 
