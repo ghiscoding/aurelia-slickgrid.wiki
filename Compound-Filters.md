@@ -83,8 +83,8 @@ this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
   { id: 'description', name: 'Description', field: 'description', filterable: true },
   { id: 'utcDate', name: 'UTC Date', field: 'utcDate', 
-    type: FieldType.dateUtc,           // format inside the data
-    formatter: Formatters.dateTimeIso, // format to show in the cell on each row    
+    type: FieldType.dateUtc,           // format used in the dataset (input)
+    formatter: Formatters.dateTimeIso, // format to show in the cell on each row (formatter)
     outputType: FieldType.dateTimeIso, // format to show in the date picker
     filterable: true, filter: { model: Filters.compoundDate } 
   }
