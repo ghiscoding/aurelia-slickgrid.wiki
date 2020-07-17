@@ -75,18 +75,18 @@ this.gridOptions = {
 What if your date input (from your dataset) has a different output on the screen (UI)?
 In that case, you will most probably have a Formatter and type representing the input type, we also provided an `outputType` that can be used to deal with that case.
 
-For example, we an input date in UTC format and we want to display a Date ISO format to the screen (UI) and the date picker.
+For example, if we have an input date in UTC format and we want to display a Date ISO format to the screen (UI) in the date picker. 
 
-```javascript
+```javascript 
 // define you columns, in this demo Effort Driven will use a Select Filter
-this.columnDefinitions = [
+this.columnDefinitions = [      
   { id: 'title', name: 'Title', field: 'title' },
   { id: 'description', name: 'Description', field: 'description', filterable: true },
-  { id: 'utcDate', name: 'UTC Date', field: 'utcDate',
-    type: FieldType.dateUtc,
-    formatter: Formatters.dateTimeIso,
-    outputType: FieldType.dateTimeIso,
-    filterable: true, filter: { model: Filters.compoundDate }
+  { id: 'utcDate', name: 'UTC Date', field: 'utcDate', 
+    type: FieldType.dateUtc,           // format inside the data
+    formatter: Formatters.dateTimeIso, // format to show in the cell on each row    
+    outputType: FieldType.dateTimeIso, // format to show in the date picker
+    filterable: true, filter: { model: Filters.compoundDate } 
   }
 ];
 
