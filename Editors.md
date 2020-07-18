@@ -2,7 +2,7 @@
 
 #### index
 * [Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
-   * [Editor `outputType` and `saveOutputType`](/aurelia-slickgrid/wiki/Editors#editor-output-type--save-output-type)
+   * [Editor `outputType` and `saveOutputType`](/ghiscoding/aurelia-slickgrid/wiki/Editors#editor-output-type--save-output-type)
    * [Custom Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-inline-editor)
    * [Custom Editor from an Aurelia Custom Element](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-editor-with-aurelia-custom-element)
 * [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
