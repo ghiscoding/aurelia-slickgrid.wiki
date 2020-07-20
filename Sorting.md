@@ -3,6 +3,7 @@
 - [Sorting Complex Objects](/ghiscoding/aurelia-slickgrid/wiki/Sorting#how-to-sort-complex-objects)
 - [Custom Sort Comparer](/ghiscoding/aurelia-slickgrid/wiki/Sorting#custom-sort-comparer)
 - [Update Sorting Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Sorting#update-sorting-dynamically)
+- [Dynamic Query Field](/ghiscoding/aurelia-slickgrid/wiki/Sorting#dynamic-query-field)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
