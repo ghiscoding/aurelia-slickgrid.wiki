@@ -3,6 +3,7 @@
 - [Filtering with Localization](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filtering-with-localization-i18n)
 - [Filter Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#how-to-filter-complex-objects)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
+- [Dynamic Query Field](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#dynamic-query-field)
 
 ### Description
 Input filter is the default filter when enabling filters.
