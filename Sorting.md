@@ -112,3 +112,14 @@ The `updateSorting` method has 2 extra arguments:
   - optional and defaults to true `updateSorting([], true)`
 - 3rd argument is to trigger a backend query (when using a Backend Service like OData/GraphQL), this could be useful when using updateFilters & updateSorting and you wish to only send the backend query once.
   - optional and defaults to true `updateSorting([], true, true)`
+
+### Dynamic Query Field
+What if you a field that you only know which field to query only at run time and depending on the item object (`dataContext`)? 
+We can defined a `queryFieldNameGetterFn` callback that will be executed on each row when Filtering and/or Sorting.
+```ts
+queryFieldNameGetterFn: (dataContext) => {
+  // do your logic and return the field name will be queried
+  // for example let say that we query "profitRatio" when we have a profit else we query "lossRatio"
+  return dataContext.profit > 0 ? 'profitRatio' : 'lossRatio';
+},
+```
