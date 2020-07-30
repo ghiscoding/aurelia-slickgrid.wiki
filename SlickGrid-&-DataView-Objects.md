@@ -34,7 +34,7 @@ Since version `2.x`, we can now access the Slick `Grid` & `DataView` objects dir
       grid-options.bind="gridOptions"
       dataset.bind="dataset"
       asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
-    </aurelia-slickgrid>
+</aurelia-slickgrid>
 ```
 
 ##### Component
