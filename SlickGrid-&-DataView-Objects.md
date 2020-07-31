@@ -1,5 +1,5 @@
 ##### index
-- [Event Aggregator]()
+- [Event Aggregator](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects#event-aggregator)
 - [Grid, DataView objects through AureliaGridCreated](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects#grid--dataview-objects-through-aureliagridcreated)
 - [Grid, DataView objects & Services via `instances` bindable](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects#grid--dataview-objects--services-through-instances-bindable)
 
@@ -16,6 +16,8 @@ Aurelia-Slickgrid (starting with version `1.3.x`) have the following Events that
 - `onAfterGridDestroyed`
 
 The ones we want to use for our usage would be `onGridCreated` and `onDataviewCreated`, depending on which object you want to obtain. 
+
+**NOTE:** These Events will probably be deprecated in the next major version, so it's probably better to look at the `AureliaGridCreated` down below.
 
 ### Grid & DataView objects through `AureliaGridCreated`
 Since version `2.x`, we can now access the Slick `Grid` & `DataView` objects directly from the `AureliaGridInstance` through the `asg-on-aurelia-grid-created` Event Dispatch, for example:
