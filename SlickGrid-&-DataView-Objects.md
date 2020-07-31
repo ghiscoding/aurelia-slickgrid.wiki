@@ -1,4 +1,6 @@
-##### updated doc to `2.x` version
+##### index
+- [Grid & DataView objects through AureliaGridCreated]()
+- [Grid & DataView objects & Services through `instances` bindable]()
 
 In some cases you might want a feature that is not yet available in `Aurelia-Slickgrid` but exists in the original `SlickGrid`, what should you do? Fear not, we got you covered. `Aurelia-Slickgrid` exposes the SlickGrid `Grid` and `DataView` objects through Event Aggregators, these objects are created when Aurelia-Slickgrid initialize the grid (with `attached()`). So if you subscribe to the Event Aggregator, you will get the SlickGrid and DataView objects and from there you can call any of the SlickGrid features.
 
