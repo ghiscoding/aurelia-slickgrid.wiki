@@ -76,7 +76,7 @@ export class MyApp {
 }
 ```
 
-### through `instances` bindable
+### Grid & DataView objects & Services through `instances` bindable
 You could also get all the Service instances via the new `instances` bindable property
 ```ts
 <aurelia-slickgrid grid-id="grid19" 
@@ -94,6 +94,13 @@ import { AureliaGridInstance, Column, GridOption } from 'aurelia-slickgrid';
 
 export class MyApp {
   aureliaGrid: AureliaGridInstance;
+
+  exportToExcel() {
+    this.aureliaGrid.excelExportService.exportToExcel({
+      filename: 'Export',
+      format: FileType.xlsx
+    });
+  }
 
   /** Change dynamically `autoEdit` grid options */
   setAutoEdit(isAutoEdit) {
