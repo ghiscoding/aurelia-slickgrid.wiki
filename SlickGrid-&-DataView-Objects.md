@@ -76,6 +76,34 @@ export class MyApp {
 }
 ```
 
+### through `instances` bindable
+You could also get all the Service instances via the new `instances` bindable property
+```ts
+<aurelia-slickgrid grid-id="grid19" 
+    column-definitions.bind="columnDefinitions" 
+    grid-options.bind="gridOptions"
+    dataset.bind="dataset"
+    extensions.bind="extensions"
+    instances.bind="aureliaGrid">
+  </aurelia-slickgrid>
+```
+
+##### Component
+```javascript
+import { AureliaGridInstance, Column, GridOption } from 'aurelia-slickgrid';
+
+export class MyApp {
+  aureliaGrid: AureliaGridInstance;
+
+  /** Change dynamically `autoEdit` grid options */
+  setAutoEdit(isAutoEdit) {
+    this.isAutoEdit = isAutoEdit;
+    this.aureliaGrid.slickGrid.setOptions({ autoEdit: isAutoEdit }); // change the grid option dynamically
+    return true;
+  }
+}
+```
+
 ### SlickGrid Events (original SlickGrid)
 You have access to all original SlickGrid events which you can subscribe, for more info refer to the [Wiki - Grid & DataView Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 
