@@ -1,6 +1,6 @@
 #### index
-- [Using built-in Themes](/ghiscoding/aurelia-slickgrid/wiki/SVG-Icons#using-built-in-themes)
-- [Using SVG with SASS](/ghiscoding/aurelia-slickgrid/wiki/SVG-Icons#using-custom-svgs-with-sass)
+- [Using built-in Themes](/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons#using-built-in-themes)
+- [Using SVG with SASS](/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons#using-custom-svgs-with-sass)
 - [How to change SVG color?](/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons#how-to-change-svg-color)
 
 ### Description
