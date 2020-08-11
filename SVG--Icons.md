@@ -76,6 +76,7 @@ $icon-sort-width:       13px;
 #### This works for both CSS and SASS
 So there's a known caveat with using embedded SVG (which is what this lib does), you can only add color once with the `fill` property and for that I added SASS variables for each icon (for example `$icon-sort-color` for the Sort icon color, or `$icon-color` for all icons) but once you do that it will apply that same color across the document (want it or not).
 
+##### for CSS and SASS
 After lot of research, I found a way to hack it via this SO answer [change any SVGs color via CSS `filter`](https://stackoverflow.com/a/53336754/1212166), for example if we wish to apply a red color on the `mdi-close` icon (for the Draggable Grouping feat), we'll have to do this `filter`
 ```css
 .slick-groupby-remove.mdi-close {
@@ -86,6 +87,7 @@ After lot of research, I found a way to hack it via this SO answer [change any S
 You might be thinking, like I did, but how to get this long `filter` calculation???
 For that you can visit the following blog post and use its [converter](https://dev.to/jsm91/css-filter-generator-to-convert-from-black-to-target-hex-color-188h) that was posted to answer this SO [question](https://stackoverflow.com/q/42966641/1212166)
 
+##### for SASS only
 There is also a SASS Mixin to convert the color using only SASS as posted [here](https://stackoverflow.com/a/62880368/1212166) in the same SO question. That will be part of the lib soon enough and we'll be able to use it this way (much cleaner):
 ```scss
 .slick-groupby-remove.mdi-close {
@@ -93,4 +95,3 @@ There is also a SASS Mixin to convert the color using only SASS as posted [here]
   @include recolor(#ff0000, 0.8);
 }
 ```
-If you're only using only CSS then you'll have to use the [converter](https://dev.to/jsm91/css-filter-generator-to-convert-from-black-to-target-hex-color-188h) that I wrote earlier.
