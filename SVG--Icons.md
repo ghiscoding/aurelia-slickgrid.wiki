@@ -73,7 +73,7 @@ $icon-sort-width:       13px;
 ```
 
 ### How to change SVG color?
-#### This works for both CSS and SASS
+#### The following works for both CSS and SASS
 So there's a known caveat with using embedded SVG (which is what this lib does), you can only add color once with the `fill` property and for that I added SASS variables for each icon (for example `$icon-sort-color` for the Sort icon color, or `$icon-color` for all icons) but once you do that it will apply that same color across the document (want it or not).
 
 ##### for CSS and SASS
