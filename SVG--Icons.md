@@ -5,7 +5,7 @@
 - [How to change SVG color?](/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons#how-to-change-svg-color)
 - [List of included Material SVG Icons](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/material-svg-icons.scss)
   - We only included the most popular icons, about 100 out of the 4000 available [Material Design icons](https://materialdesignicons.com/)
-- [SVG Colors CSS Classes](/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons#svg-colors-css-classes)
+- [SVG Colors CSS Classes](/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons#svg-colors---css-classes)
 
 ### Description
 Aurelia-Slickgrid was built with a Font set, mainly Font-Awesome 4, and if you use SASS it was easy enough to replace Font-Awesome to any other Font based set. The question is how do we use SVG instead of a Font? Most frameworks are switching to SVGs instead of Fonts (for smaller size and also efficiency). Aurelia-Slickgrid now has 2/3 Styling Themes that support SVGs which are Material Design & Salesforce Themes. These 2 new Themes use a subset of [Material Design Icons](https://materialdesignicons.com/) SVGs (even a portion of the Salesforce theme). There are no Font-Awesome 5, I wouldn't mind adding a new Theme for that and if you wish to contribute then please open a new issue.
