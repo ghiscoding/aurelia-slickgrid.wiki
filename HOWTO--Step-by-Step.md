@@ -60,9 +60,9 @@ With `Aurelia-CLI`, some may try to import the packages with `au import [package
   "main": "jszip.min"
 },
 {
-  "name": "excel-builder-webpack",
-  "path": "../node_modules/excel-builder-webpack",
-  "main": "src/excel-builder",
+  "name": "excel-builder-webpacker",
+  "path": "../node_modules/excel-builder-webpacker",
+  "main": "dist/index",
   "deps": [
     "jszip",
     "lodash"
