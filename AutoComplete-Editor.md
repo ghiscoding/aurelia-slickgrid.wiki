@@ -11,7 +11,7 @@
 - [Animated Gif Demo](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#animated-gif-demo)
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example11) | [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example11.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) | [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example3.ts)
 
 ### Introduction
 AutoComplete is a functionality that let the user start typing characters and the autocomplete will try to give suggestions according to the characters entered. The collection can be a fxied JSON files (collection of strings or objects) or can also be an external remote resource to an external API. For a demo of what that could look like, take a look at the [animated gif demo](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#animated-gif-demo) below.
