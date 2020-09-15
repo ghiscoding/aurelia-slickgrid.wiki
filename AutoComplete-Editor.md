@@ -1,14 +1,14 @@
 #### Index
-- [Using fixed `collection` or `collectionAsync`](/aurelia-slickgrid/wiki/AutoComplete-Editor#using-collection-or-collectionasync)
-- [Filter Options (`AutocompleteOption` interface)](/aurelia-slickgrid/wiki/AutoComplete-Editor#filter-options-autocompleteoption-interface)
+- [Using fixed `collection` or `collectionAsync`](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#using-collection-or-collectionasync)
+- [Filter Options (`AutocompleteOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#filter-options-autocompleteoption-interface)
 - [Using Remote API](/aurelia-slickgrid/wiki/AutoComplete-Editor#using-external-remote-api)
   - [Basic Usage](/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-basic)
-  - [Basic Usage with Object Result (**preferred way**)](/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-basic-with-object-result)
-  - [with `renderItem` + custom Layout (`twoRows` or `fourCorners`)](/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-with-renderitem--custom-layout-tworows-or-fourcorners)
-  - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
-  - [Custom Styling - SASS variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/_variables.scss#L141)
-- [Force User Input](/aurelia-slickgrid/wiki/AutoComplete-Editor#autocomplete---force-user-input)
-- [Animated Gif Demo](/aurelia-slickgrid/wiki/AutoComplete-Editor#animated-gif-demo)
+  - [Basic Usage with Object Result (**preferred way**)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-basic-with-object-result)
+  - [with `renderItem` + custom Layout (`twoRows` or `fourCorners`)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-with-renderitem--custom-layout-tworows-or-fourcorners)
+  - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
+  - [Custom Styling - SASS variables](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/_variables.scss#L141)
+- [Force User Input](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#autocomplete---force-user-input)
+- [Animated Gif Demo](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#animated-gif-demo)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example11) | [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example11.ts)
