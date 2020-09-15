@@ -1,14 +1,14 @@
 #### Index
-- [Using fixed `collection` or `collectionAsync`](/ghiscoding/Angular-Slickgrid/wiki/AutoComplete-Editor#using-collection-or-collectionasync)
-- [Filter Options (`AutocompleteOption` interface)](/ghiscoding/Angular-Slickgrid/wiki/AutoComplete-Editor#filter-options-autocompleteoption-interface)
-- [Using Remote API](/ghiscoding/Angular-Slickgrid/wiki/AutoComplete-Editor#using-external-remote-api)
-  - [Basic Usage](/ghiscoding/Angular-Slickgrid/wiki/AutoComplete-Editor#remote-api-basic)
-  - [Basic Usage with Object Result (**preferred way**)](/ghiscoding/Angular-Slickgrid/wiki/AutoComplete-Editor#remote-api-basic-with-object-result)
-  - [with `renderItem` + custom Layout (`twoRows` or `fourCorners`)](/ghiscoding/Angular-Slickgrid/wiki/AutoComplete-Editor#remote-api-with-renderitem--custom-layout-tworows-or-fourcorners)
-  - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](/ghiscoding/Angular-Slickgrid/wiki/AutoComplete-Editor#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
-  - [Custom Styling - SASS variables](/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/styles/_variables.scss#L138)
-- [Force User Input](/ghiscoding/Angular-Slickgrid/wiki/AutoComplete-Editor#autocomplete---force-user-input)
-- [Animated Gif Demo](/ghiscoding/Angular-Slickgrid/wiki/AutoComplete-Editor#animated-gif-demo)
+- [Using fixed `collection` or `collectionAsync`](/aurelia-slickgrid/wiki/AutoComplete-Editor#using-collection-or-collectionasync)
+- [Filter Options (`AutocompleteOption` interface)](/aurelia-slickgrid/wiki/AutoComplete-Editor#filter-options-autocompleteoption-interface)
+- [Using Remote API](/aurelia-slickgrid/wiki/AutoComplete-Editor#using-external-remote-api)
+  - [Basic Usage](/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-basic)
+  - [Basic Usage with Object Result (**preferred way**)](/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-basic-with-object-result)
+  - [with `renderItem` + custom Layout (`twoRows` or `fourCorners`)](/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-with-renderitem--custom-layout-tworows-or-fourcorners)
+  - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
+  - [Custom Styling - SASS variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/_variables.scss#L141)
+- [Force User Input](/aurelia-slickgrid/wiki/AutoComplete-Editor#autocomplete---force-user-input)
+- [Animated Gif Demo](/aurelia-slickgrid/wiki/AutoComplete-Editor#animated-gif-demo)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example11) | [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example11.ts)
@@ -92,7 +92,7 @@ this.columnDefinitions = [
 ```
 
 ### Filter Options (`AutocompleteOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [AutocompleteOption interface](/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/models/autocompleteOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI autocomplete library. 
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [AutocompleteOption interface](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/autocompleteOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI autocomplete library. 
 
 ```ts
 filter: {
