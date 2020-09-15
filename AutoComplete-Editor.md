@@ -1,8 +1,8 @@
 #### Index
 - [Using fixed `collection` or `collectionAsync`](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#using-collection-or-collectionasync)
 - [Filter Options (`AutocompleteOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#filter-options-autocompleteoption-interface)
-- [Using Remote API](/aurelia-slickgrid/wiki/AutoComplete-Editor#using-external-remote-api)
-  - [Basic Usage](/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-basic)
+- [Using Remote API](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#using-external-remote-api)
+  - [Basic Usage](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-basic)
   - [Basic Usage with Object Result (**preferred way**)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-basic-with-object-result)
   - [with `renderItem` + custom Layout (`twoRows` or `fourCorners`)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-with-renderitem--custom-layout-tworows-or-fourcorners)
   - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
