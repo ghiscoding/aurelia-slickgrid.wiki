@@ -423,6 +423,43 @@ import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
 import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
 ```
 
+### Collection Add Blank Entry
+In some cases a blank entry at the beginning of the collection could be useful, the most common example for this is to use the first option as a blank entry to tell our Filter to show everything. So for that we can use the `addBlankEntry` flag in `collectionOptions
+
+```typescript
+this.columnDefinitions = [      
+  { id: 'duration', name: 'Duration', field: 'duration', 
+    filter: {
+      collection: [yourCollection],
+      collectionOptions: {
+        addBlankEntry: true
+      },
+      model: Filters.multipleSelect
+    }
+  }
+];
+```
+
+### Collection Add Custom Entry at the Beginning/End of the Collection
+We can optionally add a custom entry at the beginning of the collection, the most common example for this is to use the first option as a blank entry to tell our Filter to show everything. So for that we can use the `addCustomFirstEntry` or `addCustomLastEntry` flag in `collectionOptions
+
+```typescript
+this.columnDefinitions = [      
+  { id: 'duration', name: 'Duration', field: 'duration', 
+    filter: {
+      collection: [yourCollection],
+      collectionOptions: {
+        addCustomFirstEntry: { value: '', label: '--n/a--' }
+
+        // or at the end 
+        addCustomLastEntry: { value: 'end', label: 'end' }
+      },
+      model: Filters.multipleSelect
+    }
+  }
+];
+```
+
 ### Collection Async Load
 You can also load the collection asynchronously, but for that you will have to use the `collectionAsync` property, which expect a Promise to be passed (it actually accepts 3 types: `HttpClient`, `FetchClient` or regular `Promise`).
 
