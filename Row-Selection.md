@@ -1,5 +1,3 @@
-##### updated doc to `2.x` version
-
 #### index
 - [Single Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#single-row-selection)
 - [Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#multiple-row-selections)
