@@ -29,24 +29,6 @@ With `Aurelia-CLI`, you will need to modify your `aurelia.json` file to add some
 ]
 ```
 
-##### If you use `i18n`, you will also need these
-```javascript
-{
-  "name": "i18next",
-  "path": "../node_modules/i18next/dist/umd",
-  "main": "i18next"
-},
-{
-  "name": "aurelia-i18n",
-  "path": "../node_modules/aurelia-i18n/dist/amd",
-  "main": "aurelia-i18n"
-},
-{
-  "name": "i18next-xhr-backend",
-  "path": "../node_modules/i18next-xhr-backend/dist/umd",
-  "main": "i18nextXHRBackend"
-},
-```
 ### 3. CSS / SASS Styles
 Load the default Bootstrap theme style or scroll down for SASS customization.
 
