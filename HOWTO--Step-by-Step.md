@@ -7,67 +7,26 @@ npm install --save aurelia-slickgrid jquery bootstrap font-awesome
 
 ### 2. For `Aurelia-CLI` with `RequireJS/SystemJS`, modify the `aurelia.json` file
 #### For `WebPack` users, you can skip this step and continue at [step 3](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#3-css--sass-styles).
-With `Aurelia-CLI`, some may try to import the packages with `au import [packageName]` or simply add the following to your `aurelia.json` file. 
+With `Aurelia-CLI`, you will need to modify your `aurelia.json` file to add some of the packages that don't get auto-detected properly.
 
-**Note:** I can assure you that the last 3 are not going to work with `au import`, so you better off copying them from below.
+**Note:** there are other dependencies, before "text", which I remove for brevity. 
 ```json
-"jquery",
-"moment",
-"text-encoding-utf-8",
-{
-  "name": "aurelia-slickgrid",
-  "path": "../node_modules/aurelia-slickgrid/dist/amd",
-  "main": "index",
-  "resources": ["**/*.{css,html}"]
-},
-{
-  "name": "bootstrap",
-  "path": "../node_modules/bootstrap/dist",
-  "main": "js/bootstrap.min",
-  "deps": ["jquery"],
-  "exports": "$",
-  "resources": ["css/bootstrap.css"]
-},
-{
-  "name": "flatpickr",
-  "path": "../node_modules/flatpickr/dist",
-  "main": "flatpickr.min",
-  "resources": ["flatpickr.min.css"]
-},
-{
-  "name": "multiple-select",
-  "path": "../node_modules/aurelia-slickgrid/dist/lib/multiple-select",
-  "main": "multiple-select",
-  "resources": ["multiple-select.css"]
-},
-{
-   "name": "jquery-ui-dist",
-   "path": "../node_modules/jquery-ui-dist",
-   "main": "jquery-ui"
-},
-{
-  "name": "slickgrid",
-  "main": "slick.grid",
-  "path": "../node_modules/slickgrid",
-  "deps": [
-    "jquery",
-    "jquery-ui-dist"
-  ]
-},
-{
-  "name": "jszip",
-  "path": "../node_modules/jszip/dist",
-  "main": "jszip.min"
-},
-{
-  "name": "excel-builder-webpacker",
-  "path": "../node_modules/excel-builder-webpacker",
-  "main": "dist/index",
-  "deps": [
-    "jszip",
-    "lodash"
-  ]
-}
+"dependencies": [
+  "text",
+  {
+    "name": "multiple-select",
+    "path": "../node_modules/aurelia-slickgrid/dist/lib/multiple-select",
+    "main": "multiple-select",
+    "resources": [
+      "multiple-select.css"
+    ]
+  },
+  {
+    "name": "jquery-ui-dist",
+    "path": "../node_modules/jquery-ui-dist",
+    "main": "jquery-ui"
+  }
+]
 ```
 
 ##### If you use `i18n`, you will also need these
