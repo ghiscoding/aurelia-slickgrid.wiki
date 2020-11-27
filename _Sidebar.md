@@ -2,6 +2,7 @@
     
 * [Aurelia-Slickgrid Wiki](/ghiscoding/aurelia-slickgrid/wiki)
     * [Migration from 1.x to 2.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x)
+    * [Migration from 2.x to 3.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x)
 * Installation
     * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
     * [NPM Package](/ghiscoding/aurelia-slickgrid/wiki/Download-and-Install-it)
