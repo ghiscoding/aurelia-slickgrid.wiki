@@ -24,14 +24,14 @@ Some of the Deprecated Code and Feature Changes
 - `Sorters` got renamed to `SortComparers` (often used when using the Grouping feature)
 
 ### Backend Service APIs
-Note that the `BackendServiceApi` is no longer exposed in the `{Angular|Aurelia}GridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it.
+Note that the `BackendServiceApi` is no longer exposed in the `AureliaGridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it.
 
 #### Changes
 - `columnDefinitions` is no longer a valid property of `BackendServiceOption` which means that you cannot use it anymore with OData/GraphQL. This is no longer necessary since the Services can get the columns definition right from the grid object.
 
 ##### OData Service
 ```ts
-import { Column, GridOption } from 'angular-slickgrid'; // or 'aurelia-slickgrid'
+import { Column, GridOption } from 'aurelia-slickgrid';
 import { GridOdataService, OdataServiceApi, OdataOption } from '@slickgrid-universal/odata';
 
 export class MyExample {
@@ -48,7 +48,7 @@ export class MyExample {
 
 ##### GraphQL Service
 ```ts
-import { Column, GridOption } from 'angular-slickgrid'; // or 'aurelia-slickgrid'
+import { Column, GridOption } from 'aurelia-slickgrid';
 import { GraphqlService, GraphqlPaginatedResult, GraphqlServiceApi, } from '@slickgrid-universal/graphql';
 
 export class MyExample {
@@ -67,7 +67,7 @@ export class MyExample {
 You need to use the new `@slickgrid-universal/excel-export` and/or `@slickgrid-universal/file-export` packages and register the service(s) in your grid options as shown below.
 ##### ViewModel
 ```ts
-import { Column, GridOption } from 'angular-slickgrid'; // or 'aurelia-slickgrid'
+import { Column, GridOption } from 'aurelia-slickgrid';
 import { ExcelExportService } from '@slickgrid-universal/excel-export';
 import { FileExportService } from '@slickgrid-universal/file-export';
 
@@ -84,9 +84,9 @@ export class MyExample {
   }
 }
 ```
-Also, note that the `ExcelExportService` is no longer exposed in the `{Angular|Aurelia}GridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it.
+Also, note that the `ExcelExportService` is no longer exposed in the `AureliaGridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it.
 ```ts
-import { Column, GridOption } from 'angular-slickgrid'; // or 'aurelia-slickgrid'
+import { Column, GridOption } from 'aurelia-slickgrid';
 import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
 export class MyExample {
