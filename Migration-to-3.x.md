@@ -64,7 +64,7 @@ export class MyExample {
 ```
 
 ### Export Services
-You need to use the new `@slickgrid-universal/excel-export` and/or `@slickgrid-universal/file-export` packages and register the service(s) in your grid options as shown below.
+You need to use the new `@slickgrid-universal/excel-export` and/or `@slickgrid-universal/file-export` packages and register the service(s) in your grid options as shown below. However note that the grid options (`exportOptions` or `excelExportOptions`) remains the same as before.
 ##### ViewModel
 ```ts
 import { Column, GridOption } from 'aurelia-slickgrid';
