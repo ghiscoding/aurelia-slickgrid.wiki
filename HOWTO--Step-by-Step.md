@@ -1,3 +1,6 @@
+### Easiest Way to Get Started
+The easiest is to simply clone the [Aurelia-Slickgrid-Demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) project and run it from there... or if you really wish to start from scratch then follow the steps below.
+
 ### 1. Install NPM Package
 Install the `Aurelia-Slickgrid`, `Bootstrap 3.x`, `Font-Awesome` and `jQuery 3.x` NPM packages with
 ```bash
@@ -211,4 +214,4 @@ After reading all this HOW TO, what if you have an issue with the grid?
 Please start by searching any related [issues](/ghiscoding/aurelia-slickgrid/issues). If you can't find anything in the issues log and you made sure to also look through the multiple [wiki](/ghiscoding/aurelia-slickgrid/wiki) pages as well, then go ahead and fill in a [new issue](/ghiscoding/aurelia-slickgrid/issues/new) and we'll try to help.
 
 ### Final word
-This project is Open Source and is, for the most part, mainly done in spare time. So please be respectful when creating issues (and fill in the issue template) and I will try to help you out. If you like my work, you can also [buy me a coffee](https://ko-fi.com/N4N679OT) ☕️, some part of the code happens when I'm at StarBucks... Thank you!
+This project is Open Source and is, for the most part, mainly done in spare time. So please be respectful when creating issues (and fill in the issue template) and I will try to help you out. If you like my work, you can also [buy me a coffee](https://ko-fi.com/N4N679OT) ☕️, some part of the code happens when I'm at StarBucks... That is it, thank you and don't forget to :star it if you like the lib 😉 
