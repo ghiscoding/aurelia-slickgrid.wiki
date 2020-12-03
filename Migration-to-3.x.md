@@ -22,24 +22,49 @@ _note: most of the deprecated code should already send you console warnings, so 
 #### Backend Service APIs
 Note that the `BackendServiceApi` is no longer exposed in the `AureliaGridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it or get it via the grid option `this.gridOptions.backendServiceApi.service`
 
-#### Grid Options
+### Editors
+#### LongText Editor
+You could previously add more rows to the textarea via `editor: { model: Editors.longText, params: { textAreaRows }}`, this is replaced by a new `LongTextEditorOption` interface which you can define as an `editorOptions`
+```diff
+this.columnDefinitions = [
+  { 
+    id: 'title', name: 'Title', field: 'title,
+    editor: {
+      model: Editors.longText,
+-        params: {
+-          textAreaRows: 7
+-        },
++        editorOptions: { 
++          cols: 50, // add more cols or rows to the textarea
++          rows: 7,
++          buttonTexts: { // provide different buttons texts
++            cancel: 'Close', 
++            save: 'Done'
++          }
++        } as LongTextEditorOption,
+      }
+    }
+  }
+];
+```
+### Grid Options
 - `columnDefinitions` is no longer a valid property of `BackendServiceOption` which means that you cannot use it anymore with OData/GraphQL. This is no longer necessary since the Services can get the columns definition right from the grid object.
 - Grid Height/Width should now be passed through the Grid Options instead of the View
    - `this.gridOptions = { gridHeight: 500, gridWidth: 600 }` (prior to the change, you were using bindable properties `grid-height="225"` in the View)
 
-#### Header Menu
+### Header Menu
   - rename `hideFilterCommands` to singular `hideFilterCommand` since there can only be 1 filter per column
 
-#### Services
+## Services
 
-##### Grid Service
+### Grid Service
 - `updateItem()` will no longer highlight the row by default (if you want to get this behavior then change the options `highlightRow: true`)
 
-##### OData Service
+#### OData Service
 The `GridOdataService` is now an opt-in Service and is no longer exposed in the `AureliaGridInstance`, you need create a reference while instantiating it or get it via the grid option `this.gridOptions.backendServiceApi.service`
-```ts
-import { Column, GridOption } from 'aurelia-slickgrid';
-import { GridOdataService, OdataServiceApi, OdataOption } from '@slickgrid-universal/odata';
+```diff
+- import { GridOdataService, OdataServiceApi, OdataOption } from 'aurelia-slickgrid';
++ import { GridOdataService, OdataServiceApi, OdataOption } from '@slickgrid-universal/odata';
 
 export class MyExample {
   prepareGrid {
@@ -53,11 +78,11 @@ export class MyExample {
 }
 ```
 
-##### GraphQL Service
+#### GraphQL Service
 The `GraphqlService` is now an opt-in Service and is no longer exposed in the `AureliaGridInstance`, you need create a reference while instantiating it or get it via the grid option `this.gridOptions.backendServiceApi.service`
-```ts
-import { Column, GridOption } from 'aurelia-slickgrid';
-import { GraphqlService, GraphqlPaginatedResult, GraphqlServiceApi, } from '@slickgrid-universal/graphql';
+```diff
+- import { GraphqlService, GraphqlPaginatedResult, GraphqlServiceApi, } from 'aurelia-slickgrid';
++ import { GraphqlService, GraphqlPaginatedResult, GraphqlServiceApi, } from '@slickgrid-universal/graphql';
 
 export class MyExample {
   prepareGrid {
@@ -75,10 +100,10 @@ export class MyExample {
 #### File Export Service
 Export Service was renamed to `FileExportService` (export extensions are `.txt`, `.csv`) and is now an opt-in Service and is no longer exposed in the `AureliaGridInstance`. You need to use the new `@slickgrid-universal/excel-export` and/or `@slickgrid-universal/file-export` packages and register the service(s) in your grid options as shown below. However note that the grid options (`exportOptions` or `excelExportOptions`) remains the same as before.
 ##### ViewModel
-```ts
+```diff
 import { Column, GridOption } from 'aurelia-slickgrid';
-import { ExcelExportService } from '@slickgrid-universal/excel-export';
-import { FileExportService } from '@slickgrid-universal/file-export';
++ import { ExcelExportService } from '@slickgrid-universal/excel-export';
++ import { FileExportService } from '@slickgrid-universal/file-export';
 
 export class MyExample {
   prepareGrid {
@@ -88,7 +113,7 @@ export class MyExample {
       enableExport: true,
       excelExportOptions: { sanitizeDataExport: true },
       exportOptions: { sanitizeDataExport: true },
-      registerExternalServices: [new ExcelExportService(), new FileExportService()],
++      registerExternalServices: [new ExcelExportService(), new FileExportService()],
     }
   }
 }
@@ -96,24 +121,25 @@ export class MyExample {
 
 #### Excel Export Service
 The `ExcelExportService` is also an opt-in Service and is no longer exposed in the `AureliaGridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it.
-```ts
+```diff
 import { Column, GridOption } from 'aurelia-slickgrid';
-import { ExcelExportService } from '@slickgrid-universal/excel-export';
++ import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
 export class MyExample {
-  excelExportService = new ExcelExportService();
++  excelExportService = new ExcelExportService();
 
   prepareGrid {
     this.columnDefinitions = [ /*...*/ ];
     this.gridOptions = {
       enableExcelExport: true,
       excelExportOptions: { sanitizeDataExport: true },
-      registerExternalServices: [this.excelExportService],
++      registerExternalServices: [this.excelExportService],
     }
   }
 
   exportToExcel() {
-    this.excelExportService.exportToExcel({ filename: 'export', format: FileType.xlsx });
+-    this.aureliaGrid.excelExportService.exportToExcel({ filename: 'Export', format: FileType.xlsx });
++    this.excelExportService.exportToExcel({ filename: 'export', format: FileType.xlsx });
   }
 }
 ```
