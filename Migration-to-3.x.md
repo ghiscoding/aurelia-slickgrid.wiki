@@ -11,6 +11,7 @@ _note: most of the deprecated code should already send you console warnings, so 
 - removed `registerPlugins` Grid Option since all useful plugins/controls already exist in the lib.
 - removed `hideColumn(column)` please use `hideColumnById` or `hideColumnByIds` instead
 - removed `hideColumnByIndex(idx)` please use `hideColumnById` or `hideColumnByIds` instead
+- removed `BackendServiceOption` property named `columnDefinitions`, this is no longer a valid property which means that you cannot use it anymore with OData/GraphQL. This is no longer necessary since the Services can get the columns definition directly from the grid object.
 
 ## Changes
 ### Interfaces
@@ -48,9 +49,21 @@ this.columnDefinitions = [
 ];
 ```
 ### Grid Options
-- `columnDefinitions` is no longer a valid property of `BackendServiceOption` which means that you cannot use it anymore with OData/GraphQL. This is no longer necessary since the Services can get the columns definition right from the grid object.
 - Grid Height/Width should now be passed through the Grid Options instead of the View
-   - `this.gridOptions = { gridHeight: 500, gridWidth: 600 }` (prior to the change, you were using bindable properties `grid-height="225"` in the View)
+   - `this.gridOptions = { gridHeight: 500, gridWidth: 600 }`
+```diff
+<aurelia-slickgrid grid-id="grid1" column-definitions.bind="columnDefinitions" grid-options.bind="gridOptions" dataset.bind="dataset"
+-                   grid-height="225"
+-                   grid-width="800">
+</aurelia-slickgrid>
+```
+now moved to the ViewModel
+```diff
+this.gridOptions = {
++   gridHeight: 225,
++   gridWidth: 800
+};
+```
 
 ### Header Menu
   - rename `hideFilterCommands` to singular `hideFilterCommand` since there can only be 1 filter per column
