@@ -49,15 +49,14 @@ this.columnDefinitions = [
 ];
 ```
 ### Grid Options
-- Grid Height/Width should now be passed through the Grid Options instead of the View
-   - `this.gridOptions = { gridHeight: 500, gridWidth: 600 }`
+- Grid Height/Width should now be passed through the Grid Options instead of the View, for example:
 ```diff
 <aurelia-slickgrid grid-id="grid1" column-definitions.bind="columnDefinitions" grid-options.bind="gridOptions" dataset.bind="dataset"
 -                   grid-height="225"
 -                   grid-width="800">
 </aurelia-slickgrid>
 ```
-now moved to the ViewModel
+was moved to the Grid Options in the ViewModel
 ```diff
 this.gridOptions = {
 +   gridHeight: 225,
