@@ -138,7 +138,7 @@ import { Column, GridOption } from 'aurelia-slickgrid';
 + import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
 export class MyExample {
-+  excelExportService = new ExcelExportService();
++  excelExportService = new ExcelExportService(); // create a variable ref when you need to access it later
 
   prepareGrid {
     this.columnDefinitions = [ /*...*/ ];
