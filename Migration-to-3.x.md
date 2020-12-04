@@ -12,6 +12,9 @@ _note: most of the deprecated code should already send you console warnings, so 
 - removed `hideColumn(column)` please use `hideColumnById` or `hideColumnByIds` instead
 - removed `hideColumnByIndex(idx)` please use `hideColumnById` or `hideColumnByIds` instead
 - removed `BackendServiceOption` property named `columnDefinitions`, this is no longer a valid property which means that you cannot use it anymore with OData/GraphQL. This is no longer necessary since the Services can get the columns definition directly from the grid object.
+- remove SASS variables
+   - `$large-editor-textarea-height`
+   - `$large-editor-textarea-width`
 
 ## Changes
 ### Interfaces
