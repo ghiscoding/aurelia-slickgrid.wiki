@@ -1,8 +1,8 @@
 Before you start, make sure that you don't have any console log warnings (most of the deprecated code from `2.x` are already displaying console warnings to advise you of what's being removed). It will be easier to fix console warnings first, then move on to the list of changes below.
 
 ## Biggest Breaking Changes
-1. Export to File & Export to Excel are now decoupled and opt-in, see section below [Export Services](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#backend-service-apis)
-2. Backend Service APIs are now decoupled and opt-in, see section below [Backend Service API](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#backend-service-apis)
+1. Export to File & Export to Excel are now decoupled and opt-in, see section below [Export Services](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#export-services)
+2. Backend Service APIs are now decoupled and opt-in, see section below [Backend Service API](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#backend-service-apis)
 
 ### @deprecated Code (removed)
 _note: most of the deprecated code should already send you console warnings, so first check your console._
@@ -116,30 +116,33 @@ export class MyExample {
 ```
 
 ### Export Services
-#### File Export Service
-Export Service was renamed to `FileExportService` (export extensions are `.txt`, `.csv`) and is now an opt-in Service and is no longer exposed in the `AureliaGridInstance`. You need to use the new `@slickgrid-universal/excel-export` and/or `@slickgrid-universal/file-export` packages and register the service(s) in your grid options as shown below. However note that the grid options (`exportOptions` or `excelExportOptions`) remains the same as before.
-##### ViewModel
+#### Text File Export Service
+Export Service was renamed to `TextExportService` (export extensions are `.txt`, `.csv`) and is now an opt-in Servicem it is also no longer exposed in the `AureliaGridInstance`. You need to use the new `@slickgrid-universal/text-export` packages and register the service(s) in your grid options as shown below. 
+
+Also note that the grid options `exportOptions` was deprecated and renamed to `textExportOptions` (it's deprecated but still exist, this will give you time to refactor your code). The same goes for the `enableExport` flag which got deprecated and renamed to `enableTextExport` in the grid options.
 ```diff
 import { Column, GridOption } from 'aurelia-slickgrid';
 + import { ExcelExportService } from '@slickgrid-universal/excel-export';
-+ import { FileExportService } from '@slickgrid-universal/file-export';
++ import { TextExportService } from '@slickgrid-universal/text-export';
 
 export class MyExample {
   prepareGrid {
     this.columnDefinitions = [ /*...*/ ];
     this.gridOptions = {
       enableExcelExport: true,
-      enableExport: true,
+-      enableExport: true,
++      enableTextExport: true,
       excelExportOptions: { sanitizeDataExport: true },
-      exportOptions: { sanitizeDataExport: true },
-+      registerExternalServices: [new ExcelExportService(), new FileExportService()],
+-      exportOptions: { sanitizeDataExport: true },
++      textExportOptions: { sanitizeDataExport: true },
++      registerExternalServices: [new ExcelExportService(), new TextExportService()],
     }
   }
 }
 ```
 
 #### Excel Export Service
-The `ExcelExportService` is also an opt-in Service and is no longer exposed in the `AureliaGridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it.
+The `ExcelExportService` is also an opt-in Service and is no longer exposed in the `AureliaGridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it (the `excelExportOptions` are the same as before).
 ```diff
 import { Column, GridOption } from 'aurelia-slickgrid';
 + import { ExcelExportService } from '@slickgrid-universal/excel-export';
