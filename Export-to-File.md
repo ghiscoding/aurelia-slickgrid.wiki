@@ -44,7 +44,7 @@ Inside the column definition there are couple of flags you can set and also some
 - `exportWithFormatter` flag (same as Grid Options but this flag defined in the Column Definition has higher priority).
   - So basically, if `exportWithFormatter` is set to True in the `exportOptions` of the Grid Options, but is set to False in the Column Definition, then the result will be False and will not evaluate it's Formatter.
 - `exportCustomFormatter` will let you choose a different Formatter when exporting
-  - For example, you might have `formatter: Formatters.checkmark` but you want to see a boolean translated value, in this case you would define an extra property of `customFormatter: Formatters.translateBoolean`.
+  - For example, you might have `formatter: Formatters.checkmark` but you want to see a boolean translated value, in this case you would define an extra property of `exportCustomFormatter: Formatters.translateBoolean`.
 - you can set `exportCsvForceToKeepAsString` flag, this one will wrap the cell value into double quotes and add an equal sign in the front, this is especially useful on a column that could be turned into an exponential number by Excel. For example, we could have "1E06" and without this flag will become (1.0E06) in Excel, unless we enable the flag which will become `="1E06"` which will keep it as a string, also note that it will be shown as "1E06" but if you click on the cell value, you will see `="1E06"`
 - set `sanitizeDataExport` to remove any HTML/Script code from being export. For example if your value is `<span class="fa fa-check">True</span>` will export `True` without any HTML (data is sanitized).
    - this flag can be used in the Grid Options (all columns) or in a Column Definition (per column).
@@ -73,7 +73,7 @@ this.columnDefinitions = [
   },
   { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED',
     formatter: Formatters.checkmark,              // will display a checkmark icon in the UI
-    customFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
+    exportCustomFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
   }
 ];
 
