@@ -28,7 +28,7 @@ _note: most of the deprecated code should already send you console warnings, so 
 Note that the `BackendServiceApi` is no longer exposed in the `AureliaGridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it or get it via the grid option `this.gridOptions.backendServiceApi.service`
 
 ### Column Definitions
-- `headerKey` was replaced by `nameKey` to align with SlickGrid `name` property
+- `headerKey` was replaced by `nameKey` to align with SlickGrid `name` property (when using I18N with translations)
 
 ### Editors
 #### LongText Editor
