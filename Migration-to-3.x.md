@@ -5,6 +5,7 @@ Before you start, make sure that you don't have any console log warnings (most o
 2. Backend Service APIs are now decoupled and opt-in, see section below [Backend Service API](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#backend-service-apis)
 3. Remove event name prefixes `asg`, `sg` (in other words `asg-on-aurelia-grid-created` is now `on-aurelia-grid-created`)
    - You can however put the prefixes back (see [Grid Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#grid-events))
+4. CSS/SASS Styling main files are now under the `@slickgrid-universal/common` monorepo (see)
 
 ### @deprecated Code (removed)
 _note: most of the deprecated code should already send you console warnings, so first check your console._
@@ -96,6 +97,18 @@ this.gridOptions = {
 
 ### Header Menu
   - rename `hideFilterCommands` to singular `hideFilterCommand` since there can only be 1 filter per column
+
+### CSS/SASS Stylings
+The CSS/SASS Stylings now come from the `@slickgrid-universal/common` monorepo package, you need to adjust your imports
+```diff
+# with CSS (main.ts)
+- import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css';
++ import '@slickgrid-universal/common/dist/styles/css/slickgrid-theme-bootstrap.css';
+
+# with SASS 
+- @import 'aurelia-slickgrid/dist/styles/sass/slickgrid-theme-bootstrap.scss';
++ @import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
+```
 
 ## Services
 
