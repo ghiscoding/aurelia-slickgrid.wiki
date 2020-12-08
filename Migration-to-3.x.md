@@ -128,7 +128,7 @@ The CSS/SASS Stylings now come from the `@slickgrid-universal/common` monorepo p
 ## Services
 
 ### Grid Service
-- `updateItem()` will no longer highlight the row by default (if you want to get this behavior back then pass option `highlightRow: true`)
+- `updateItem()` will no longer highlight the row by default (to get back this behavior back just pass the option `highlightRow: true`)
 
 #### OData Service
 The `GridOdataService` is now an opt-in Service and is no longer exposed in the `AureliaGridInstance`, you need create a reference while instantiating it or get it via the grid option `this.gridOptions.backendServiceApi.service`
