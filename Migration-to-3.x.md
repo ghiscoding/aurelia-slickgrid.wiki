@@ -76,6 +76,7 @@ this.gridOptions = {
   defaultSlickgridEventPrefix: 'sg',
   // ...
 }
+```
 
 ### Grid Options
 - Grid Height/Width should now be passed through the Grid Options instead of the View, for example:
