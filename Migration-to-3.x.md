@@ -55,6 +55,26 @@ this.columnDefinitions = [
   }
 ];
 ```
+
+### Grid Events
+Changed grid events prefixes Aurelia-Slickgrid (`asg`) and SlickGrid (`sg`). 
+**However** please note that you can always add them back to avoid having to refactor all your grids at once, the main changes is in the global grid options:
+```diff
+export const GlobalGridOptions: Partial<GridOption> = {
+-  defaultAureliaEventPrefix: 'asg',
+-  defaultSlickgridEventPrefix: 'sg',
++  defaultAureliaEventPrefix: '',
++  defaultSlickgridEventPrefix: '',
+}
+```
+So if you wish to keep `asg` and `sg` prefixes, then just add the following:
+```ts
+this.gridOptions = {
+  defaultAureliaEventPrefix: 'asg',
+  defaultSlickgridEventPrefix: 'sg',
+  // ...
+}
+
 ### Grid Options
 - Grid Height/Width should now be passed through the Grid Options instead of the View, for example:
 ```diff
