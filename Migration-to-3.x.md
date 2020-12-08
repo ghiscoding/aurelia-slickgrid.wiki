@@ -98,7 +98,7 @@ this.gridOptions = {
 ### Header Menu
   - rename `hideFilterCommands` to singular `hideFilterCommand` since there can only be 1 filter per column
 
-### CSS/SASS Stylings
+### Stylings
 The CSS/SASS Stylings now come from the `@slickgrid-universal/common` monorepo package, you need to adjust your imports
 ```diff
 # with CSS (main.ts)
