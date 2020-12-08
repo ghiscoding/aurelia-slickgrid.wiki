@@ -4,7 +4,7 @@ Before you start, make sure that you don't have any console log warnings (most o
 1. Export to File & Export to Excel are now decoupled and opt-in, see section below [Export Services](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#export-services)
 2. Backend Service APIs are now decoupled and opt-in, see section below [Backend Service API](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#backend-service-apis)
 3. Remove event name prefixes `asg`, `sg` (in other words `asg-on-aurelia-grid-created` is now `on-aurelia-grid-created`)
-   - You can however put them back (see )
+   - You can however put them back (see [Grid Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#grid-events))
 
 ### @deprecated Code (removed)
 _note: most of the deprecated code should already send you console warnings, so first check your console._
