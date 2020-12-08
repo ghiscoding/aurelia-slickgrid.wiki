@@ -68,6 +68,7 @@ export const GlobalGridOptions: Partial<GridOption> = {
 -  defaultSlickgridEventPrefix: 'sg',
 +  defaultAureliaEventPrefix: '',
 +  defaultSlickgridEventPrefix: '',
++  eventNamingStyle: EventNamingStyle.kebabCase,
 }
 ```
 So if you wish to keep `asg` and `sg` prefixes, then just add the following:
@@ -78,6 +79,25 @@ this.gridOptions = {
   // ...
 }
 ```
+
+#### Event Naming Convention
+You might have notice the `eventNamingStyle` grid option, it is indeed a new option and with it you can change the names of the events following a defined naming convention. The default is kebab case (separated by hyphens) but you could also use the lower case option (which is an acceptable ES6 syntax), if you take that for example that would become:
+```diff
+this.gridOptions {
++  eventNamingStyle: EventNamingStyle.lowerCase,
+}
+```
+You could then use all lower grid event names like so 
+```diff
+<aurelia-slickgrid grid-id="grid18"
+                     column-definitions.bind="columnDefinitions"
+                     grid-options.bind="gridOptions"
+                     dataset.bind="dataset"
+-                     on-click.delegate="handleOnClick($event.detail)">
++                     onclick.delegate="handleOnClick($event.detail)">
+  </aurelia-slickgrid>
+```
+Please note that all the documentation is written with event names following the kebab case format (`on-click`).
 
 ### Grid Options
 - Grid Height/Width should now be passed through the Grid Options instead of the View, for example:
