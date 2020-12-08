@@ -21,6 +21,24 @@ _note: most of the deprecated code should already send you console warnings, so 
    - `$large-editor-textarea-width`
 
 ## Changes
+
+### 3rd Party Libs
+The 3rd party lib named `multiple-select.js` is no longer included within Aurelia-Slickgrid, it is now a separate npm package named [multiple-select-modified]()
+
+You might have reference this library in your `main.ts` or `index.html`, you will need to adjust the path of the library
+```diff
+# main.ts
+- import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
+- import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
++ import 'multiple-select-modified/src/multiple-select.css';
++ import 'multiple-select-modified/src/multiple-select.js';
+```
+or in the View (with RequireJS)
+```diff
+- <link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
++ <link rel="stylesheet" type="text/css" href="../node_modules/multiple-select-modified/src/multiple-select.css">
+```
+
 ### Interfaces
 - renamed `CheckboxSelector` interface to `CheckboxSelectorOption`
 - renamed `EditorValidatorOutput` interface to `EditorValidationResult`
