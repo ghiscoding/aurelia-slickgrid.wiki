@@ -16,7 +16,7 @@ _note: most of the deprecated code should already send you console warnings, so 
 - removed `hideColumn(column)` please use `hideColumnById` or `hideColumnByIds` instead
 - removed `hideColumnByIndex(idx)` please use `hideColumnById` or `hideColumnByIds` instead
 - removed `BackendServiceOption` property named `columnDefinitions`, this is no longer a valid property which means that you cannot use it anymore with OData/GraphQL. This is no longer necessary since the Services can get the columns definition directly from the grid object.
-- remove SASS variables
+- removed SASS variables
    - `$large-editor-textarea-height`
    - `$large-editor-textarea-width`
 
@@ -49,33 +49,7 @@ or in the View (with RequireJS)
 Note that the `BackendServiceApi` is no longer exposed in the `AureliaGridInstance`, so if you wish to reference it (for example when you want to use it with an external export button), then create a reference while instantiating it or get it via the grid option `this.gridOptions.backendServiceApi.service`
 
 ### Column Definitions
-- `headerKey` was replaced by `nameKey` to align with SlickGrid `name` property (when using I18N with translations)
-
-### Editors
-#### LongText Editor
-You could previously add more rows to the textarea via `editor: { model: Editors.longText, params: { textAreaRows }}`, this is replaced by a new `LongTextEditorOption` interface which you can define as an `editorOptions`
-```diff
-this.columnDefinitions = [
-  { 
-    id: 'title', name: 'Title', field: 'title,
-    editor: {
-      model: Editors.longText,
--        params: {
--          textAreaRows: 7
--        },
-+        editorOptions: { 
-+          cols: 50, // add more cols or rows to the textarea
-+          rows: 7,
-+          buttonTexts: { // provide different buttons texts
-+            cancel: 'Close', 
-+            save: 'Done'
-+          }
-+        } as LongTextEditorOption,
-      }
-    }
-  }
-];
-```
+- `headerKey` was replaced by `nameKey` (to align with SlickGrid `name` property when using I18N with translations)
 
 ### Grid Events
 Changed grid events prefixes Aurelia-Slickgrid (`asg`) and SlickGrid (`sg`). 
@@ -98,24 +72,27 @@ this.gridOptions = {
 }
 ```
 
-#### Event Naming Convention
+#### Event Naming Convention (defaults to kebab case)
 You might have notice the `eventNamingStyle` grid option, it is indeed a new option and with it you can change the names of the events following a defined naming convention. The default is kebab case (separated by hyphens) but you could also use the lower case option (which is an acceptable ES6 syntax), if you take that for example that would become:
+
+So the **default is kebab case** event naming:
+```ts
+<aurelia-slickgrid on-click.delegate="handleOnClick($event.detail)">
+```
+But if you wish to use all lower case, you can do change the grid option
 ```diff
 this.gridOptions {
 +  eventNamingStyle: EventNamingStyle.lowerCase,
 }
 ```
-You could then use all lower grid event names like so 
+That would result in all lower case names
 ```diff
-<aurelia-slickgrid grid-id="grid18"
-                     column-definitions.bind="columnDefinitions"
-                     grid-options.bind="gridOptions"
-                     dataset.bind="dataset"
--                     on-click.delegate="handleOnClick($event.detail)">
-+                     onclick.delegate="handleOnClick($event.detail)">
-  </aurelia-slickgrid>
+<aurelia-slickgrid 
+-  on-click.delegate="handleOnClick($event.detail)">
++  onclick.delegate="handleOnClick($event.detail)">
 ```
-Please note that all the documentation is written with event names following the kebab case format (`on-click`).
+
+_Again note that all the documentation is written with event names following the default kebab case format (`on-click`)._
 
 ### Grid Options
 - Grid Height/Width should now be passed through the Grid Options instead of the View, for example:
@@ -134,7 +111,7 @@ this.gridOptions = {
 ```
 
 ### Header Menu
-  - rename `hideFilterCommands` to singular `hideFilterCommand` since there can only be 1 filter per column
+  - renamed `hideFilterCommands` to singular `hideFilterCommand` since there can only be 1 filter per column
 
 ### Stylings
 The CSS/SASS Stylings now come from the `@slickgrid-universal/common` monorepo package, you need to adjust your imports
@@ -151,7 +128,7 @@ The CSS/SASS Stylings now come from the `@slickgrid-universal/common` monorepo p
 ## Services
 
 ### Grid Service
-- `updateItem()` will no longer highlight the row by default (if you want to get this behavior then change the options `highlightRow: true`)
+- `updateItem()` will no longer highlight the row by default (if you want to get this behavior back then pass option `highlightRow: true`)
 
 #### OData Service
 The `GridOdataService` is now an opt-in Service and is no longer exposed in the `AureliaGridInstance`, you need create a reference while instantiating it or get it via the grid option `this.gridOptions.backendServiceApi.service`
