@@ -79,7 +79,7 @@ So the **default is kebab case** event naming:
 ```ts
 <aurelia-slickgrid on-click.delegate="handleOnClick($event.detail)">
 ```
-But if you wish to use all lower case, you can do change the grid option
+But if you wish to use all lower case, you can change your grid options with
 ```diff
 this.gridOptions {
 +  eventNamingStyle: EventNamingStyle.lowerCase,
