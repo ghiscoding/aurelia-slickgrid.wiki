@@ -1,9 +1,9 @@
 Before you start, make sure that you don't have any console log warnings (most of the deprecated code from `2.x` are already displaying console warnings to advise you of what's being removed). It will be easier to fix console warnings first, then move on to the list of changes below.
 
 ## Biggest Breaking Changes
-1. Export to File & Export to Excel are now decoupled and opt-in, see section below [Export Services](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#export-services)
-2. Backend Service APIs are now decoupled and opt-in, see section below [Backend Service API](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#backend-service-apis)
-3. Remove event name prefixes `asg`, `sg` (in other words `asg-on-aurelia-grid-created` is now `on-aurelia-grid-created`)
+1. Export to File & Export to Excel are now decoupled and opt-in (see [Export Services](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#export-services))
+2. Backend Service APIs are now decoupled and opt-in (see [Backend Service API](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#backend-service-apis))
+3. Remove event name prefixes `asg`, `sg` (in other words `asg-on-aurelia-grid-created` becomes `on-aurelia-grid-created`)
    - You can however put the prefixes back (see [Grid Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#grid-events))
 4. Styling (css/sass) main files are now under the `@slickgrid-universal/common` monorepo (see [Stylings](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#stylings))
 
