@@ -89,7 +89,7 @@ export const GlobalGridOptions: Partial<GridOption> = {
 +  eventNamingStyle: EventNamingStyle.kebabCase,
 }
 ```
-So if you wish to keep `asg` and `sg` prefixes, then just add the following:
+So if you wish to keep `asg` and `sg` prefixes, then just add back the following in your grid options:
 ```ts
 this.gridOptions = {
   defaultAureliaEventPrefix: 'asg',
