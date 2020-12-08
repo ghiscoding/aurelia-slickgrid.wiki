@@ -11,7 +11,7 @@ Before you start, make sure that you don't have any console log warnings (most o
 _note: most of the deprecated code should already send you console warnings, so first check your console._
 - removed all Grid Service methods having the word "toDatagrid" in their names 
    - for example, `addItemToDatagrid`, `deleteDataGridItem`, ...
-   - simply use the newer methods (named as `addItem`, `deleteItemById`, updateItem`, ...), which have a lot more features and options.
+   - simply use the newer methods (named as `addItem`, `deleteItemById`, `updateItem`, ...), which have a lot more features and options.
 - removed `registerPlugins` Grid Option since all useful plugins/controls already exist in the lib.
 - removed `hideColumn(column)` please use `hideColumnById` or `hideColumnByIds` instead
 - removed `hideColumnByIndex(idx)` please use `hideColumnById` or `hideColumnByIds` instead
