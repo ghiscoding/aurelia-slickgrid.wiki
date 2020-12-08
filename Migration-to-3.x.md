@@ -23,9 +23,9 @@ _note: most of the deprecated code should already send you console warnings, so 
 ## Changes
 
 ### 3rd Party Libs
-The 3rd party lib named `multiple-select.js` is no longer included within Aurelia-Slickgrid, it is now a separate npm package named [multiple-select-modified]()
+The 3rd party lib named `multiple-select.js` is no longer included within Aurelia-Slickgrid, it is now a separate npm package named [multiple-select-modified](https://www.npmjs.com/package/multiple-select-modified)
 
-You might have reference this library in your `main.ts` or `index.html`, you will need to adjust the path of the library
+You might have referenced this library in your `main.ts` or `index.html`, you will need to adjust the path to the library
 ```diff
 # main.ts
 - import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
