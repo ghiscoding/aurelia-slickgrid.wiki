@@ -1,7 +1,7 @@
 ##### index
-- [Editor Options](/ghiscoding/slickgrid-universal/wiki/LongText-Editor-(textarea)#editor-options) 
-- [Custom Validator](/ghiscoding/slickgrid-universal/wiki/LongText-Editor-(textarea)#custom-validator) 
-- See the [Editors - Wiki](https://github.com/ghiscoding/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
+- [Editor Options](/ghiscoding/aurelia-slickgrid/wiki/LongText-Editor-(textarea)#editor-options) 
+- [Custom Validator](/ghiscoding/aurelia-slickgrid/wiki/LongText-Editor-(textarea)#custom-validator) 
+- See the [Editors - Wiki](/ghiscoding/aurelia-slickgrid/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) | [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example3.ts) - ("Title" column to be more specific)
