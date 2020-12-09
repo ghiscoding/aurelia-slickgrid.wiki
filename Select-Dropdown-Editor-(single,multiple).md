@@ -1,11 +1,11 @@
 #### index
-  - [Editor Options (multipleSelectOption interface)](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#editor-options-multipleselectoption-interface)
-  - [Complex Object](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#complex-object)
-  - [Collection Async Load](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-async-load)
-  - [Collection Label Prefix/Suffix](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-label-prefixsuffix)
-  - [Collection Label Render HTML](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-label-render-html)
-  - [`multiple-select.js` Options](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#multiple-selectjs-options)
-  - See the [Editors - Wiki](https://github.com/ghiscoding/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
+  - [Editor Options (multipleSelectOption interface)](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#editor-options-multipleselectoption-interface)
+  - [Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#complex-object)
+  - [Collection Async Load](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-async-load)
+  - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-label-prefixsuffix)
+  - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-label-render-html)
+  - [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#multiple-selectjs-options)
+  - See the [Editors - Wiki](/ghiscoding/aurelia-slickgrid/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
 ## Select Editors
 The library ships with two select editors: `singleSelectEditor` and the `multipleSelectEditor`. Both support the [multiple-select](https://github.com/ghiscoding/multiple-select-adapted/blob/master/src/multiple-select.js) library, but fallback to the bootstrap form-control style if you decide to exclude this library from your build. These editors will work with a list of foreign key values (custom structure not supported) and can be displayed properly with the [collectionFormatter](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/formatters/collectionFormatter.ts). 
