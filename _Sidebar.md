@@ -19,6 +19,8 @@
     * [Cell Menu (Action Menu)](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu)
     * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
       * [AutoComplete](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor)
+      * [LongText (textarea)](/ghiscoding/aurelia-slickgrid/wiki/LongText-Editor-(textarea))
+      * [Select Dropdown Editor (single/multiple)](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple))
     * [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
     * [Sorting](/ghiscoding/aurelia-slickgrid/wiki/Sorting)
     * Filters
