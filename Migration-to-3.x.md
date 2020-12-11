@@ -126,6 +126,17 @@ The CSS/SASS Stylings now come from the `@slickgrid-universal/common` monorepo p
 + @import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 ```
 
+or with CSS in the `index.html` file
+```html
+<head>
+  <link rel="stylesheet" type="text/css" href="../node_modules/multiple-select-modified/src/multiple-select.css">
+
+  <!-- Slickgrid Bootstrap theme -->
+  <link rel="stylesheet" type="text/css"
+        href="../node_modules/@slickgrid-universal/common/dist/styles/css/slickgrid-theme-bootstrap.css">
+</head>
+```
+
 ## Services
 
 ### Grid Service
