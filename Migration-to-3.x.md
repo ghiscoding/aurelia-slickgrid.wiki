@@ -58,7 +58,7 @@ If you use RequireJS it might not autodetect properly the new Slickgrid-Universa
 
 ### Grid Events
 Changed grid events prefixes Aurelia-Slickgrid (`asg`) and SlickGrid (`sg`). 
-**However** please note that you can always add them back to avoid having to refactor all your grids at once, the main changes is in the global grid options:
+**However** please note that you can always add them back to avoid having to refactor all your grids at once, the main changes are in the global grid options:
 ```diff
 export const GlobalGridOptions: Partial<GridOption> = {
 -  defaultAureliaEventPrefix: 'asg',
@@ -68,7 +68,7 @@ export const GlobalGridOptions: Partial<GridOption> = {
 +  eventNamingStyle: EventNamingStyle.kebabCase,
 }
 ```
-So if you wish to keep `asg` and `sg` prefixes, then just add back the following in your grid options:
+So if you wish to keep `asg` and `sg` prefixes, then just add them back in your grid options:
 ```ts
 this.gridOptions = {
   defaultAureliaEventPrefix: 'asg',
