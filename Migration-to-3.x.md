@@ -1,4 +1,4 @@
-Before you start, make sure that you don't have any console log warnings (most of the deprecated code from `2.x` are already displaying console warnings to advise you of what's being removed). It will be easier to fix console warnings first, then move on to the list of changes below.
+Before you start, make sure that you don't have any console log warnings (most of the deprecated code from `2.x` were already displaying some console warnings to advise you of what's being removed). So it will be easier to fix the console warnings first, then move on to the list of changes below.
 
 ## Biggest Breaking Changes
 1. Export to File & Export to Excel are now decoupled and opt-in (see [Export Services](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#export-services))
@@ -9,7 +9,7 @@ Before you start, make sure that you don't have any console log warnings (most o
 4. Styling (css/sass) main files are now under the `@slickgrid-universal/common` monorepo (see [Stylings](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#stylings))
 
 ### @deprecated Code (removed)
-_note: most of the deprecated code should already send you console warnings, so first check your console._
+_note: most of the deprecated code already sends you console warnings, so check your console first._
 - removed all Grid Service methods having the word "toDatagrid" in their names 
    - for example, `addItemToDatagrid`, `deleteDataGridItem`, ...
    - simply use the newer methods (named as `addItem`, `deleteItemById`, `updateItem`, ...), which have a lot more features and options.
