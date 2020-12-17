@@ -54,7 +54,7 @@ Note that the `BackendServiceApi` is no longer exposed in the `AureliaGridInstan
 
 ### Aurelia CLI with RequireJS
 If you use RequireJS it might not autodetect properly the new Slickgrid-Universal packages (this might be fixed in the future) and so you will need to modify your `aurelia-json` file to properly run. 
-- Take a look at the config of [Aurelia-Slickgrid-Demos with RequireJS](https://github.com/ghiscoding/aurelia-slickgrid-demos/blob/master/cli-requirejs-demo/aurelia_project/aurelia.json#L99)
+- Take a look at the config of Aurelia-Slickgrid-Demos with RequireJS [aurelia.json](https://github.com/ghiscoding/aurelia-slickgrid-demos/blob/master/cli-requirejs-demo/aurelia_project/aurelia.json#L99) config file.
 
 ### Grid Events
 Changed grid events prefixes Aurelia-Slickgrid (`asg`) and SlickGrid (`sg`). 
