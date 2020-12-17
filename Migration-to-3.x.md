@@ -205,7 +205,7 @@ export class MyExample {
 +      textExportOptions: { sanitizeDataExport: true },
 
        // add 2x Export Services (you can add a single or both export services, it should always be an array
-+      registerExternalServices: [new ExcelExportService(), new TextExportService()], 
++      registerExternalResources: [new ExcelExportService(), new TextExportService()], 
     }
   }
 }
@@ -225,7 +225,7 @@ export class MyExample {
     this.gridOptions = {
       enableExcelExport: true,
       excelExportOptions: { sanitizeDataExport: true },
-+      registerExternalServices: [this.excelExportService],
++      registerExternalResources: [this.excelExportService],
     }
   }
 
