@@ -16,8 +16,8 @@ Sometime you maybe want to use some function of the addon, for example if we use
 We can get the addon instance in 3 different ways, you choose whichever is easier for you (we'll demo with the Row Detail addon). The Option 1 or Option 3 are probably the best way of getting the instance.
 
 1. use `onExtensionRegistered` from the `rowDetailView` grid options
-2. use the `(asg-on-aurelia-grid-created)` and then use `getSlickgridAddonInstance()`
-3. use the `(asg-on-aurelia-grid-created)` and reference the addon instance via the `extensions.[addonName].instance`
+2. use the `(on-aurelia-grid-created)` and then use `getSlickgridAddonInstance()`
+3. use the `(on-aurelia-grid-created)` and reference the addon instance via the `extensions.[addonName].instance`
 
 #### Option 1. `onExtensionRegistered`
 ##### Component
@@ -44,7 +44,7 @@ export class MyComponent {
 }
 ```
 
-#### Option 2. `asg-on-aurelia-grid-created` with `getSlickgridAddonInstance()`
+#### Option 2. `on-aurelia-grid-created` with `getSlickgridAddonInstance()`
 ##### View
 ```html
 <aurelia-slickgrid
@@ -52,7 +52,7 @@ export class MyComponent {
       column-definitions.bind="columnDefinitions"
       grid-options.bind="gridOptions"
       dataset.bind="dataset"
-      asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+      on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 ##### Component
@@ -84,7 +84,7 @@ export class MyComponent {
 }
 ```
 
-#### Option 3. `asg-on-aurelia-grid-created` with `extensions.[addonName].instance`
+#### Option 3. `on-aurelia-grid-created` with `extensions.[addonName].instance`
 ##### View
 ```html
 <aurelia-slickgrid
@@ -92,7 +92,7 @@ export class MyComponent {
       column-definitions.bind="columnDefinitions"
       grid-options.bind="gridOptions"
       dataset.bind="dataset"
-      asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+      on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 ##### Component
