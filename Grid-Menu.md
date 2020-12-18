@@ -1,5 +1,3 @@
-##### updated doc to `2.x` version
-
 The `Grid Menu` (also known as the `Hamburger Menu`) is now part of `Aurelia-Slickgrid` and is enabled by default).
 
 ## How to use it?
