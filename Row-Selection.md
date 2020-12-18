@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 #### index
 - [Single Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#single-row-selection)
 - [Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#multiple-row-selections)
@@ -24,7 +26,7 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
     columnDefinitions.bind="columnDefinitions"
     gridOptions.bind="gridOptions"
     dataset.bind="dataset"
-    sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
+    on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
 </aurelia-slickgrid>
 ```
 
@@ -85,7 +87,7 @@ You can also do it through a `delegate` since all SlickGrid events are exposed a
     columnDefinitions.bind="columnDefinitions"
     gridOptions.bind="gridOptions"
     dataset.bind="dataset"
-    sg-on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
+    on-selected-rows-changed.delegate="handleRowSelection($event.detail.eventData, $event.detail.args)">
 </aurelia-slickgrid>
 ```
 #### ViewModel
@@ -158,8 +160,8 @@ SlickGrid is so powerful and customizable, you could if you wish mix the multipl
     columnDefinitions.bind="columnDefinitions"
     gridOptions.bind="gridOptions"
     dataset.bind="dataset"
-    sg-on-click.delegate="handleSingleRowClick($event.detail.eventData, $event.detail.args)"
-    sg-on-selected-rows-changed.delegate="handleMultipleRowSelections($event.detail.eventData, $event.detail.args)">
+    on-click.delegate="handleSingleRowClick($event.detail.eventData, $event.detail.args)"
+    on-selected-rows-changed.delegate="handleMultipleRowSelections($event.detail.eventData, $event.detail.args)">
 </aurelia-slickgrid>
 ```
 #### ViewModel
