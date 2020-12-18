@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 #### index
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#usage)
 - [Changing Addon Options Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#changing-addon-options-dynamically)
@@ -21,7 +23,7 @@ A Row Detail allows you to open a detail panel which can contain extra and/or mo
     column-definitions.bind="columnDefs"
     grid-options.bind="gridOptions"
     dataset.bind="myDataset"
-    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 
