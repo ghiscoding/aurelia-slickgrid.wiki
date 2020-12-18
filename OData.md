@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 ##### index
 - [TypeScript signature](/ghiscoding/aurelia-slickgrid/wiki/OData#typescript-signature)
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/OData#grid-definition--call-of-backendserviceapi)
@@ -52,10 +54,10 @@ As you can see, you mainly need to define which service to use (GridODataService
   - 700ms is the default when not provided
 
 ##### Code
-```javascript
+```ts
 import { autoinject } from 'aurelia-framework';
 import { HttpClient } from 'aurelia-http-client';
-import { GridOdataService } from 'aurelia-slickgrid';
+import { GridOdataService, OdataServiceApi, OdataOption } from '@slickgrid-universal/odata';
 
 @autoinject()
 export class Example {
@@ -112,10 +114,14 @@ export class Example {
   getCustomerCallback(response) {
     // totalItems property needs to be filled for pagination to work correctly
     // however we need to force Aurelia to do a dirty check, doing a clone object will do just that
-    this.gridOptions.pagination.totalItems = response.totalRecordCount;
-    this.gridOptions = Object.assign({}, this.gridOptions);
+    let countPropName = 'totalRecordCount'; // you can use "totalRecordCount" or any name or "odata.count" when "enableCount" is set
+    if (this.isCountEnabled) {
+      countPropName = (this.odataVersion === 4) ? '@odata.count' : 'odata.count';
+    }
+    this.paginationOptions = { ...this.gridOptions.pagination, totalItems: data[countPropName] };
 
-    this.dataset = response.items as Customer[];
+    // once pagination totalItems is filled, we can update the dataset
+    this.dataset = data.items as Customer[];
   }
 ```
 
