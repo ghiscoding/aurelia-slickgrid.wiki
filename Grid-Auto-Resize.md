@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 ##### index
 - [Global Options](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#global-autoresize-options)
 - [Delay a Grid Resize](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#delay-a-grid-resize)
@@ -83,7 +85,7 @@ User can pause the resizer at any time and later resume the auto-resize. This mi
         column-definitions.bind="columnDefinitions" 
         grid-options.bind="gridOptions" 
         dataset.bind="dataset"
-        asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+        on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
     </aurelia-slickgrid>
 ```
 
