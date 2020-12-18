@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 ### CSS/SASS Styles
 Load the default Bootstrap theme style or scroll down for SASS customization.
 
@@ -10,7 +12,7 @@ Default compiled `css` (if you use the plain Bootstrap Theme CSS, you could simp
 <link rel="stylesheet" type="text/css" href="../node_modules/flatpickr/dist/flatpickr.min.css">
 
 <!-- Slickgrid Bootstrap theme, unless you use SASS import -->
-<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css">
+<link rel="stylesheet" type="text/css" href="../node_modules/@slickgrid-universal/common/dist/styles/css/slickgrid-theme-bootstrap.css">
 ```
 ##### WebPack
 ```javascript
@@ -19,7 +21,7 @@ import 'font-awesome/css/font-awesome.css';
 import 'flatpickr/dist/flatpickr.min.css';
 
 // if you use CSS instead of SASS
-import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css';
+import '@slickgrid-universal/common/dist/styles/css/slickgrid-theme-bootstrap.css';
 ```
 
 #### SASS (scss)
@@ -31,7 +33,7 @@ $cell-odd-background-color: lightyellow;
 $row-mouse-hover-color: lightgreen;
 
 /* make sure to add the @import the SlickGrid Bootstrap Theme AFTER the variables changes */
-@import '../node_modules/aurelia-slickgrid/dist/styles/sass/slickgrid-theme-bootstrap.scss';
+@import '../node_modules/@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 ```
 
 ### Bootstrap support
