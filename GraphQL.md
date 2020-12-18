@@ -221,7 +221,7 @@ export class Example {
   gridOptions: GridOption;
 
   constructor() {
-    this.graphqlService = GraphqlService();
+    this.graphqlService = new GraphqlService();
   }
 
   aureliaGridReady(aureliaGrid: AureliaGridInstance) {
