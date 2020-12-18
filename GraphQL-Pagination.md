@@ -12,7 +12,7 @@ Pagination without cursor, this is the simplest implementation and is what we us
 - `offset`: integer representing how many to skip 
 
 For example
-```javascript
+```ts
   users (first:20, offset: 10) {
     totalCount
     nodes {
@@ -30,7 +30,7 @@ Pagination with cursor, the query can have any of the 4 arguments:
 - `before`: pull data before a `cursor` "x", where "x" is the last item `cursor`
 
 For example
-```javascript
+```ts
   users (first:20, after:"YXJyYXljb25uZWN0aW9uOjM=") {
     totalCount
     pageInfo {
