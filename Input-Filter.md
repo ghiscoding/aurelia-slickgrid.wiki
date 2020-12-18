@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 #### Index
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#ui-usage)
 - [Filtering with Localization](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filtering-with-localization-i18n)
@@ -104,7 +106,7 @@ You can update/change the Filters dynamically (on the fly) via the `updateFilter
    columnDefinitions.bind="columnDefinitions" 
    gridOptions.bind="gridOptions"
    dataset.bind="dataset"
-   asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+   on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 
