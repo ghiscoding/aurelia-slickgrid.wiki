@@ -1,4 +1,4 @@
-##### updated doc to `2.x` version
+##### updated for version `3.0.0`
 
 #### index
 - [Demo](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#demo)
@@ -27,7 +27,7 @@ The important thing to understand while working with `SlickGrid` is that Groupin
 These 2 steps go hands in hands, a `groupTotalsFormatter` would have nothing to show if it does not have an `Aggregator`.
 
 ### Setup
-One of the very first thing that you need to do is to provide the `SlickGrid DataView` object to your `ViewModel`. The `DataView` is where we will define all of our Grouping. There are multiple ways to provide the `DataView` (for more info, see [Grid & DataView Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)), we will go with the easiest way, which is to use the delegate binding of `sg-on-dataview-created`:
+One of the very first thing that you need to do is to provide the `SlickGrid DataView` object to your `ViewModel`. The `DataView` is where we will define all of our Grouping. There are multiple ways to provide the `DataView` (for more info, see [Grid & DataView Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)), we will go with the easiest way, which is to use the delegate binding of `on-dataview-created`:
 
 ##### View
 ```html
@@ -35,7 +35,7 @@ One of the very first thing that you need to do is to provide the `SlickGrid Dat
    grid-id="grid1"
    column-definitions.bind="columnDefinitions"
    grid-options.bind="gridOptions" dataset.bind="dataset"
-   asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+   on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 ##### ViewModel
