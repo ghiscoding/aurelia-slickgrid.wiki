@@ -1,4 +1,4 @@
-##### updated doc to `2.x` version
+##### updated for version `3.0.0`
 
 #### index
 * [Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
@@ -423,7 +423,7 @@ this.columnDefinition = [
 ## Disabling specific cell edit
 This can be answered by searching on Stack Overflow Stack Overflow and this is the best [answer](https://stackoverflow.com/questions/10491676/disabling-specific-cell-edit-in-slick-grid) found.
 
-Based on that, the only difference in Aurelia-Slickgrid is that all SlickGrid event needs the `sg` prefix to differentiate SlickGrid Events (`sg` prefix) versus Aurelia-Slickgrid Events (`asg` prefix). More info can be found in this [Wiki - Grid & DataView Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events#1-example-with-delegate-event-dispatch-asgonx).
+More info can be found in this [Wiki - Grid & DataView Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events#1-example-with-delegate-event-dispatch-asgonx).
 
 With that in mind and the code from the SO answer, we end up with the following code.
 
@@ -434,7 +434,7 @@ With that in mind and the code from the SO answer, we end up with the following 
     column-definitions.bind="columnDefs"
     grid-options.bind="gridOptions"
     dataset.bind="myDataset"
-    sg-on-before-edit-cell.delegate="verifyCellIsEditableBeforeEditing($event.detail.eventData, $event.detail.args)"
+    on-before-edit-cell.delegate="verifyCellIsEditableBeforeEditing($event.detail.eventData, $event.detail.args)"
     >
 </aurelia-slickgrid>
 ```
@@ -458,9 +458,9 @@ If your grid uses the `autoResize` and you use Editors in your grid on a mobile 
     column-definitions.bind="columnDefs" 
     grid-options.bind="gridOptions" 
     dataset.bind="myDataset"
-    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
-    sg-on-before-edit-cell.delegate="onBeforeEditCell($event.detail.eventData, $event.detail.args)"
-    sg-on-before-cell-editor-destroy.delegate="onAfterEditCell($event.detail.eventData, $event.detail.args)">
+    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+    on-before-edit-cell.delegate="onBeforeEditCell($event.detail.eventData, $event.detail.args)"
+    on-before-cell-editor-destroy.delegate="onAfterEditCell($event.detail.eventData, $event.detail.args)">
   </aurelia-slickgrid>
 </div>
 ```
