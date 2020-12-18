@@ -14,9 +14,8 @@ npm install aurelia-i18n i18next-xhr-backend
 ##### Main.ts
 ###### configure i18n loader with assets folder
 ```javascript
-import { I18N, TCustomAttribute } from 'aurelia-i18n';
-import * as Backend from 'i18next-xhr-backend'; // WebPack
-// import Backend from 'i18next-xhr-backend'; // CLI
+import { TCustomAttribute } from 'aurelia-i18n';
+import Backend from 'i18next-xhr-backend';
 
 export function configure(aurelia: Aurelia) {
   aurelia.use.standardConfiguration();
