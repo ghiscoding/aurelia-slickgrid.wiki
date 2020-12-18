@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 SlickGrid is very flexible and it allows you to change or add CSS Class(es) dynamically (or on page load) by changing it's `Item Metadata` (see [SlickGrid Wiki - Item Metadata](https://github.com/6pac/SlickGrid/wiki/Providing-data-to-the-grid)). There is also a Stack Overflow [answer](https://stackoverflow.com/a/19985148/1212166), which this code below is based from.
 
 ### Demo
@@ -12,7 +14,7 @@ SlickGrid is very flexible and it allows you to change or add CSS Class(es) dyna
   column-definitions.bind="columnDefinitions"
   grid-options.bind="gridOptions"
   dataset.bind="dataset"
-  asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+  on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 
