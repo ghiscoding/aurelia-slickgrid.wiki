@@ -1,4 +1,4 @@
-##### updated doc to `2.x` version
+##### updated for version `3.0.0`
 
 The implementation of a GraphQL Service requires a certain structure to follow for `Aurelia-Slickgrid` to work correctly (it will fail if your GraphQL Schema is any different than what is shown below).
 
@@ -15,7 +15,7 @@ The sorting uses `orderBy` as per this [GitHub Suggestion](https://github.com/gr
 **Note:** the `orderBy` order is following the order of how the filter objects were entered in the array.
  
 For example
-```javascript
+```ts
   users (first: 20, offset: 10, orderBy: [{field: lastName, direction: ASC}, {field: firstName, direction: DESC}]) {
     totalCount
     nodes {
@@ -31,9 +31,9 @@ For example
 Dealing with complex objects are a little bit more involving. Because of some limitation with our [GraphQL for .Net](https://github.com/graphql-dotnet/graphql-dotnet) implementation, we decided to leave `field` as regular strings and keep the dot notation within the string. For that behavior to work, a new `keepArgumentFieldDoubleQuotes` property was added that can be passed to the GraphQL `initOptions()` function. For example, given a complex object field (defined in the Column Definition) that is `field: "billing.street"` will give this GraphQL query (if you have `keepArgumentFieldDoubleQuotes` set to True).
 
 ##### Grid Definition example
-```javascript
+```ts
 import { autoinject } from 'aurelia-framework';
-import { GraphqlService } from 'aurelia-slickgrid';
+import { GraphqlService, GraphqlPaginatedResult, GraphqlServiceApi, } from '@slickgrid-universal/graphql';
 
 @autoinject()
 export class Sample {
