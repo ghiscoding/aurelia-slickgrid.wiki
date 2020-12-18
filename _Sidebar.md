@@ -13,8 +13,8 @@
        * [Display Column Header in 3+ Rows](/ghiscoding/aurelia-slickgrid/wiki/Multiple-Column-Header-Rows-(3--rows))
     * [SVG Icons](https://github.com/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons)
 * Interfaces/Models
-    * [Column](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/column.interface.ts)
-    * [Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/gridOption.interface.ts)
+    * [Column](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/column.interface.ts)
+    * [Grid Options](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/gridOption.interface.ts)
 * Column Functionalities
     * [Cell Menu (Action Menu)](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu)
     * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
