@@ -1,4 +1,4 @@
-##### updated doc to `2.x` version
+##### updated for version `3.0.0`
 
 #### index
 - [Description](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#descriptions)
@@ -33,7 +33,7 @@ You can get the `Grid State` at any point in time. However if you wish to save t
     column-definitions.bind="columnDefs"
     grid-options.bind="gridOptions"
     dataset.bind="myDataset"
-    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 
@@ -149,20 +149,18 @@ export class GridDemoComponent {
 ```
 
 ### Grid State Events
-There are 2 ways of subscribing to GridState Service event changed.
-1. Through `asg-on-grid-state-service-changed` dispatched event
-2. Through `gridStateService:changed` Event Aggregator
+You can subscribe to GridState Service dispatched event
 
 Examples
-#### 1. `asg-on-grid-state-service-changed` dispatched event
+#### `on-grid-state-service-changed` dispatched event
 ##### View
 ```html
 <aurelia-slickgrid grid-id="grid1" dataview.bind="dataview" grid.bind="gridObj"
     dataset.bind="dataset"
     grid-options.bind="gridOptions"
     column-definitions.bind="columnDefinitions"
-    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
-    asg-on-grid-state-service-changed.delegate="gridStateChanged($event.detail)">
+    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+    on-grid-state-service-changed.delegate="gridStateChanged($event.detail)">
   </aurelia-slickgrid>
 ```
 ##### ViewModel (recommended way)
@@ -170,33 +168,6 @@ Examples
 export class Example {
   gridStateChanged(gridState) {
     console.log(gridState);
-  }
-}
-```
-
-#### 2. Through `gridStateService:changed` Event Aggregator
-##### ViewModel
-```javascript
-import { autoinject } from 'aurelia-framework';
-import { Subscription, EventAggregator } from 'aurelia-event-aggregator';
-import { AureliaGridInstance, GridStateChange } from 'aurelia-slickgrid';
-
-@autoinject()
-export class Example {
-  aureliaGrid: AureliaGridInstance;
-  subscriber: Subscription;
-
-  constructor(private ea: EventAggregator) {
-    this.subscriber = this.ea.subscribe('gridStateService:changed', (data: GridStateChange) => console.log(data));
-  }
-
-  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
-    this.aureliaGrid = aureliaGrid;
-  }
-
-  detached() {
-    // don't forget to dispose of the subscriber
-    this.subscriber.dispose();
   }
 }
 ```
