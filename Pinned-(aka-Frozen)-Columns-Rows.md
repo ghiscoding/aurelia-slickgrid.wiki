@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 #### Index
 - [Columns/Rows Pinning Basic](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#columnsrows-pinning-basic)
 - [Rows Pinning starting from Bottom](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#rows-pinning-starting-from-bottom)
@@ -101,7 +103,7 @@ You can change the number of pinned columns/rows and even the pinning of columns
     column-definitions.bind="columnDefinitions" 
     grid-options.bind="gridOptions" 
     dataset.bind="dataset"
-    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 
