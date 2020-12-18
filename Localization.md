@@ -10,25 +10,7 @@ Install the `aurelia-i18n` library with a backend loader, typically `i18next-xhr
 ```javascript
 npm install aurelia-i18n i18next-xhr-backend
 ```
-#### Aurelia-CLI
-For the Aurelia-CLI, you will also need to add the following to your `aurelia.json` file
-```javascript
-{
-  "name": "i18next",
-  "path": "../node_modules/i18next/dist/umd",
-  "main": "i18next"
-},
-{
-  "name": "aurelia-i18n",
-  "path": "../node_modules/aurelia-i18n/dist/amd",
-  "main": "aurelia-i18n"
-},
-{
-  "name": "i18next-xhr-backend",
-  "path": "../node_modules/i18next-xhr-backend/dist/umd",
-  "main": "i18nextXHRBackend"
-},
-```
+
 ##### Main.ts
 ###### configure i18n loader with assets folder
 ```javascript
