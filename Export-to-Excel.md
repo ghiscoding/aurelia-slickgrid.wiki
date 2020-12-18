@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 #### index
 - [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-options)
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#column-definition-and-options)
