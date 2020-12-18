@@ -1,4 +1,4 @@
-##### updated doc to `2.x` version
+##### updated for version `3.0.0`
 
 ##### index
 - [filterBy](/ghiscoding/aurelia-slickgrid/wiki/GraphQL-Filtering#filterby)
@@ -42,7 +42,7 @@ Dealing with complex objects are a little bit more involving. Because of some li
 ##### Grid Definition example
 ```javascript
 import { autoinject } from 'aurelia-framework';
-import { GraphqlService } from 'aurelia-slickgrid';
+import { GraphqlService, GraphqlPaginatedResult, GraphqlServiceApi, } from '@slickgrid-universal/graphql';
 
 @autoinject()
 export class Example {
@@ -99,7 +99,7 @@ From the previous example, you can see that the `orderBy` keeps the (.) dot nota
 If you want to pass extra arguments outside of the `filterBy` argument, that will be used for the life of the grid. You can do so by using the `extraQueryArguments` which accept an array of field/value. For example, let say you want to load a grid of items that belongs to a particular user (with a `userId`). You can pass the `extraQueryArguments` to the `backendServiceApi` `options` property, like so
 
 ##### Component
-```javascript
+```ts
 this.gridOptions = {
     backendServiceApi: {
       service: new GraphqlService(),
