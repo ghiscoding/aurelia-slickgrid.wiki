@@ -217,7 +217,7 @@ There are multiple demos (WebPack, RequireJS, CLI, ...) that you can clone and r
 ### 8. Explore the Wiki page content
 The last step is really to explore all the pages that are available in this Wiki, all the documentation will be place in here and so you should visit it often. For example a good starter is to look at the following
 
-- for all the `Grid Options`, take a look at [Wiki - Grid Options](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/gridOption.interface.ts)
+- for all the `Grid Options`, take a look at [Wiki - Grid Options](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/gridOption.interface.ts)
 - [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
 - [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
 - [Filters](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
