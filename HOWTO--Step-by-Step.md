@@ -96,7 +96,7 @@ $cell-odd-background-color: lightyellow;
 $row-mouse-hover-color: lightgreen;
 
 /* make sure to add the @import the SlickGrid Bootstrap Theme AFTER the variables changes */
-import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
+@import '../node_modules/@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 ```
 
 ### 4. Include it in your App
