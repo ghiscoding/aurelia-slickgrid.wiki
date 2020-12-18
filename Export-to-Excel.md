@@ -235,7 +235,7 @@ If you have lots of data, you might want to show a spinner telling the user that
     dataset.bind="myDataset"
     on-before-export-to-excel.delegate="processing = true"
     on-after-export-to-excel.delegate="processing = false">
-  </aurelia-slickgrid>
+</aurelia-slickgrid>
 ```
 
 ### UI Sample
