@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 ### Description
 Aurelia-Slickgrid by default will use 2 rows to display each Column Headers, in some cases you might want to change that.
 
@@ -5,9 +7,9 @@ Aurelia-Slickgrid by default will use 2 rows to display each Column Headers, in 
 If you use SASS, you can simply change the `$header-row-count` variable and you're good to go. However, please note that this affects **all** your grids. If that is not what you want then keep reading.
 
 Example:
-```sass
+```scss
 $header-row-count: 2;
-@import '../node_modules/aurelia-slickgrid/dist/styles/sass/slickgrid-theme-bootstrap.scss';
+@import '../node_modules/@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 ```
 
 ### Change x rows for only 1 grid
