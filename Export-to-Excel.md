@@ -21,18 +21,23 @@ The Grid Menu already has the "Export to Excel" enabled by default, so you will 
 
 ### Grid Options
 You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export each cell. The Grid Menu also has the "Export to Excel" enabled by default. 
-```javascript
-this.gridOptions = {
-  enableExcelExport: true,
-  // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
-  excelExportOptions: {
-    exportWithFormatter: true
-  },
-  gridMenu: {
-    hideExportExcelCommand: false,        // false by default, so it's optional
-  }
-};
+```ts
+import { ExcelExportService } from '@slickgrid-universal/excel-export';
+
+initializeGrid() {
+  this.gridOptions = {
+    enableExcelExport: true,
+    // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+    excelExportOptions: {
+      exportWithFormatter: true
+    },
+    registerExternalResources: [new ExcelExportService()],
+    gridMenu: {
+      hideExportExcelCommand: false,        // false by default, so it's optional
+    }
+  };
 ```
+
 
 ### Column Definition and Options
 #### Column Definition
@@ -63,36 +68,41 @@ Inside the column definition there are couple of flags you can set in `excelExpo
 #### Behaviors
 - If you have a `headerKey` defined (for Translate (i18n)), it will use the translated value as the Header Title
 
-```javascript
-this.columnDefinitions = [
-  { id: 'id', name: 'ID', field: 'id', 
-    excludeFromExport: true // skip the "id" column from the export
-  },
-  { id: 'title', name: 'Title', field: 'id', headerKey: 'TITLE',
-    formatter: myCustomTitleFormatter,
-    exportWithFormatter: false // this Formatter will not be evaluated 
-  },
-  { id: 'start', name: 'Start', field: 'start', 
-    headerKey: 'START', 
-    formatter: Formatters.dateIso // this formatter will be used for the export
-  },
-  { id: 'finish', name: 'Finish', field: 'start', 
-    headerKey: 'FINISH', 
-    formatter: Formatters.dateIso // this formatter will be used for the export
-  },
-  { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED', 
-    formatter: Formatters.checkmark,              // will display a checkmark icon in the UI
-    customFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
-  }
-];
+```ts
+import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
-this.gridOptions = {
-  // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
-  excelExportOptions: {
-    exportWithFormatter: true
-  }
-};
+initializeGrid() {
+  this.columnDefinitions = [
+    { id: 'id', name: 'ID', field: 'id', 
+      excludeFromExport: true // skip the "id" column from the export
+    },
+    { id: 'title', name: 'Title', field: 'id', headerKey: 'TITLE',
+      formatter: myCustomTitleFormatter,
+      exportWithFormatter: false // this Formatter will not be evaluated 
+    },
+    { id: 'start', name: 'Start', field: 'start', 
+      headerKey: 'START', 
+      formatter: Formatters.dateIso // this formatter will be used for the export
+    },
+    { id: 'finish', name: 'Finish', field: 'start', 
+      headerKey: 'FINISH', 
+      formatter: Formatters.dateIso // this formatter will be used for the export
+    },
+    { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED', 
+      formatter: Formatters.checkmark,              // will display a checkmark icon in the UI
+      customFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
+    }
+  ];
+
+  this.gridOptions = {
+    // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+    excelExportOptions: {
+      exportWithFormatter: true
+    },
+    registerExternalResources: [new ExcelExportService()],
+  };
 ```
+
 What we can see from the example, is that it will use all Formatters (when exist) on this grid, except for the last column "Completed" since that column has explicitly defined `exportWithFormatter: false`
 
 ### Custom Column Width
@@ -114,7 +124,8 @@ this.gridOptions = {
   // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
   excelExportOptions: {
     customColumnWidth: 15,
-  }
+  },
+  registerExternalResources: [new ExcelExportService()],
 };
 ```
 
@@ -127,7 +138,8 @@ this.gridOptions = {
   excelExportOptions: {
     // you can customize how the header titles will be styled (defaults to Bold)
     columnHeaderStyle: { font: { bold: true, italic: true } }
-  }
+  },
+  registerExternalResources: [new ExcelExportService()],
 };
 ```
 
@@ -142,6 +154,7 @@ export class MyExample {
     this.columnDefinitions = [];
 
     this.gridOptions = {
+      registerExternalResources: [new ExcelExportService()],
       excelExportOptions: {
         // optionally pass a custom header to the Excel Sheet
         // a lot of the info can be found on Web Archive of Excel-Builder
@@ -182,17 +195,30 @@ You can use the export from the Grid Menu and/or you can simply create your own 
 
 ##### ViewModel
 The code below is just an example and it can be configured in many ways, see the `excelExportOptions`. 
-```javascript
-exportToFile() {
-  this.excelExportService.exportToExcel({
-    filename: 'myExport',
-    format: FileType.xlsx
-  });
+```ts
+import { ExcelExportService } from '@slickgrid-universal/excel-export';
+
+export class MySample {
+  excelExportService = new ExcelExportService();
+
+  initializeGrid() {
+    this.gridOptions = {
+      enableExcelExport: true,
+      registerExternalResources: [this.excelExportService],
+    };
+  }
+
+  exportToFile() {
+    this.excelExportService.exportToExcel({
+      filename: 'myExport',
+      format: FileType.xlsx
+    });
+  }
 }
 ```
 
 ### Show Loading Process Spinner
-If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `asg:onBeforeExportToFile` to start your spinner and then `asg:onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToFile` to start your spinner and then `onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
 
 ##### View
 ```html
@@ -204,19 +230,10 @@ If you have lots of data, you might want to show a spinner telling the user that
     grid-id="gridId" 
     column-definitions.bind="columnDefs" 
     grid-options.bind="gridOptions" 
-    dataset.bind="myDataset">
+    dataset.bind="myDataset"
+    on-before-export-to-excel.delegate="processing = true"
+    on-after-export-to-excel.delegate="processing = false">
   </aurelia-slickgrid>
-```
-##### ViewModel
-```ts
-export class MyExample() {
-  processing = false;
-
-  constructor(ea: EventAggregator) {
-    this.ea.subscribe(`asg:onBeforeExportToExcel`, () => processing = true);
-    this.ea.subscribe(`asg:onAfterExportToExcel`, () => processing = false);
-  }
-}
 ```
 
 ### UI Sample
