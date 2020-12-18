@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 #### Index
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/Sorting#usage)
 - [Sorting Complex Objects](/ghiscoding/aurelia-slickgrid/wiki/Sorting#how-to-sort-complex-objects)
@@ -84,7 +86,7 @@ You can update/change the Sorting dynamically (on the fly) via the `updateSortin
    columnDefinitions.bind="columnDefinitions" 
    gridOptions.bind="gridOptions"
    dataset.bind="dataset"
-   asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+   on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 
