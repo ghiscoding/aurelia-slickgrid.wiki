@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 ###### index
 - [Extra Query Arguments](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#extra-query-arguments)
 - [Changing/Updating Options Dynamically](/ghiscoding/aurelia-slickgrid/wiki/GraphQL#changingupdating-options-dynamically)
@@ -95,7 +97,7 @@ export interface GraphqlServiceOption extends BackendServiceOption {
 ```javascript
 import { autoinject } from 'aurelia-framework';
 import { HttpClient } from 'aurelia-http-client';
-import { GraphqlService } from 'aurelia-slickgrid';
+import { GraphqlService, GraphqlPaginatedResult, GraphqlServiceApi, } from '@slickgrid-universal/graphql';
 
 @autoinject()
 export class Example {
@@ -163,7 +165,7 @@ export class Example {
 ### Extra Query Arguments
 You can pass extra query arguments to the GraphQL query via the `extraQueryArguments` property defined in the `backendServiceApi.options`. For example let say you have a list of users and your GraphQL query accepts an optional `userId`, you can write it in code this way:
 ```ts
-this.gridOptions = {
+  this.gridOptions = {
       backendServiceApi: {
         service: new GraphqlService(),
 
@@ -211,6 +213,8 @@ You might want to change certain options dynamically, for example passing new se
 
 ##### Code Example
 ```ts
+import { GraphqlService, GraphqlPaginatedResult, GraphqlServiceApi, } from '@slickgrid-universal/graphql';
+
 export class Example {
   graphqlService: GraphqlService;
   columnDefinitions: Column[];
