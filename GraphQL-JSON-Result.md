@@ -37,7 +37,7 @@ export interface GraphqlResult {
 #### Users demo (with Pagination)
 If we consider that we defined a grid of Users and we provided the `datasetName: 'users'` with 3 defined columns (firstName, lastName, email), note that `id` will **always** be included as it is a requirement from SlickGrid itself and it must be unique ids. The JSON result could look like the following:
 
-```javascript
+```ts
 {
   "data": {
     "users": {
@@ -63,7 +63,7 @@ If we consider that we defined a grid of Users and we provided the `datasetName:
 
 #### Users demo (**without** Pagination)
 
-```javascript
+```ts
 {
   "data": {
     "users": [
