@@ -27,7 +27,7 @@ For example, let say your grid as the `gridId` of `mygrid`, with the following c
 
 You have to copy the id `mygrid` into the SASS code shown below (replace `mygrid` to your need). You also need to adjust the height in pixels, for 3 rows `55px` seems to be a good number to use. You can also move the sort indicators as shown below.
 
-```sass
+```scss
 #slickGridContainer-mygrid {
     .slickgrid-container .slick-header-columns {
         .slick-header-column {
