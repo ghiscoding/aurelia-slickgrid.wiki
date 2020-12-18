@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 #### index
 - [Add Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#add-an-item-row)
 - [Delete Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#delete-an-item-row)
@@ -24,7 +26,7 @@ Please note that you need to provide the `id` by yourself and remember that it h
     column-definitions.bind="columnDefs"
     grid-options.bind="gridOptions"
     dataset.bind="myDataset"
-    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
   </aurelia-slickgrid>
 ```
 
@@ -84,12 +86,12 @@ To delete a row, you can use `deleteItem(s)` and the pass the entire object(s) o
     column-definitions.bind="columnDefs"
     grid-options.bind="gridOptions"
     dataset.bind="myDataset"
-    asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+    on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
   </aurelia-slickgrid>
 ```
 
 ##### ViewModel
-```javascript
+```ts
 import { AureliaGridInstance} from 'aurelia-slickgrid';
 
 export class GridBasicComponent {
@@ -125,7 +127,7 @@ this.angularGrid.gridService.deleteItemById(123, {
 To update an item, you can use `updateItem(s)` and the pass the entire object(s) in this case it does not require you to know the row number, it will try to find the row by itself (it uses the "id" for that) and update the item. The other way would be to use `updateItemById` in which you need to provide the object `id` to update the item.
 
 ##### ViewModel
-```javascript
+```ts
 import { AureliaGridInstance } from 'aurelia-slickgrid';
 
 export class GridBasicComponent {
@@ -160,7 +162,7 @@ this.angularGrid.gridService.updateItem(newItem, {
 Upsert will do an Insert when not found or update if it found the item already exist in the grid. 
 
 ##### Component
-```javascript
+```ts
 import { AureliaGridInstance } from 'aurelia-slickgrid';
 
 export class GridBasicComponent {
