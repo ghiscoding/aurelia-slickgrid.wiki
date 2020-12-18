@@ -53,7 +53,19 @@ As you can see, you mainly need to define which service to use (GridODataService
   - this is meant to throttle the amount of requests sent to the backend (we don't really want to query every keystroke)
   - 700ms is the default when not provided
 
-##### Code
+##### View
+```html
+<aurelia-slickgrid grid-id="grid5"
+                     column-definitions.bind="columnDefinitions"
+                     grid-options.bind="gridOptions"
+                     dataset.bind="dataset"
+                     pagination-options.bind="paginationOptions"
+                     on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
+                     on-grid-state-changed.delegate="gridStateChanged($event.detail)">
+</aurelia-slickgrid>
+```
+
+##### ViewModel
 ```ts
 import { autoinject } from 'aurelia-framework';
 import { HttpClient } from 'aurelia-http-client';
