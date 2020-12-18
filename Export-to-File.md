@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 #### index
 - [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-options)
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#column-definition-and-options)
@@ -24,17 +26,24 @@ The Grid Menu already has the "Export to CSV" enabled by default, so you will se
 
 ### Grid Options
 You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export. The Grid Menu also has the "Export to CSV" enabled by default.
-```javascript
-this.gridOptions = {
-  // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
-  exportOptions: {
-    exportWithFormatter: true
-  },
-  gridMenu: {
-    showExportCsvCommand: true,           // true by default, so it's optional
-    showExportTextDelimitedCommand: true  // false by default, so if you want it, you will need to enable it
+```ts
+import { TextExportService } from '@slickgrid-universal/text-export';
+
+export class MyGrid {
+  initializeGrid() {
+    this.gridOptions = {
+      // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+      exportOptions: {
+        exportWithFormatter: true
+      },
+      registerExternalResources: [new TextExportService()],
+      gridMenu: {
+        showExportCsvCommand: true,           // true by default, so it's optional
+        showExportTextDelimitedCommand: true  // false by default, so if you want it, you will need to enable it
+      }
+    };
   }
-};
+}
 ```
 
 ### Column Definition and Options
@@ -54,36 +63,41 @@ Inside the column definition there are couple of flags you can set and also some
 - The file will automatically have the UTF-8 BOM encoding so that it works with Latin and even Unicode characters (see [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#ui-sample).
 > The UTF-8 BOM is a sequence of bytes (EF BB BF) that allows the reader to identify a file as being encoded in UTF-8.
 
-```javascript
-this.columnDefinitions = [
-  { id: 'id', name: 'ID', field: 'id',
-    excludeFromExport: true // skip the "id" column from the export
-  },
-  { id: 'title', name: 'Title', field: 'id', headerKey: 'TITLE',
-    formatter: myCustomTitleFormatter,
-    exportWithFormatter: false // this Formatter will not be evaluated
-  },
-  { id: 'start', name: 'Start', field: 'start',
-    headerKey: 'START',
-    formatter: Formatters.dateIso // this formatter will be used for the export
-  },
-  { id: 'finish', name: 'Finish', field: 'start',
-    headerKey: 'FINISH',
-    formatter: Formatters.dateIso // this formatter will be used for the export
-  },
-  { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED',
-    formatter: Formatters.checkmark,              // will display a checkmark icon in the UI
-    exportCustomFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
-  }
-];
+```ts
+import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
-this.gridOptions = {
-  // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
-  exportOptions: {
-    exportWithFormatter: true
-  }
-};
+initializeGrid() {
+  this.columnDefinitions = [
+    { id: 'id', name: 'ID', field: 'id', 
+      excludeFromExport: true // skip the "id" column from the export
+    },
+    { id: 'title', name: 'Title', field: 'id', headerKey: 'TITLE',
+      formatter: myCustomTitleFormatter,
+      exportWithFormatter: false // this Formatter will not be evaluated 
+    },
+    { id: 'start', name: 'Start', field: 'start', 
+      headerKey: 'START', 
+      formatter: Formatters.dateIso // this formatter will be used for the export
+    },
+    { id: 'finish', name: 'Finish', field: 'start', 
+      headerKey: 'FINISH', 
+      formatter: Formatters.dateIso // this formatter will be used for the export
+    },
+    { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED', 
+      formatter: Formatters.checkmark,              // will display a checkmark icon in the UI
+      customFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
+    }
+  ];
+
+  this.gridOptions = {
+    // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+    textExportOptions: {
+      exportWithFormatter: true
+    },
+    registerExternalResources: [new TextExportService()],
+  };
 ```
+
 What we can see from the example, is that it will use all Formatters (when exist) on this grid, except for the last column "Completed" since that column has explicitly defined `exportWithFormatter: false`
 
 ### Export from a Button Click Event
@@ -98,44 +112,33 @@ You can use the export from the Grid Menu and/or you can simply create your own 
 </button>
 ```
 
-##### Component
+##### ViewModel
 The code below is just an example and it can be configured in many ways, the delimiter used can also be anything you want.
-```javascript
-exportToFile(type = 'csv') {
-  this.exportService.exportToFile({
-    delimiter: (type === 'csv') ? DelimiterType.comma : DelimiterType.tab,
-    filename: 'myExport',
-    format: (type === 'csv') ? FileType.csv : FileType.txt
-  });
+```ts
+import { ExcelExportService } from '@slickgrid-universal/text-export';
+
+export class MySample {
+  textExportService = new TextExportService();
+
+  initializeGrid() {
+    this.gridOptions = {
+      enableExcelExport: true,
+      registerExternalResources: [this.textExportService],
+    };
+  }
+
+  exportToFile(type = 'csv') {
+    this.textExportService.exportToFile({
+      delimiter: (type === 'csv') ? DelimiterType.comma : DelimiterType.tab,
+      filename: 'myExport',
+      format: (type === 'csv') ? FileType.csv : FileType.txt
+    });
+  }
 }
 ```
 
-### Event Aggregators
-We added some Event Aggregators that could be helpful when starting an export to file. For example, user might want to display a spinner while exporting, to cover exactly, we added the following events:
-- `asg:onBeforeExportToFile`
-- `asg:onAfterExportToFile`
-
-#### ViewModel
-```javascript
-export class Example13 {
-  subOnBeforeExport: Subscription;
-  subOnAfterExport: Subscription;
-
-  constructor(private ea: EventAggregator) {}
-
-  attached() {
-    this.subOnBeforeExport = this.ea.subscribe('asg:onBeforeExportToFile', () => this.processing = true);
-    this.subOnAfterExport = this.ea.subscribe('asg:onAfterExportToFile', () => this.processing = false);
-  }
-
-  detached() {
-    this.subOnAfterExport.dispose();
-    this.subOnBeforeExport.dispose();
-  }
-```
-
 ### Show Loading Process Spinner
-If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `asg:onBeforeExportToFile` to start your spinner and then `asg:onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToFile` to start your spinner and then `onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
 
 ##### View
 ```html
@@ -147,19 +150,10 @@ If you have lots of data, you might want to show a spinner telling the user that
     grid-id="gridId" 
     column-definitions.bind="columnDefs" 
     grid-options.bind="gridOptions" 
-    dataset.bind="myDataset">
-  </aurelia-slickgrid>
-```
-##### ViewModel
-```ts
-export class MyExample() {
-  processing = false;
-
-  constructor(ea: EventAggregator) {
-    this.ea.subscribe(`asg:onBeforeExportToFile`, () => processing = true);
-    this.ea.subscribe(`asg:onAfterExportToFile`, () => processing = false);
-  }
-}
+    dataset.bind="myDataset"
+    on-before-export-to-text-file.delegate="processing = true"
+    on-after-export-to-text-file.delegate="processing = false">
+</aurelia-slickgrid>
 ```
 
 ### UI Sample
