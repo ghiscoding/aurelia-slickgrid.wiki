@@ -61,7 +61,7 @@ Inside the column definition there are couple of flags you can set and also some
 > The UTF-8 BOM is a sequence of bytes (EF BB BF) that allows the reader to identify a file as being encoded in UTF-8.
 
 ```ts
-import { ExcelExportService } from '@slickgrid-universal/excel-export';
+import { TextExportService } from '@slickgrid-universal/text-export';
 
 initializeGrid() {
   this.columnDefinitions = [
@@ -112,14 +112,14 @@ You can use the export from the Grid Menu and/or you can simply create your own 
 ##### ViewModel
 The code below is just an example and it can be configured in many ways, the delimiter used can also be anything you want.
 ```ts
-import { ExcelExportService } from '@slickgrid-universal/text-export';
+import { TextExportService } from '@slickgrid-universal/text-export';
 
 export class MySample {
   textExportService = new TextExportService();
 
   initializeGrid() {
     this.gridOptions = {
-      enableExcelExport: true,
+      enableTextExport: true,
       registerExternalResources: [this.textExportService],
     };
   }
@@ -154,5 +154,5 @@ If you have lots of data, you might want to show a spinner telling the user that
 ```
 
 ### UI Sample
-The Export to Excel handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo
+The Export to Text File handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo
 ![export-to-file](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)
