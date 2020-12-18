@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 #### Index
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
@@ -40,7 +42,7 @@ Some users might want to have 1 main single search for filtering the grid data i
                    column-definitions.bind="columnDefinitions"
                    grid-options.bind="gridOptions"
                    dataset.bind="dataset"
-                   asg-on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+                   on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
 </aurelia-slickgrid>
 ```
 
