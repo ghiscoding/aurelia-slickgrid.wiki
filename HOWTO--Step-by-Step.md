@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 ### Easiest Way to Get Started
 The easiest is to simply clone the [Aurelia-Slickgrid-Demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) project and run it from there... or if you really wish to start from scratch then follow the steps below.
 
