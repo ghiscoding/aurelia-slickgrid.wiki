@@ -17,18 +17,43 @@ With `Aurelia-CLI`, you will need to modify your `aurelia.json` file to add some
 ```json
 "dependencies": [
   "text",
+    {
+    "name": "multiple-select-modified",
+      "path": "../node_modules/multiple-select-modified/src",
+        "main": "multiple-select",
+          "resources": [
+            "multiple-select.css"
+          ]
+  },
   {
-    "name": "multiple-select",
-    "path": "../node_modules/aurelia-slickgrid/dist/lib/multiple-select",
-    "main": "multiple-select",
-    "resources": [
-      "multiple-select.css"
-    ]
+    "name": "@slickgrid-universal/excel-export",
+      "path": "../node_modules/@slickgrid-universal/excel-export/dist/commonjs",
+        "main": "index"
+  },
+  {
+    "name": "@slickgrid-universal/graphql",
+      "path": "../node_modules/@slickgrid-universal/graphql/dist/commonjs",
+        "main": "index"
+  },
+  {
+    "name": "@slickgrid-universal/odata",
+      "path": "../node_modules/@slickgrid-universal/odata/dist/commonjs",
+        "main": "index"
+  },
+  {
+    "name": "@slickgrid-universal/text-export",
+      "path": "../node_modules/@slickgrid-universal/text-export/dist/commonjs",
+        "main": "index"
+  },
+  {
+    "name": "@slickgrid-universal/common",
+      "path": "../node_modules/@slickgrid-universal/common/dist/commonjs",
+        "main": "index"
   },
   {
     "name": "jquery-ui-dist",
-    "path": "../node_modules/jquery-ui-dist",
-    "main": "jquery-ui"
+      "path": "../node_modules/jquery-ui-dist",
+        "main": "jquery-ui"
   }
 ]
 ```
@@ -43,21 +68,21 @@ Default compiled `css` (if you use the plain Bootstrap Theme CSS, you could simp
 ```html
 <link rel="stylesheet" type="text/css" href="scripts/css/font-awesome.min.css">
 <link rel="stylesheet" type="text/css" href="../node_modules/flatpickr/dist/flatpickr.min.css">
-<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
+<link rel="stylesheet" type="text/css" href="../node_modules/multiple-select-modified/src/multiple-select.css">
 
 <!-- Slickgrid Bootstrap theme, unless you use SASS import -->
-<link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css">
+<link rel="stylesheet" type="text/css" href="../node_modules/@slickgrid-universal/common/dist/styles/css/slickgrid-theme-bootstrap.css">
 ```
 ##### WebPack
 ```javascript
 import 'bootstrap/dist/css/bootstrap.css';
 import 'font-awesome/css/font-awesome.css';
 import 'flatpickr/dist/flatpickr.min.css';
-import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css';
-import 'aurelia-slickgrid/dist/lib/multiple-select/multiple-select.js';
+import 'multiple-select-modified/src/multiple-select.css';
+import 'multiple-select-modified/src/multiple-select.js';
 
 // if you use CSS instead of SASS
-import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css';
+import '@slickgrid-universal/common/dist/styles/css/slickgrid-theme-bootstrap.css';
 ```
 
 #### SASS (scss)
@@ -69,7 +94,7 @@ $cell-odd-background-color: lightyellow;
 $row-mouse-hover-color: lightgreen;
 
 /* make sure to add the @import the SlickGrid Bootstrap Theme AFTER the variables changes */
-@import '../node_modules/aurelia-slickgrid/dist/styles/sass/slickgrid-theme-bootstrap.scss';
+import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 ```
 
 ### 4. Include it in your App
@@ -123,9 +148,7 @@ To provide locales other than English (default locale), you have 2 options that 
     grid-id="grid1" 
     column-definitions.bind="columnDefinitions" 
     grid-options.bind="gridOptions" 
-    dataset.bind="dataset"
-    grid-height="400" 
-    grid-width="800">
+    dataset.bind="dataset">
 </aurelia-slickgrid>
 ```
 #### ViewModel
@@ -156,7 +179,9 @@ export class Example1 {
       { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', sortable: true, minWidth: 100 }
     ];
     this.gridOptions = {
-      enableAutoResize: false
+      enableAutoResize: false,
+      gridHeight: 600,
+      gridWidth: 800,
     };
   }
 
