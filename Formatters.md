@@ -186,6 +186,7 @@ loadGrid() {
     { id: 'price', field: 'price', params: { thousandSeparator: ',' } },
   ];
 
+  // or through grid options to make it global
   this.gridOptions = {
     autoResize: {
       containerId: 'demo-container',
