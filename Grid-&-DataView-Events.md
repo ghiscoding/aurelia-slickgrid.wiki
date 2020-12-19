@@ -79,8 +79,8 @@ export class GridExample {
 | on-item-deleted |
 | on-item-updated |
 | on-item-upserted |
-| on-before-resize |
-| on-after-resize |
+| on-grid-before-resize |
+| on-grid-after-resize |
 
 ### 2. Example with Bindable Grid/Dataview
 ##### View
