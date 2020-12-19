@@ -4,14 +4,14 @@
 The easiest is to simply clone the [Aurelia-Slickgrid-Demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) project and run it from there... or if you really wish to start from scratch then follow the steps below.
 
 ### 1. Install NPM Package
-Install the `Aurelia-Slickgrid`, `Bootstrap 3.x`, `Font-Awesome` and `jQuery 3.x` NPM packages with
+Install the `Aurelia-Slickgrid`, `Bootstrap 4.x`, `Font-Awesome` and `jQuery 3.x` NPM packages with
 ```bash
 npm install --save aurelia-slickgrid jquery bootstrap font-awesome
 # or with yarn add
 ```
-_Note: `Bootstrap` and `Font-Awesome` are both optional, you can use other libs too_
+_Note: `Bootstrap` and `Font-Awesome` are both optional, you can use any other libs too_
 
-### 2. For `Aurelia-CLI` with `RequireJS/SystemJS`, modify the `aurelia.json` file
+### 2. For `Aurelia-CLI` with `RequireJS`, modify the `aurelia.json` file
 #### For `WebPack` users, you can skip this step and continue at [step 3](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#3-css--sass-styles).
 With `Aurelia-CLI`, you will need to modify your `aurelia.json` file to add some of the packages that don't get auto-detected properly.
 
