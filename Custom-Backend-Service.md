@@ -5,9 +5,9 @@ The lib currently supports OData and GraphQL with built-in Services, if you want
 To create your own Custom Backend Service, I suggest you take the code of the [GraphqlService](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/services/graphql.service.ts) and rewrite the internal of each methods. The thing to remember is that you have to implement the `BackendService` as defined in the GraphqlService (`export class GraphqlService implements BackendService`). 
 
 You typically want to implement your service following these TypeScript interfaces
-- [backendService.interface.ts](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/backendService.interface.ts)
-- [backendServiceApi.interface.ts](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/backendServiceApi.interface.ts)
-- [backendServiceOption.interface.ts](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/backendServiceOption.interface.ts)
+- [backendService.interface.ts](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/common/src/interfaces)
+- [backendServiceApi.interface.ts](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/backendServiceApi.interface.ts)
+- [backendServiceOption.interface.ts](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/backendServiceOption.interface.ts)
 
 At the end of it, you'll have a Custom Backend Service that will be instantiated just like the GraphQL or OData that I've created, it should look similar to this (also note, try to avoid passing anything in the `constructor` of your Service to keep it usable by everyone)
 ```ts
