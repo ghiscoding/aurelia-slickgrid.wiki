@@ -1,3 +1,5 @@
+##### updated for version `3.0.0`
+
 ### Intro
 The lib currently supports OData and GraphQL with built-in Services, if you want to use and create a different and Custom Backend Service, then follow the steps below.
 
