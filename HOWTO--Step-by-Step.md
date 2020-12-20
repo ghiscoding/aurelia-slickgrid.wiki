@@ -19,23 +19,23 @@ With `Aurelia-CLI`, you will need to modify your `aurelia.json` file to add some
 ```json
 "dependencies": [
   "text",
-    {
+  {
     "name": "multiple-select-modified",
-      "path": "../node_modules/multiple-select-modified/src",
-        "main": "multiple-select",
-          "resources": [
-            "multiple-select.css"
-          ]
+    "path": "../node_modules/multiple-select-modified/src",
+    "main": "multiple-select",
+    "resources": [
+      "multiple-select.css"
+    ]
   },
   {
     "name": "@slickgrid-universal/common",
-      "path": "../node_modules/@slickgrid-universal/common/dist/commonjs",
-        "main": "index"
+    "path": "../node_modules/@slickgrid-universal/common/dist/commonjs",
+    "main": "index"
   },
   {
     "name": "jquery-ui-dist",
-      "path": "../node_modules/jquery-ui-dist",
-        "main": "jquery-ui"
+    "path": "../node_modules/jquery-ui-dist",
+    "main": "jquery-ui"
   }
 ]
 ```
