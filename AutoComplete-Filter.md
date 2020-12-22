@@ -65,6 +65,23 @@ export class GridBasicComponent {
 }
 ```
 
+### Collection Watch
+We can enable the collection watch via the column filter `enableCollectionWatch` flag, or if you use a `collectionAsync` then this will be enabled by default. The collection watch will basically watch for any changes applied to the collection (any mutation changes like `push`, `pop`, `unshift`, ...) and will also watch for the `filter.collection` array replace, when any changes happens then it will re-render the Select Filter with the updated collection list. This only applies when the `collection` is provided by the user.
+
+```ts
+this.columnDefinitions = [
+  {
+    id: 'title', name: 'Title', field: 'title',
+    filterable: true,
+    filter: {
+      collection: [ /* ... */ ],
+      model: Filters.autoComplete,
+      enableCollectionWatch: true,
+    }
+  }
+];
+```
+
 ### Filter Options (`AutocompleteOption` interface)
 All the available options that can be provided as `filterOptions` to your column definitions can be found under this [AutocompleteOption interface](/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/models/autocompleteOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI autocomplete library. 
 
