@@ -535,6 +535,23 @@ For example
   }
 ```
 
+### Collection Watch
+We can enable the collection watch via the column filter `enableCollectionWatch` flag, or if you use a `collectionAsync` then this will be enabled by default. The collection watch will basically watch for any changes applied to the collection (any mutation changes like `push`, `pop`, `unshift`, ...) and will also watch for the `filter.collection` array replace, when any changes happens then it will re-render the Select Filter with the updated collection list.
+
+```ts
+this.columnDefinitions = [
+  {
+    id: 'title', name: 'Title', field: 'title',
+    filterable: true,
+    filter: {
+      collection: [ /* ... */ ],
+      model: Filters.singleSelect,
+      enableCollectionWatch: true,
+    }
+  }
+];
+```
+
 ### Filter Options (`MultipleSelectOption` interface)
 All the available options that can be provided as `filterOptions` to your column definitions can be found under this [multipleSelectOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
 
