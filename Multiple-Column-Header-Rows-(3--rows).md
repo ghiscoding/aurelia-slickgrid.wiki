@@ -1,4 +1,4 @@
-##### updated to version `3.x`
+##### updated for version `3.x`
 
 ### Description
 Aurelia-Slickgrid by default will use 2 rows to display each Column Headers, in some cases you might want to change that.
