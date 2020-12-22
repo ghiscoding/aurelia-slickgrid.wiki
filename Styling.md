@@ -1,4 +1,4 @@
-##### updated for version `3.0.0`
+##### updated to version `3.x`
 
 ### CSS/SASS Styles
 Load the default Bootstrap theme style or scroll down for SASS customization.
