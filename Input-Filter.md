@@ -1,4 +1,4 @@
-##### updated for version `3.0.0`
+##### updated to version `3.x`
 
 #### Index
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#ui-usage)
