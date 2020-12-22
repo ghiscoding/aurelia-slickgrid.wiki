@@ -15,7 +15,7 @@ _Note: `Bootstrap` and `Font-Awesome` are both optional, you can use any other l
 #### For `WebPack` users, you can skip this step and continue at [step 3](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#3-css--sass-styles).
 With `Aurelia-CLI`, you will need to modify your `aurelia.json` file to add some of the packages that don't get auto-detected properly.
 
-**Note:** there are other dependencies, before "text", which I remove for brevity. 
+**Note:** there are other dependencies, before `"text"`, which I simply removed for brevity. 
 ```json
 "dependencies": [
   "text",
