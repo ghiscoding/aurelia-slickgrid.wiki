@@ -1,3 +1,5 @@
+##### updated to version `3.x`
+
 #### index
 - [Using built-in Themes](/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons#using-built-in-themes)
 - [Bare and Lite versions](/ghiscoding/aurelia-slickgrid/wiki/SVG-Icons#bare-and-lite-versions)
