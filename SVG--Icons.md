@@ -22,11 +22,11 @@ The Material & Salesforce Themes are now using SVGs for the icons used by the gr
 ##### with CSS
 ```scss
 /* style.css */
-@import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-bootstrap.css';
+@import '@slickgrid-universal/common/dist/styles/css/slickgrid-theme-bootstrap.css';
 
 /* or other Themes */
-// @import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-material.css'
-// @import 'aurelia-slickgrid/dist/styles/css/slickgrid-theme-salesforce.css'
+// @import '@slickgrid-universal/common/dist/styles/css/slickgrid-theme-material.css';
+// @import '@slickgrid-universal/common/dist/styles/css/slickgrid-theme-salesforce.css';
 ```
 
 ##### with SASS
@@ -35,11 +35,11 @@ The Material & Salesforce Themes are now using SVGs for the icons used by the gr
 $primary-color: green;
 
 /* style.scss */
-@import 'aurelia-slickgrid/dist/styles/sass/slickgrid-theme-bootstrap.scss';
+@import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 
 // or other Themes
-// @import 'aurelia-slickgrid/dist/styles/sass/slickgrid-theme-material.scss'
-// @import 'aurelia-slickgrid/dist/styles/sass/slickgrid-theme-salesforce.scss'
+// @import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-material.scss';
+// @import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-salesforce.scss';
 ```
 
 ### Bare and Lite versions
@@ -58,14 +58,14 @@ $icon-sort-font-size:   13px;
 $icon-sort-width:       13px;
 
 // then on the last line, import the Theme that you wish to override
-@import 'aurelia-slickgrid/dist/styles/sass/slickgrid-theme-bootstrap.scss';
+@import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 ```
 
 ##### with SVG
 ```scss
 // a simple utility that will encode a color with hash sign into a valid HTML URL (e.g. #red => %23red)
 // you could also skip the use of this and simply manually change # symbol to %23
-@import 'aurelia-slickgrid/dist/styles/sass/sass-utilities';
+@import '@slickgrid-universal/common/dist/styles/sass/sass-utilities';
 
 $primary-color: blue;
 
@@ -76,7 +76,7 @@ $icon-sort-font-size:   13px;
 $icon-sort-width:       13px;
 
 // then on the last line, import the Theme that you wish to override
-@import 'aurelia-slickgrid/dist/styles/sass/slickgrid-theme-material.scss';
+@import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-material.scss';
 ```
 
 ### How to change SVG color?
