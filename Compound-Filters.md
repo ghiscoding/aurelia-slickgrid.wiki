@@ -21,11 +21,11 @@ There are multiple types of compound filters available
 5. `Filters.compoundSlider` adds an Operator combine to a Slider Filter.
 
 ### SASS Styling
-You can change the `$flatpickr-bgcolor` and any of the `$compound-filter-X` SASS [variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss#L126) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Styling)
+You can change the `$flatpickr-bgcolor` and any of the `$compound-filter-X` SASS [variables](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss#L660) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Styling)
 
 ### How to use CompoundInput Filter
 Simply set the flag `filterable` to True and use the filter type `Filters.compoundInput`. Here is an example with a full column definition:
-```javascript
+```ts
 // define you columns, in this demo Effort Driven will use a Select Filter
 this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
@@ -49,7 +49,7 @@ The column definition `type` will affect the list of Operators shown, for exampl
 
 ### How to use CompoundDate Filter
 Again set the column definition flag `filterable: true` and use the filter type `Filters.compoundDate`. Here is an example with a full column definition:
-```javascript
+```ts
 // define you columns, in this demo Effort Driven will use a Select Filter
 this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
@@ -77,7 +77,7 @@ In that case, you will most probably have a Formatter and type representing the 
 
 For example, if we have an input date in UTC format and we want to display a Date ISO format to the screen (UI) in the date picker. 
 
-```javascript 
+```ts
 // define you columns, in this demo Effort Driven will use a Select Filter
 this.columnDefinitions = [      
   { id: 'title', name: 'Title', field: 'title' },
@@ -101,7 +101,7 @@ The date picker will automatically detect if the `type` or `outputType` has time
 
 For example, if we have an input date in UTC format and we want to display a Date ISO format with time to the screen (UI) and the date picker.
 
-```javascript
+```ts
 // define you columns, in this demo Effort Driven will use a Select Filter
 this.columnDefinitions = [
   { id: 'title', name: 'Title', field: 'title' },
@@ -121,7 +121,7 @@ this.gridOptions = {
 ```
 
 #### Filter Options (`FlatpickrOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/flatpickrOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the [Flatpickr](https://flatpickr.js.org/) library. 
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/flatpickrOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the [Flatpickr](https://flatpickr.js.org/) library. 
 
 ```ts
 filter: {
