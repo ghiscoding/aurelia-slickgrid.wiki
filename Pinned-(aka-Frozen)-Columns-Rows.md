@@ -1,4 +1,4 @@
-##### updated for version `3.0.0`
+##### updated for version `3.x`
 
 #### Index
 - [Columns/Rows Pinning Basic](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#columnsrows-pinning-basic)
