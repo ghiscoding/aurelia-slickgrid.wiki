@@ -1,5 +1,3 @@
-##### Requires at least version `2.13.x`
-
 #### Index
 - [Using an Inclusive Range](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-an-inclusive-range-default-is-exclusive)
 - [Using 2 dots (..) notation](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters#using-2-dots--notation)
