@@ -54,8 +54,8 @@ export class MyExample {
   @bindable() searchValue: string;
 
   aureliaGrid: AureliaGridInstance;
-  grid: any;
-  dataView: any;
+  grid: SlickGrid;
+  dataView: SlickDataView;
   columnDefinitions: Column[];
   gridOptions: GridOption;
   dataset: any[];
