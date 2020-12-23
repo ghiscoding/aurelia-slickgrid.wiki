@@ -32,7 +32,7 @@ Since version `2.x`, we can now access the Slick `Grid` & `DataView` objects dir
 ```
 
 ##### Component
-```javascript
+```ts
 import { AureliaGridInstance, Column, GridOption } from 'aurelia-slickgrid';
 
 export class MyApp {
