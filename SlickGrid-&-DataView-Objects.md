@@ -1,4 +1,4 @@
-##### updated for version `3.0.0`
+##### updated for version `3.x`
 
 ##### index
 - [Grid, DataView objects through AureliaGridCreated](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects#grid--dataview-objects-through-aureliagridcreated)
@@ -41,8 +41,8 @@ export class MyApp {
   gridOptions: GridOption;
   dataset: any[];
   isAutoEdit = true;
-  gridObj: any;
-  dataViewObj: any;
+  gridObj: SlickGrid;
+  dataViewObj: SlickDataView;
 
 
   aureliaGridReady(aureliaGrid: AureliaGridInstance) {
@@ -72,29 +72,22 @@ export class MyApp {
 
 ### Grid & DataView objects & Services through `instances` bindable
 You could also get all the Service instances via the new `instances` bindable property
-```ts
+```html
 <aurelia-slickgrid grid-id="grid19" 
     column-definitions.bind="columnDefinitions" 
     grid-options.bind="gridOptions"
     dataset.bind="dataset"
     extensions.bind="extensions"
     instances.bind="aureliaGrid">
-  </aurelia-slickgrid>
+</aurelia-slickgrid>
 ```
 
 ##### Component
-```javascript
+```ts
 import { AureliaGridInstance, Column, GridOption } from 'aurelia-slickgrid';
 
 export class MyApp {
   aureliaGrid: AureliaGridInstance;
-
-  exportToExcel() {
-    this.aureliaGrid.excelExportService.exportToExcel({
-      filename: 'Export',
-      format: FileType.xlsx
-    });
-  }
 
   /** Change dynamically `autoEdit` grid options */
   setAutoEdit(isAutoEdit) {
