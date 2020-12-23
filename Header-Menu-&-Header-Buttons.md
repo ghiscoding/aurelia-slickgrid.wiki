@@ -1,5 +1,3 @@
-##### updated doc to `2.x` version
-
 ### Demo
 
 #### Header Button Plugin
