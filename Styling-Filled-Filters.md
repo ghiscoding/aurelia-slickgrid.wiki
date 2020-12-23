@@ -6,7 +6,7 @@ You can style any (or all) of the Filter(s) when they have value, the lib will a
 ## Code example
 For example, the print screen shown earlier was styled using this piece of SASS (`.scss`) code. Also note that the demo adds a Font-Awesome icon which can be used with `font-family: "FontAwesome"` and the relevent unicode character, for example the filter icon is `content: " \f0b0"`. You can basically add a lot of different styling to your populated filters. 
 
-```sass
+```scss
 $filter-filled-bg-color: darkorange;
 
 .search-filter.filled {
