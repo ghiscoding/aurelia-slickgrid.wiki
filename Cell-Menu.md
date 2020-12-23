@@ -187,7 +187,7 @@ this.columnDefinitions = [
 
 ### How to Disable the Cell Menu?
 You can disable the Cell Menu, by calling `enableCellMenu: false` from the Grid Options.
-```javascript
+```ts
 this.gridOptions = {
    enableCellMenu: false
 };
