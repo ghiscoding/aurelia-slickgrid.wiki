@@ -537,7 +537,9 @@ For example
 ```
 
 ### Collection Watch
-We can enable the collection watch via the column filter `enableCollectionWatch` flag, or if you use a `collectionAsync` then this will be enabled by default. The collection watch will basically watch for any changes applied to the collection (any mutation changes like `push`, `pop`, `unshift`, ...) and will also watch for the `filter.collection` array replace, when any changes happens then it will re-render the Select Filter with the updated collection list.
+We can enable the collection watch via the column filter `enableCollectionWatch` flag, or if you use a `collectionAsync` then this will be enabled by default. The collection watch will basically watch for any changes applied to the collection (any mutation changes like `push`, `pop`, `unshift`, ...) and will also watch for the `filter.collection` array replace, when any changes happens then it will re-render the Select Filter with the updated collection list. 
+
+_For a live demo, visit [Example 3](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid/example3) and click on "Add Item" button, then open the "Prerequisites" Filter and you will see the collection includes the newly added Task._
 
 ```ts
 this.columnDefinitions = [
