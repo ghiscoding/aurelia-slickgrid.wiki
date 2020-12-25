@@ -1,6 +1,7 @@
-##### updated for version `3.0.0`
+##### updated for version `3.x`
 
 #### index
+- [Installation](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#installation)
 - [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-options)
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#column-definition-and-options)
 - [Custom Column Width](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#custom-column-width)
@@ -29,7 +30,7 @@ npm install @slickgrid-universal/excel-export
 # or with yarn
 yarn add @slickgrid-universal/excel-export
 ```
-Then register it in your grid option, see [Grid Options]() below.
+Then register it in your grid option, see [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-options) below.
 
 ### Grid Options
 You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export each cell. The Grid Menu also has the "Export to Excel" enabled by default. 
