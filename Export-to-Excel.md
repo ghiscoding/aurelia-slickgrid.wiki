@@ -19,9 +19,17 @@ You can Export to Excel, it will create an Excel file with the `.xlsx` default e
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
-### Grid Menu (hamburger menu)
-The Grid Menu already has the "Export to Excel" enabled by default, so you will see it automatically in your Grid Menu. You still have the options to show/hide from the Grid Menu if you wish
-- `hideExportExcelCommand` false by default, so it's optional
+### Installation
+With latest version of Aurelia-Slickgrid, Excel Export is now an optional package and so you need to install it if you plan on using it
+#### Download NPM Package
+```shell
+# with npm
+npm install @slickgrid-universal/excel-export
+
+# or with yarn
+yarn add @slickgrid-universal/excel-export
+```
+Then register it in your grid option, see [Grid Options]() below.
 
 ### Grid Options
 You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export each cell. The Grid Menu also has the "Export to Excel" enabled by default. 
@@ -42,6 +50,9 @@ initializeGrid() {
   };
 ```
 
+### Grid Menu (hamburger menu)
+The Grid Menu will have the "Export to Excel" if you enable it in your grid options after that you will see it automatically in your Grid Menu. You still have the options to show/hide from the Grid Menu if you wish
+- `hideExportExcelCommand` false by default, so it's optional
 
 ### Column Definition and Options
 #### Column Definition
