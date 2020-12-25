@@ -3,7 +3,7 @@
 #### index
 - [Installation](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#installation)
 - [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-options)
-- [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-menu)
+- [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-menu-hamburger-menu)
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#column-definition-and-options)
 - [Custom Column Width](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#custom-column-width)
 - [Styling the Header Titles](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#styling-the-header-titles)
