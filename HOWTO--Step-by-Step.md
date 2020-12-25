@@ -209,10 +209,19 @@ The best way to get started is to clone the [Aurelia-Slickgrid-demos](https://gi
   - [Bootstrap 3 - examples repo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs3-demo-with-locales) (without `I18N` Service)
 - [Bootstrap 4 demo](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs4-demo) (with `I18N` Service)
 
-### 11. Missing Features? (fear not)
+### 11. Add Optional Feature like Excel Export
+Since version 3.0.0, the Excel Export is now an optional package and if you want to use it then you'll need to install it via npm from the monorepo library with `npm install @slickgrid-universal/excel-export`. Refer to the [Excel Export - Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel) for more info.
+
+Here's a quick list of some of these optional packages
+- [@slickgrid-universal/excel-export](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/excel-export)
+- [@slickgrid-universal/text-export](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/text-export)
+- [@slickgrid-universal/graphql](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/graphql)
+- [@slickgrid-universal/odata](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/odata)
+
+### 12. Missing Features? (fear not)
 What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid`? Fear not and directly use the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-Slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-Slickgrid/wiki/Grid-&-DataView-Events)
 
-### 12. Having some issues?
+### 13. Having some issues?
 After reading all this HOW TO, what if you have an issue with the grid? 
 Please start by searching any related [issues](/ghiscoding/aurelia-slickgrid/issues). If you can't find anything in the issues log and you made sure to also look through the multiple [wiki](/ghiscoding/aurelia-slickgrid/wiki) pages as well, then go ahead and fill in a [new issue](/ghiscoding/aurelia-slickgrid/issues/new) and we'll try to help.
 
