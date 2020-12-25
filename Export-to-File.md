@@ -1,4 +1,4 @@
-##### updated for version `3.0.0`
+##### updated for version `3.x`
 
 #### index
 - [Installation](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#installation)
