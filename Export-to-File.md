@@ -1,7 +1,9 @@
 ##### updated for version `3.0.0`
 
 #### index
+- [Installation](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#installation)
 - [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-options)
+- [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-menu)
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#column-definition-and-options)
 - [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#export-from-a-button-click-event)
 - [Event Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#event-aggregators)
@@ -18,10 +20,17 @@ You can Export to File in 2 formats (csv/txt), the following formats are current
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
-### Grid Menu (hamburger menu)
-The Grid Menu already has the "Export to CSV" enabled by default, so you will see it automatically in your Grid Menu. You still have the options to show or hide the 2 types of export
-- `showExportCsvCommand` true by default, so it's optional
-- `showExportTextDelimitedCommand` false by default, so if you want it, you will need to enable it
+### Installation
+With latest version of Aurelia-Slickgrid, Excel Export is now an optional package and so you need to install it if you plan on using it
+#### Download NPM Package
+```shell
+# with npm
+npm install @slickgrid-universal/excel-export
+
+# or with yarn
+yarn add @slickgrid-universal/excel-export
+```
+Then register it in your grid option, see [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-options) below.
 
 ### Grid Options
 You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export. The Grid Menu also has the "Export to CSV" enabled by default.
@@ -44,6 +53,12 @@ export class MyGrid {
   }
 }
 ```
+
+### Grid Menu (hamburger menu)
+The Grid Menu already has the "Export to CSV" enabled by default, so you will see it automatically in your Grid Menu. You still have the options to show or hide the 2 types of export
+- `showExportCsvCommand` true by default, so it's optional
+- `showExportTextDelimitedCommand` false by default, so if you want it, you will need to enable it
+
 
 ### Column Definition and Options
 #### Options
