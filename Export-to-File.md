@@ -3,7 +3,7 @@
 #### index
 - [Installation](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#installation)
 - [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-options)
-- [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-menu)
+- [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-menu-hamburger-menu)
 - [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#column-definition-and-options)
 - [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#export-from-a-button-click-event)
 - [Event Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#event-aggregators)
