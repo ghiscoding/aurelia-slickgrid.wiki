@@ -210,7 +210,7 @@ The best way to get started is to clone the [Aurelia-Slickgrid-demos](https://gi
 - [Bootstrap 4 demo](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs4-demo) (with `I18N` Service)
 
 ### 11. Add Optional Feature like Excel Export
-Since version 3.0.0, the Excel Export is now an optional package and if you want to use it then you'll need to install it via npm from the monorepo library with `npm install @slickgrid-universal/excel-export`. Refer to the [Excel Export - Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel) for more info.
+Starting with version 3.0.0, the Excel Export is now an optional package and if you want to use it then you'll need to install it via npm from the monorepo library with `npm install @slickgrid-universal/excel-export`. Refer to the [Excel Export - Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel) for more info.
 
 Here's a quick list of some of these optional packages
 - [@slickgrid-universal/excel-export](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/excel-export)
