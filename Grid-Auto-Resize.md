@@ -143,7 +143,8 @@ export class MyComponent {
 ### Why is my grid not resizing?
 1. Have you put your grid in a `<div>` container referenced in your `autoResize` grid options?
 2. I have the container defined but it still doesn't resize, why?
-#### Possible reason
+
+#### Possible reason 1
 This feature uses `window.resize` event and if you change the size of your DIV programmatically, it will **not** change the size of your grid, mainly because that action did not trigger a `window.resize` event. However to circumvent this issue, you can call the auto-resize of the grid manually with the `ResizerService`. For example, we change the DIV CSS classes to use a different Bootstrap container size, that won't trigger an event and we have to manually call the resize, below is the code to do that.
 
 ```ts
@@ -161,3 +162,6 @@ This feature uses `window.resize` event and if you change the size of your DIV p
     this.aureliaGrid.resizerService.resizeGrid();
   }
 ```
+
+#### Possible reason 2
+The resizer is not perfect and the DOM elements might not always show the correct height/width, in some cases certain `<div>` could show in the UI but return a height of `0px` and that will throw off the resizer. If that is your problem then search for the `clearfix` hack, this css trick [article](https://css-tricks.com/snippets/css/clear-fix/) might help you with that.
