@@ -5,7 +5,6 @@
     * [Migration from 2.x to 3.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x)
 * Installation
     * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
-    * [NPM Package](/ghiscoding/aurelia-slickgrid/wiki/Download-and-Install-it)
     * [Exclude 3rd party libs](/ghiscoding/aurelia-slickgrid/wiki/Exclude-3rd-Party-libs)
     * [Export to Excel with SystemJS](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel-with-SystemJS)
 * Styling
