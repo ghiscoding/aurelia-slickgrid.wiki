@@ -106,6 +106,19 @@ export class MyComponent {
 }
 ```
 
+### Calculate Size by Container or Window
+The default way of calculating the available size is by the window element but in some rare case you might need to calculate by the container element.
+So if you do want to calculate the size by the container, then you can write it as shown below (for more info, see Angular-Slickgrid issue [#175](https://github.com/ghiscoding/Angular-Slickgrid/issues/175))
+
+```ts
+this.gridOptions = {
+  enableAutoResize: true,
+  autoResize: {
+    calculateAvailableSizeBy: 'container'  // the 2 options would be 'container' | 'window'
+  }
+}
+```
+
 ### Resize the Grid with fixed Dimensions
 You can call `resizeGrid()` method at any point in time by passing dimensions as the 2nd argument of that method, that would in terms bypass the auto-resize (if enabled that is). 
 
