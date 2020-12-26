@@ -1,11 +1,11 @@
-##### updated for version `3.0.0`
+##### updated for version `3.x`
 
 ##### index
 - [Global Options](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#global-autoresize-options)
 - [Delay a Grid Resize](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#delay-a-grid-resize)
 - [Last Resize Dimension](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#last-resize-dimensions)
 - [Pause Resizer](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#pause-the-resizer-when-auto-resize-is-enabled)
-- [Calculate Size by Container or Window](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#calculate-size-by-container-or-window)
+- [Calculate Size by Container or Window Element](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#calculate-size-by-container-or-window-element)
 - [Resize Grid with Fixed Dimensions](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#resize-the-grid-with-fixed-dimensions)
 - [Troubleshooting](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#troubleshooting)
 
@@ -107,7 +107,7 @@ export class MyComponent {
 }
 ```
 
-### Calculate Size by Container or Window
+### Calculate Size by Container or Window Element
 The default way of calculating the available size is by the window element but in some rare case you might need to calculate by the container element.
 So if you do want to calculate the size by the container, then you can write it as shown below (for more info, see Angular-Slickgrid issue [#175](https://github.com/ghiscoding/Angular-Slickgrid/issues/175))
 
