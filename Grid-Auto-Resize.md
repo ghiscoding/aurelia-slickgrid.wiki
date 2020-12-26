@@ -21,7 +21,7 @@ Almost all grids from the demos are using the auto-resize feature, and the featu
 All you need to do is enable the Grid Option `enableAutoResize: true` and provide necessary information in the `autoResize`, at minimum you should provide your container name. 
 ##### View
 ```html
-<div id="demo-container">
+<div class="demo-container">
     <aurelia-slickgrid 
         grid-id="gridId" 
         column-definitions.bind="columnDefinitions" 
@@ -38,7 +38,7 @@ this.columnDefinitions = [
 
 this.gridOptions = {
   autoResize: {
-    containerId: 'demo-container'
+    container: '.demo-container' // container selector
   },
   enableAutoResize: true
 };
