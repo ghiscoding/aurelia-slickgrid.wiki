@@ -108,6 +108,21 @@ export class MyComponent {
 }
 ```
 
+### Add Grid Min/Max Height/Width 
+You can set some values for minimum, maximum grid height and width that will be analyzed while executing the calculate available space for the grid.
+
+```ts
+this.gridOptions = {
+  enableAutoResize: true,
+  autoResize: {
+    maxHeight: 600,
+    minHeight: 250,
+    maxWidth: 800,
+    minWidth: 200;
+  }
+}
+```
+
 ### Add some Padding to the Calculation
 Sometime the resizer is very close to the perfect size but you can just want to remove a bit more pixels for the total calculation, you can do that by simply adding paddings as shown below
 
