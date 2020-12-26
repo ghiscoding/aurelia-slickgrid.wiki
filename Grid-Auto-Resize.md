@@ -5,6 +5,7 @@
 - [Delay a Grid Resize](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#delay-a-grid-resize)
 - [Last Resize Dimension](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#last-resize-dimensions)
 - [Pause Resizer](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#pause-the-resizer-when-auto-resize-is-enabled)
+- [Add some Padding to the Calculation](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#add-some-padding-to-the-calculation)
 - [Calculate Size by Container or Window Element](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#calculate-size-by-container-or-window-element)
 - [Resize Grid with Fixed Dimensions](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#resize-the-grid-with-fixed-dimensions)
 - [Troubleshooting](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#troubleshooting)
@@ -103,6 +104,19 @@ export class MyComponent {
   togglePauseResizer() {
     this.resizerPaused = !this.resizerPaused;
     this.aureliaGrid.resizerService.pauseResizer(this.resizerPaused);
+  }
+}
+```
+
+### Add some Padding to the Calculation
+Sometime the resizer is very close to the perfect size but you can just want to remove a bit more pixels for the total calculation, you can do that by simply adding paddings as shown below
+
+```ts
+this.gridOptions = {
+  enableAutoResize: true,
+  autoResize: {
+    rightPadding: 20,  // note that there's no left option since we don't control the grid position
+    bottomPadding: 25, // a good example of this usage is when the user adds Pagination, it adds a bottomPadding of about 30px 
   }
 }
 ```
