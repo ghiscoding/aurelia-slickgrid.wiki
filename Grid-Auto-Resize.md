@@ -5,8 +5,9 @@
 - [Delay a Grid Resize](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#delay-a-grid-resize)
 - [Last Resize Dimension](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#last-resize-dimensions)
 - [Pause Resizer](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#pause-the-resizer-when-auto-resize-is-enabled)
-- [Troubleshooting](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#troubleshooting)
+- [Calculate Size by Container or Window](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#calculate-size-by-container-or-window)
 - [Resize Grid with Fixed Dimensions](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#resize-the-grid-with-fixed-dimensions)
+- [Troubleshooting](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#troubleshooting)
 
 ### Description
 Almost all grids from the demos are using the auto-resize feature, and the feature does what its name suggest, it resizes the grid to fill entirely within the container it is contained. It also automatically resizes when the user changes its browser size. 
