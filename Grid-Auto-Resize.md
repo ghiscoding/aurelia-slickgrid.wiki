@@ -32,9 +32,7 @@ All you need to do is enable the Grid Option `enableAutoResize: true` and provid
 ```
 
 ```ts
-this.columnDefinitions = [
-  // ... 
-];
+this.columnDefinitions = [/*...*/];
 
 this.gridOptions = {
   autoResize: {
