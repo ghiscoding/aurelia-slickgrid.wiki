@@ -1,7 +1,7 @@
 #### index
   - [Editor Options (multipleSelectOption interface)](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#editor-options-multipleselectoption-interface)
   - [Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#complex-object)
-  - [Collection Async Load](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-async-load)
+  - [Collection Async Load (same as Select Filter)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-async-load)
   - [Collection Override](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-override)
   - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-label-prefixsuffix)
   - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-label-render-html)
