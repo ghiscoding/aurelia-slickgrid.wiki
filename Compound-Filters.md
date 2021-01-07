@@ -136,6 +136,7 @@ filter: {
 ### Date Picker - Flatpickr Localization
 In order to use different locale, you will have to import whichever Flatpickr locale you need. The best place to do these imports is in your App Module so it's global and you do it only once.
 
+##### with WebPack
 ```ts
 import { Aurelia } from 'aurelia-framework';
 import { GridOption } from 'aurelia-slickgrid';
@@ -145,4 +146,12 @@ export function configure(aurelia: Aurelia) {
     // load necessary Flatpickr Locale(s), but make sure it's imported AFTER loading Aurelia-Slickgrid plugin
     import('flatpickr/dist/l10n/fr');
   });
+```
+
+##### with RequireJS
+```diff
+<template>
+  <require from="bootstrap/css/bootstrap.css"></require>
++ <require from="https://npmcdn.com/flatpickr/dist/l10n/fr.js"></require>
+</template>
 ```
