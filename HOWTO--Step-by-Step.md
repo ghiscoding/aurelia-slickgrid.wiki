@@ -118,6 +118,9 @@ To provide locales other than English (default locale), you have 2 options that 
 1. Using [Custom Locale](/ghiscoding/aurelia-slickgrid/wiki/Localization-with-Custom-Locales), that is when you use **only 1** locale (other thank English)... this is a new feature starting from version `2.10.0` and up.
 2. Using [Localization with I18N](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization), that is when you want to use multiple locales dynamically. 
 
+#### Date Picker - Flatpickr Localization
+If you use multiple locale, you will also need to import necessary Flatpickr Locale, for more info see this [Flatpickr Localization Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#date-picker---flatpickr-localization)
+
 ### 6. Create a basic grid
 #### View
 ```html
