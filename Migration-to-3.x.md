@@ -40,6 +40,21 @@ or in the View (with RequireJS)
 + <link rel="stylesheet" type="text/css" href="../node_modules/multiple-select-modified/src/multiple-select.css">
 ```
 
+#### Flatpickr Localization (date picker)
+If you use multiple locales, you will need to import Flatpickr Locale yourself and **after** Aurelia-Slickgrid is ready in your `main.ts` file.
+
+```ts
+// main.ts
+import { Aurelia } from 'aurelia-framework';
+import { GridOption } from 'aurelia-slickgrid';
+
+export function configure(aurelia: Aurelia) {
+  aurelia.use.plugin(PLATFORM.moduleName('aurelia-slickgrid'), (config) => {
+    // load necessary Flatpickr Locale(s), but make sure it's imported AFTER loading Aurelia-Slickgrid plugin
++    import('flatpickr/dist/l10n/fr');
+  });
+```
+
 ### Interfaces
 - renamed `CheckboxSelector` interface to `CheckboxSelectorOption`
 - renamed `EditorValidatorOutput` interface to `EditorValidationResult`
