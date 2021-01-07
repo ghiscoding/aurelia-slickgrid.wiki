@@ -60,7 +60,7 @@ export function configure(aurelia: Aurelia) {
 ```diff
 <template>
   <require from="bootstrap/css/bootstrap.css"></require>
-+  <require from="https://npmcdn.com/flatpickr/dist/l10n/fr.js"></require>
++ <require from="https://npmcdn.com/flatpickr/dist/l10n/fr.js"></require>
 </template>
 ```
 
