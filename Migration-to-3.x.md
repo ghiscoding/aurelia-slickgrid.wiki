@@ -43,7 +43,7 @@ or in the View (with RequireJS)
 #### Flatpickr Localization (date picker)
 If you use multiple locales, you will need to import Flatpickr Locale yourself and **after** Aurelia-Slickgrid is ready in your `main.ts` file.
 
-```ts
+```diff
 // main.ts
 import { Aurelia } from 'aurelia-framework';
 import { GridOption } from 'aurelia-slickgrid';
