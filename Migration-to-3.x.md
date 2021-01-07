@@ -50,7 +50,7 @@ import { GridOption } from 'aurelia-slickgrid';
 
 export function configure(aurelia: Aurelia) {
   aurelia.use.plugin(PLATFORM.moduleName('aurelia-slickgrid'), (config: { options: GridOption }) => {
-    // load necessary Flatpickr Locale(s), but make sure it's imported AFTER loading Aurelia-Slickgrid plugin
++    // load necessary Flatpickr Locale(s), but make sure it's imported AFTER loading Aurelia-Slickgrid plugin
 +    import('flatpickr/dist/l10n/fr');
   });
 ```
