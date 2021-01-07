@@ -43,6 +43,7 @@ or in the View (with RequireJS)
 #### Flatpickr Localization (date picker)
 If you use multiple locales, you will need to import Flatpickr Locale yourself and **after** Aurelia-Slickgrid is ready in your `main.ts` file.
 
+##### with WebPack
 ```diff
 // main.ts
 import { Aurelia } from 'aurelia-framework';
@@ -53,6 +54,14 @@ export function configure(aurelia: Aurelia) {
 +    // load necessary Flatpickr Locale(s), but make sure it's imported AFTER loading Aurelia-Slickgrid plugin
 +    import('flatpickr/dist/l10n/fr');
   });
+```
+
+##### with RequireJS
+```diff
+<template>
+  <require from="bootstrap/css/bootstrap.css"></require>
++  <require from="https://npmcdn.com/flatpickr/dist/l10n/fr.js"></require>
+</template>
 ```
 
 ### Interfaces
