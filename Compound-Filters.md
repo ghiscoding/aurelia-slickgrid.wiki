@@ -4,6 +4,7 @@
 - [Compound Input Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compoundinput-filter)
 - [Compound Date Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compounddate-filter)
   - [Filter Options (`FlatpickrOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#filter-options-flatpickroption-interface)
+  - [Flatpickr Localization](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#date-picker---flatpickr-localization)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
 ### Description
@@ -130,4 +131,18 @@ filter: {
     minDate: 'today'
   } as FlatpickrOption
 }
+```
+
+### Date Picker - Flatpickr Localization
+In order to use different locale, you will have to import whichever Flatpickr locale you need. The best place to do these imports is in your App Module so it's global and you do it only once.
+
+```ts
+import { Aurelia } from 'aurelia-framework';
+import { GridOption } from 'aurelia-slickgrid';
+
+export function configure(aurelia: Aurelia) {
+  aurelia.use.plugin(PLATFORM.moduleName('aurelia-slickgrid'), (config) => {
+    // load necessary Flatpickr Locale(s), but make sure it's imported AFTER loading Aurelia-Slickgrid plugin
+    import('flatpickr/dist/l10n/fr');
+  });
 ```
