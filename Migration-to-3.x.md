@@ -41,7 +41,7 @@ or in the View (with RequireJS)
 ```
 
 #### Flatpickr Localization (date picker)
-If you use multiple locales, you will need to import Flatpickr Locale yourself and **after** Aurelia-Slickgrid is ready in your `main.ts` file with WebPack or in your App template with RequireJS. The reason we now to do this is to avoid bundling all the Flatpickr Locales (60+) in your prod build (the previous Aurelia-Slickgrid version actually doing just that).
+If you use multiple locales, you will need to import Flatpickr Locale yourself and **after** Aurelia-Slickgrid is ready in your `main.ts` file with WebPack or in your App template with RequireJS. The reason we now have to do this, is to avoid bundling all the Flatpickr Locales (60+) in your prod build (the previous Aurelia-Slickgrid version was actually doing just that since I found that out recently).
 
 ##### with WebPack
 ```diff
