@@ -33,7 +33,7 @@
         * [Single Search Filter](/ghiscoding/aurelia-slickgrid/wiki/Single-Search-Filter)
 * [Global Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Global-Options)
 * Localization
-    * [with Custom Locales](/ghiscoding/aurelia-slickgrid/wiki/Localization-with-Custom-Locales)
+    * [with Custom Single Locale](/ghiscoding/aurelia-slickgrid/wiki/Localization-with-Custom-Locales)
     * [with I18N](/ghiscoding/aurelia-slickgrid/wiki/Localization)
 * Grid Functionalities
     * [Auto-Resize / Resizer Service](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize)
