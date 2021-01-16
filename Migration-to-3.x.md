@@ -131,7 +131,7 @@ _Again note that all the documentation is written with event names following the
 -                   grid-width="800">
 </aurelia-slickgrid>
 ```
-was moved to the Grid Options in the ViewModel
+were moved to the Grid Options in the ViewModel
 ```diff
 this.gridOptions = {
 +   gridHeight: 225,
