@@ -386,15 +386,21 @@ There are multiple options that you can change to change the UI design a bit, he
 
 ### Dynamically Change Form Input
 
+##### View
+```html
+  <aurelia-slickgrid grid-id="grid30"
+                     column-definitions.bind="columnDefinitions"
+                     grid-options.bind="gridOptions"
+                     dataset.bind="dataset"
+                     on-composite-editor-created.delegate="handleOnCompositeEditorCreated($event.detail)"
+                     on-composite-editor-change.delegate="handleOnCompositeEditorChange($event.detail.eventData, $event.detail.args)">
+</aurelia-slickgrid>
+```
+
+##### ViewModel
 ```ts
 export class GridExample {
   compositeEditorInstance: SlickCompositeEditorComponent;
-
-  attached() {
-    const dataset = this.initializeGrid();
-    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid4`);
-    gridContainerElm.addEventListener('oncompositeeditorchange', this.handleOnCompositeEditorChange.bind(this));
-  }
 
   /** Composite Editor on change handler */
   handleOnCompositeEditorChange(event) {
@@ -430,12 +436,6 @@ The example below shows code sample for all 3 supported editors AutoComplete, Da
 export class GridExample {
   compositeEditorInstance: SlickCompositeEditorComponent;
 
-  attached() {
-    const dataset = this.initializeGrid();
-    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid4`);
-    gridContainerElm.addEventListener('oncompositeeditorchange', this.handleOnCompositeEditorChange.bind(this));
-  }
-
   /** Composite Editor on change handler */
   handleOnCompositeEditorChange(event) {
     const args = event.detail.args as OnCompositeEditorChangeEventArgs;
@@ -463,12 +463,6 @@ There are 2 ways to do it
 ```ts
 export class GridExample {
   compositeEditorInstance: SlickCompositeEditorComponent;
-
-  attached() {
-    const dataset = this.initializeGrid();
-    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid4`);
-    gridContainerElm.addEventListener('oncompositeeditorchange', this.handleOnCompositeEditorChange.bind(this));
-  }
 
   prepareGrid() {
     this.columnDefinitions = [
@@ -519,12 +513,6 @@ export class GridExample {
 ```ts
 export class GridExample {
   compositeEditorInstance: SlickCompositeEditorComponent;
-
-  attached() {
-    const dataset = this.initializeGrid();
-    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid4`);
-    gridContainerElm.addEventListener('oncompositeeditorchange', this.handleOnCompositeEditorChange.bind(this));
-  }
 
   prepareGrid() {
     this.columnDefinitions = [
