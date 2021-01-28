@@ -41,6 +41,7 @@
     * [Add/Delete/Update or Highlight item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item)
     * [Dynamically Change Row CSS Classes](/ghiscoding/aurelia-slickgrid/wiki/Dynamically-Add-CSS-Classes-to-Item-Rows)
     * [Column Picker](/ghiscoding/aurelia-slickgrid/wiki/Column-Picker)
+    * [Composite Editor Modal](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal)
     * [Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu)
     * [Excel Copy Buffer](/ghiscoding/aurelia-slickgrid/wiki/Excel-Copy-Buffer-Plugin)
     * [Export to Excel](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel)
