@@ -1,24 +1,24 @@
 ##### index
 - Composite Editor Modal Window Actions/Types
-  - [Create Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#create-new-item)
-  - [Edit Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#edit-item)
-  - [Clone Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#clone-item)
-  - [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update)
-  - [Mass Selection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-selection) _(similar to Mass Update but apply changes only to selected rows)_
+  - [Create Item](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#create-new-item)
+  - [Edit Item](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#edit-item)
+  - [Clone Item](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#clone-item)
+  - [Mass Update](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#mass-update)
+  - [Mass Selection](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#mass-selection) _(similar to Mass Update but apply changes only to selected rows)_
 - Modal Options
-  - [Customize Text Labels](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#customize-text-labels)
-  - [UI Options & Responsive Design](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#ui-options--responsive-design)
+  - [Customize Text Labels](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#customize-text-labels)
+  - [UI Options & Responsive Design](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#ui-options--responsive-design)
 - Callback Functions
-  - [onClose](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
-  - [onError](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
-  - [onSave](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onsave) - typically used with a backend API
+  - [onClose](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
+  - [onError](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
+  - [onSave](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#onsave) - typically used with a backend API
 - Dynamic Events/Methods
-  - [Dynamically Change a Form Input](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
-  - [Dynamically Change `editorOptions`](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
-  - [Dynamically Update Select Editor Collection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-update-select-editor-collection)
+  - [Dynamically Change a Form Input](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
+  - [Dynamically Change `editorOptions`](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
+  - [Dynamically Update Select Editor Collection](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-update-select-editor-collection)
 
 ### Demo
-[Demo](https://ghiscoding.github.io/slickgrid-universal/#/example12) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
+[Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example30) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example30.ts)
 
 ### Description
 The Composite Editor Modal allows you to (create, clone, edit, mass update & mass selection changes). I believe the SlickGrid author names it as Composite Editor because it loops through each editor of all the column definitions and displays them in one composed form, hence the name Composite Editors. Also note that each editor are pulled directly from the column definition itself (their column title as well), so for example if you use `Editors.longText` then you will have a text area input associated to that field with the appropriate input label.
