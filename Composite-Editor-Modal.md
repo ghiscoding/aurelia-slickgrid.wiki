@@ -39,7 +39,7 @@ Note: the new item will be added to the top of the grid by default, if you wish 
 
 ##### with TypeScript
 ```ts
-import { Column, CompositeEditorModalType } from '@slickgrid-universal/common';
+import { Column, CompositeEditorModalType } from 'aurelia-slickgrid';
 import { SlickCompositeEditorComponent } from '@slickgrid-universal/composite-editor-component';
 
 example class MyCompositeDemo {
@@ -119,9 +119,9 @@ example class MyCompositeDemo {
 ## Clone Item
 You can Clone an existing row/item via the composite editor modal window (basically allows you to copy a row but also to make edits before cloning it). The setup is nearly identical to the Create Item, just make sure to display appropriate modal title. Also note that this feature requires the `enableAddRow` grid option to be enabled or else it will throw an error. 
 
-Refer to the [Create Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#create-new-item) section for code sample
+Refer to the [Create Item](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#create-new-item) section for code sample
 
-Just a side note on the UI, a good way to use this composite editor feature is probably with a [Cell Menu](/ghiscoding/slickgrid-universal/wiki/Cell-Menu) (aka Action Menu)
+Just a side note on the UI, a good way to use this composite editor feature is probably with a [Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu) (aka Action Menu)
 
 ![image](https://user-images.githubusercontent.com/643976/106016610-a03dec00-608d-11eb-80bd-1f6e0a404eb5.png)
 
@@ -129,9 +129,9 @@ Just a side note on the UI, a good way to use this composite editor feature is p
 ## Edit Item
 You can Edit an existing row/item via the composite editor modal window. The setup is nearly identical to the Create Item, just make sure to display appropriate modal title. 
 
-Refer to the [Create Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#create-new-item) section for code sample
+Refer to the [Create Item](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#create-new-item) section for code sample
 
-Similar to the Clone Item, a good way to use this composite editor feature is probably with a [Cell Menu](/ghiscoding/slickgrid-universal/wiki/Cell-Menu) (aka Action Menu)
+Similar to the Clone Item, a good way to use this composite editor feature is probably with a [Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu) (aka Action Menu)
 
 ## Mass Update
 Mass Update allows you to apply changes (from the modal form) to the entire dataset, internally it will apply the changes to all the items in the grid via the DataView. However, you could also choose to refresh the grid yourself after calling the backend and if you choose to do that then you'll want to do that via the `onSave` async callback (once backend is done, refresh the grid). 
@@ -142,7 +142,7 @@ Note however that there is a subtle difference compare to the Create Item action
 
 ##### with TypeScript
 ```ts
-import { Column, CompositeEditorModalType } from '@slickgrid-universal/common';
+import { Column, CompositeEditorModalType } from 'aurelia-slickgrid';
 import { SlickCompositeEditorComponent } from '@slickgrid-universal/composite-editor-component';
 
 example class MyCompositeDemo {
@@ -230,7 +230,7 @@ example class MyCompositeDemo {
 ## Mass Selection
 Similar to the Mass Update but apply changes only on the selected rows. The setup is nearly identical to the Mass Update, just make sure to display appropriate modal title. Also note that you also need to add `massUpdate: true` flag inside the `editor` property of each column definition that you wish to be included in the Mass Selection changes form.
 
-Refer to the [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update) section for code sample.
+Refer to the [Mass Update](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#mass-update) section for code sample.
 
 `auto-mass` option: If you decide to use Mass Update and Mass Selection and wish to only expose 1 button to do the action and let the system decide if it's doing a Mass Update or a Mass Selection change, you can use the modal type `auto-mass` (if it detect that some rows are selected it will use Mass Selection or else Mass Update). From our experience, user prefer to expose the 2 separate action buttons (less confusion), but this for you to decide, you have the option.
 
