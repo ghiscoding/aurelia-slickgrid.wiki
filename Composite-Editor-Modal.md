@@ -432,6 +432,18 @@ For example, say that you have a Date1 and that when the user changes the Date1 
 
 The example below shows code sample for all 3 supported editors AutoComplete, Date (picker), Single/Multiple Select (dropdown)
 
+##### View
+```html
+  <aurelia-slickgrid grid-id="grid30"
+                     column-definitions.bind="columnDefinitions"
+                     grid-options.bind="gridOptions"
+                     dataset.bind="dataset"
+                     on-composite-editor-created.delegate="handleOnCompositeEditorCreated($event.detail)"
+                     on-composite-editor-change.delegate="handleOnCompositeEditorChange($event.detail.eventData, $event.detail.args)">
+</aurelia-slickgrid>
+```
+
+##### ViewModel
 ```ts
 export class GridExample {
   compositeEditorInstance: SlickCompositeEditorComponent;
@@ -460,6 +472,18 @@ There are 2 ways to do it
 1. When you use `collectionOverride` (this will work in both the grid and the modal window)
    - _the important thing to know is that the `collectionOverride` defined in the column definition below will return `finalCollection` and that is what we refer to as `editor.finalCollection` inside the `handleOnCompositeEditorChange` event handler_
 
+##### View
+```html
+  <aurelia-slickgrid grid-id="grid30"
+                     column-definitions.bind="columnDefinitions"
+                     grid-options.bind="gridOptions"
+                     dataset.bind="dataset"
+                     on-composite-editor-created.delegate="handleOnCompositeEditorCreated($event.detail)"
+                     on-composite-editor-change.delegate="handleOnCompositeEditorChange($event.detail.eventData, $event.detail.args)">
+</aurelia-slickgrid>
+```
+
+##### ViewModel
 ```ts
 export class GridExample {
   compositeEditorInstance: SlickCompositeEditorComponent;
