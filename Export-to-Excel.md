@@ -216,7 +216,7 @@ The code below is just an example and it can be configured in many ways, see the
 import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
 export class MySample {
-  excelExportService: ExcelExportService
+  excelExportService: ExcelExportService;
 
   constructor() {
     this.excelExportService = new ExcelExportService();
