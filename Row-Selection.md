@@ -5,6 +5,7 @@
 - [Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#multiple-row-selections)
 - [Change Dynamically Single/Multiple Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#changing-dynamically-from-single-to-multiple-selections-and-vice-versa)
 - [Mixing Single & Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#mixing-single--multiple-row-selections)
+- [Disable Custom Rows Selections via `selectableOverride`](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#disable-custom-rows-selections-via-selectableoverride)
 
 ### Description
 For row selection, you can simply play with couple of grid options (see below) and subscribe to `onSelectedRowsChanged` (a SlickGrid Event that is, it's not an Observable). However please note that `onSelectedRowsChanged` is a function available on the `Grid` object and you will need bind to `(gridChanged)` to get the object when grid is ready. There are 2 types of row selection(s) which you can do.
@@ -179,6 +180,31 @@ export class Example1 {
     if (args.cell !== 0) {
       grid.setSelectedRows([args.row]);
     }
+  }
+}
+```
+
+## Disable Custom Rows Selections via `selectableOverride`
+You can use `selectableOverride` to provide custom logic to disable certain rows selections, for example the code below will remove the row selection on every second row.
+
+#### Component
+```javascript
+export class Example1 implements OnInit {
+  prepareGrid() {
+    this.gridOptions = {
+      enableRowSelection: true,
+      enableCheckboxSelector: true,
+      checkboxSelector: {
+        // you can override the logic for showing (or not) the expand icon
+        // for example, display the expand icon only on every 2nd row
+        // selectableOverride: (row: number, dataContext: any, grid: any) => (dataContext.id % 2 === 1)
+      },
+      multiSelect: false,
+      rowSelectionOptions: {
+        // True (Single Selection), False (Multiple Selections)
+        selectActiveRow: true,
+      },
+    };
   }
 }
 ```
