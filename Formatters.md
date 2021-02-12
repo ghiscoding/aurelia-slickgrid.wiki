@@ -102,6 +102,28 @@ export class Example {
 }
 ```
 
+### Multiple Formatters
+You might want to add multiple Formatters but there's a slight problem, SlickGrid only accepts 1 Formatter per column definition. For that we can simply trick SlickGrid by using the `Formatters.multiple`, it's basically a Formatter that will loop through an array of Formatters and that array must be saved into the generic `params` property of your column definition.
+
+**NOTE** there is an important note here, the order of your Formatters into the array **does matter**, they are read in the sequence they are entered, so for example if you have `formatters: [Formatters.lowercase, Formatters.uppercase]` the output text will be in uppercase because that is the last formatter read.
+
+```ts
+    this.columnDefinitions = [
+      { 
+        id: 'firstName', name: 'First Name', field: 'user.firstName', 
+
+        // use the multiple Formatter
+        formatter: Formatters.multiple, 
+        // then provide your array of Formatters via the `params` property     
+        params: { formatters: [Formatters.complexObject, Formatters.center] }
+      },
+      { 
+        id: 'lastName', name: 'Last Name', field: 'user.lastName',
+        formatter: Formatters.multiple, params: { formatters: [Formatters.complexObject, Formatters.uppercase] } // output: JOHN
+      },
+    ];
+```
+
 ### Extra Arguments/Params
 What if you want to pass extra arguments that you want to use within the Formatter? You can use `params` for that. For example, let say you have a custom formatter to build a select list (dropdown), you could do it this way:
 ```ts
