@@ -20,8 +20,6 @@
       * [AutoComplete](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor)
       * [LongText (textarea)](/ghiscoding/aurelia-slickgrid/wiki/LongText-Editor-(textarea))
       * [Select Dropdown Editor (single/multiple)](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple))
-    * [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
-    * [Sorting](/ghiscoding/aurelia-slickgrid/wiki/Sorting)
     * Filters
         * [Input Filter (default)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter)
         * [AutoComplete Filter](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter)
@@ -31,6 +29,8 @@
         * [Custom Filter](/ghiscoding/aurelia-slickgrid/wiki/Custom-Filter)
         * [Styling Filled Filters](/ghiscoding/aurelia-slickgrid/wiki/Styling-Filled-Filters)
         * [Single Search Filter](/ghiscoding/aurelia-slickgrid/wiki/Single-Search-Filter)
+    * [Formatters](/ghiscoding/aurelia-slickgrid/wiki/Formatters)
+    * [Sorting](/ghiscoding/aurelia-slickgrid/wiki/Sorting)
 * [Global Grid Options](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Global-Options)
 * Localization
     * [with I18N](/ghiscoding/aurelia-slickgrid/wiki/Localization)
