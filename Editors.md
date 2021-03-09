@@ -64,6 +64,23 @@ this.gridOptions {
 };
 ```
 
+### Demo with Float Editor and Dollar Currency Formatter
+This probably comes often, so here's all the setting you would need for displaying & editing a dollar currency value with 2 decimal places.
+```ts
+this.columnDefinitions = [
+  { 
+    id: 'cost', name: 'Cost', field: 'cost', 
+    type: FieldType.float, 
+    formatter: Formatters.dollar, // the Dollar Formatter will default to 2 decimals unless you provide a minDecimal/maxDecimal
+    // params: { minDecimal: 2, maxDecimal: 4, }, // optionally provide different decimal places
+
+    // the float editor has its own settings, `decimal` that will be used only in the editor 
+    // note: that it has nothing to do with the Dollar Formatter
+    editor: { model: Editors.float, decimal: 2 },
+  },
+];
+```
+
 #### Editor Output Type & Save Output Type
 You could also define an `outputType` and a `saveOutputType` to an inline editor. There is only 1 built-in Editor with this functionality for now which is the `dateEditor`. For example, on a date field, we can call this `outputType: FieldType.dateIso` (by default it uses `dateUtc` as the output):
 ```javascript
