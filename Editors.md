@@ -2,6 +2,7 @@
 
 #### index
 * [Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
+   * [Demo with Float Editor & Dollar Formatter](/ghiscoding/aurelia-slickgrid/wiki/Editors#demo-with-float-editor-and-dollar-currency-formatter)
    * [Editor `outputType` and `saveOutputType`](/ghiscoding/aurelia-slickgrid/wiki/Editors#editor-output-type--save-output-type)
    * [Custom Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-inline-editor)
    * [Custom Editor from an Aurelia Custom Element](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-editor-with-aurelia-custom-element)
