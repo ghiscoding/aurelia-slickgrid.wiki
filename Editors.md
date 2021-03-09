@@ -65,7 +65,7 @@ this.gridOptions {
 };
 ```
 
-### Demo with Float Editor and Dollar Currency Formatter
+## Demo with Float Editor and Dollar Currency Formatter
 This probably comes often, so here's all the setting you would need for displaying & editing a dollar currency value with 2 decimal places.
 ```ts
 this.columnDefinitions = [
