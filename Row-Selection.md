@@ -208,3 +208,30 @@ export class Example1 implements OnInit {
   }
 }
 ```
+
+### Clear Row Selection 
+You can clear the row selection by simply calling the SlickGrid object with `setSelectedRows` with an empty array
+
+```html
+<aurelia-slickgrid
+      grid-id="grid1"
+      column-definitions.bind="columnDefinitions"
+      grid-options.bind="gridOptions"
+      dataset.bind="dataset"
+      on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)">
+</aurelia-slickgrid>
+```
+
+```ts
+export class Example1 {
+  aureliaGrid: AureliaGridInstance;
+
+  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
+  clearRowSelection() {
+    this.aureliaGrid.slickGrid.setSelectedRows([]); // empty array will clear the row selection
+  }
+}
+```
