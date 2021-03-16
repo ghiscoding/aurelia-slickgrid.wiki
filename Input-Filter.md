@@ -147,3 +147,11 @@ queryFieldNameGetterFn: (dataContext) => {
   return dataContext.profit > 0 ? 'profitRatio' : 'lossRatio';
 },
 ```
+
+### Debounce/Throttle Text Search (wait for user to stop typing before filtering)
+When having a large dataset, it might be useful to add a debounce delay so that typing multiple character successively won't affect the search time, you can use the `filterTypingDebounce` grid option for that use case. What it will do is simply wait for the user to finish typing before executing the filter condition, you typically don't want to put this number too high and I find that between 250-500 is a good number.
+```ts
+this.gridOptions = {
+   filterTypingDebounce: 250,
+};
+```
