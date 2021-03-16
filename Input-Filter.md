@@ -6,6 +6,7 @@
 - [Filter Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#how-to-filter-complex-objects)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 - [Dynamic Query Field](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#dynamic-query-field)
+- [Debounce/Throttle Text Search (wait for user to stop typing before filtering)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#debouncethrottle-text-search-wait-for-user-to-stop-typing-before-filtering)
 
 ### Description
 Input filter is the default filter when enabling filters.
