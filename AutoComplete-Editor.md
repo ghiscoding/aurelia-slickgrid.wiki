@@ -8,6 +8,7 @@
   - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
   - [Custom Styling - SASS variables](/ghiscoding/aurelia-slickgrid/blob/master/packages/common/src/styles/_variables.scss#L141)
 - [Force User Input](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#autocomplete---force-user-input)
+- [`onSelect` callback](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#use-onselect-callback)
 - [Animated Gif Demo](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor#animated-gif-demo)
   - See the [Editors - Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
