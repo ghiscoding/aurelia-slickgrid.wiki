@@ -3,6 +3,7 @@
 ##### index
 - [TypeScript signature](/ghiscoding/aurelia-slickgrid/wiki/OData#typescript-signature)
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/OData#grid-definition--call-of-backendserviceapi)
+- [Passing Extra Arguments](/ghiscoding/aurelia-slickgrid/wiki/OData#passing-extra-arguments-to-the-query)
 - [OData v4](/ghiscoding/aurelia-slickgrid/wiki/OData#odata-v4)
 
 ### Description
@@ -138,6 +139,16 @@ export class Example {
 
     // once pagination totalItems is filled, we can update the dataset
     this.dataset = data.items as Customer[];
+  }
+```
+
+### Passing Extra Arguments to the Query
+You might need to pass extra arguments to your OData query, for example passing a `userId`, you can do that simply by modifying the query you sent to your `process` callback method. For example
+```ts
+  // Web API call
+  getCustomerApiCall(odataQuery) { with Fetch Client
+    const finalQuery = `${odataQuery}$filter=(userId eq 12345)`;
+    return this.http.fetch(`/api/customers?${finalQuery}`).then(response => response.json());
   }
 ```
 
