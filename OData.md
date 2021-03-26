@@ -104,6 +104,10 @@ export class Example {
           caseType: CaseType.pascalCase,
           top: defaultPageSize
         },
+        // optional but typically use to show data on first page load
+        // on init (or on page load), what action to perform?
+        onInit: (query) => this.getCustomerApiCall(query),
+
         preProcess: () => this.displaySpinner(true),
         process: (query) => this.getCustomerApiCall(query),
         postProcess: (response) => {
