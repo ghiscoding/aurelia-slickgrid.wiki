@@ -12,7 +12,7 @@
   - [onBeforeOpen](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#onBeforeOpen) - allows the user to optionally execute something before opening the modal
   - [onClose](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
   - [onError](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
-  - [onSave](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#onsave) - typically used with a backend API
+  - [onSave](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#onsave) - typically used with a Backend Service API
 - Dynamic Events/Methods
   - [Dynamically Change a Form Input](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
   - [Dynamically Change `editorOptions`](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
