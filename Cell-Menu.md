@@ -1,6 +1,6 @@
 #### index
 - [Default Usage](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#default-usage)
-- [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#action-callback-methods)
+- [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#action-callback-methods-preferred-approach)
 - [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#override-callback-methods)
 - [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-add-translations)
 - [How to Disable Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-disable-the-cell-menu)
