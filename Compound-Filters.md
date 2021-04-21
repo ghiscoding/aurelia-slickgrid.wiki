@@ -5,6 +5,8 @@
 - [Compound Date Filter](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#how-to-use-compounddate-filter)
   - [Filter Options (`FlatpickrOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#filter-options-flatpickroption-interface)
   - [Flatpickr Localization](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#date-picker---flatpickr-localization)
+- [Compound Operator List (custom list)](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#compound-operator-list-custom-list)
+- [Filter Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#how-to-filter-complex-objects)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
 ### Description
@@ -72,7 +74,7 @@ this.gridOptions = {
    enableFiltering: true
 };
 ```
-#### Dealing with different input/ouput dates (example: UTC)
+#### Dealing with different input/output dates (example: UTC)
 What if your date input (from your dataset) has a different output on the screen (UI)?
 In that case, you will most probably have a Formatter and type representing the input type, we also provided an `outputType` that can be used to deal with that case.
 
@@ -154,4 +156,29 @@ export function configure(aurelia: Aurelia) {
   <require from="bootstrap/css/bootstrap.css"></require>
 + <require from="https://npmcdn.com/flatpickr/dist/l10n/fr.js"></require>
 </template>
+```
+
+### Compound Operator List (custom list)
+Each Compound Filter will try to define the best possible Operator List depending on what Field Type you may have (for example we can have StartsWith Operator on a string but not on a number). If you want to provide your own custom Operator List to a Compound Filter, you can do that via the `compoundOperatorList` property (also note that your Operator must be a valid OperatorType/OperatorString).
+
+```ts
+this.columnDefinitions = [
+  { id: 'title', name: 'Title', field: 'title' },
+  { id: 'description', name: 'Description', field: 'description', filterable: true },
+  { id: 'utcDate', name: 'UTC Date', field: 'utcDate',
+    type: 'dateUtc',
+    formatter: Formatters.dateTimeIsoAmPm,
+    outputType: 'dateTimeIsoAmPm',
+    filterable: true, filter: { 
+      model: Filters.compoundSlider,
+      // here is our custom list that will override default list
+      compoundOperatorList: [
+        { operator: '', description: '' },
+        { operator: '=', description: 'Equal to' },
+        { operator: '<', description: 'Less than' },
+        { operator: '>', description: 'Greater than' },
+      ]
+    }
+  }
+];
 ```
