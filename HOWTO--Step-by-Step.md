@@ -33,7 +33,7 @@ With `Aurelia-CLI`, you will need to modify your `aurelia.json` file to add some
     "main": "jquery-ui"
   },
   {
-    "name": "dequal",
+    "name": "dequal-lite",
     "path": "../node_modules/dequal/dist",
     "main": "index.min"
   }
