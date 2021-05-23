@@ -4,7 +4,8 @@
 The easiest is to simply clone the [Aurelia-Slickgrid-Demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) project and run it from there... or if you really wish to start from scratch then follow the steps below.
 
 ### 1. Install NPM Package
-Install the `Aurelia-Slickgrid`, `Bootstrap 4.x`, `Font-Awesome` and `jQuery 3.x` NPM packages with
+Install the `Angular-Slickgrid`, `jQuery 3.x`, `Bootstrap` and `Font-Awesome` NPM packages with
+(Bootstrap, Font-Awesome are optional, you can choose other lib if you wish)
 ```bash
 npm install --save aurelia-slickgrid jquery bootstrap font-awesome
 # or with yarn add
@@ -215,7 +216,7 @@ You might notice that all demos are made with mocked dataset that are embedded i
 The best way to get started is to clone the [Aurelia-Slickgrid-demos](https://github.com/ghiscoding/aurelia-slickgrid-demos), it has multiple examples and it is also updated frequently since it is used for the GitHub Bootstrap 4 demo page. `Aurelia-Slickgrid` has 2 `Bootstrap` themes, you can see a demo of each one below.
 - [Bootstrap 4 demo](https://ghiscoding.github.io/aurelia-slickgrid) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs4-demo) (with `I18N` Service)
   - [Bootstrap 4 - examples repo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs4-demo-with-locales) (**without** `I18N` Service)
-- [Bootstrap 5 demo](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs5-demo) (with `I18N` Service)
+- [Bootstrap 5 demo](https://ghiscoding.github.io/aurelia-slickgrid/) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs5-demo) (with `I18N` Service)
 
 ### 11. Add Optional Feature like Excel Export
 Starting with version 3.0.0, the Excel Export is now an optional package and if you want to use it then you'll need to install it via npm from the monorepo library with `npm install @slickgrid-universal/excel-export`. Refer to the [Excel Export - Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel) for more info.
