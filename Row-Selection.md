@@ -6,7 +6,7 @@
 - [Change Dynamically Single/Multiple Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#changing-dynamically-from-single-to-multiple-selections-and-vice-versa)
 - [Mixing Single & Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#mixing-single--multiple-row-selections)
 - [Disable Custom Rows Selections via `selectableOverride`](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#disable-custom-rows-selections-via-selectableoverride)
-- [Disable External Button when having Empty Selection]()
+- [Disable External Button when having Empty Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#disable-external-button-when-having-empty-selection)
 - [Clear Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#clear-row-selection)
 
 ### Description
