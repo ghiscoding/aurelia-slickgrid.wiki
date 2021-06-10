@@ -210,6 +210,45 @@ export class Example1 implements OnInit {
 }
 ```
 
+### Disable External Button when having Empty Selection
+When having an external button that you want to work only when there's row selection, there are 2 ways of doing this.
+1. use the `onSelectedRowsChanged` event (via your View in HTML or via ViewModel)
+```html
+<button disabled.bind="isMyButtonDisabled">My Button</button>
+<aurelia-slickgrid gridId="grid4"
+    columnDefinitions.bind="columnDefinitions"
+    gridOptions.bind="gridOptions"
+    dataset.bind="dataset"
+    on-selected-rows-changed.delegate="handleOnSelectedRowsChanged($event.detail.args)">
+</aurelia-slickgrid>
+```
+```ts
+isMyButtonDisabled = false;
+
+handleOnSelectedRowsChanged(args) {
+  this.isMyButtonDisabled = args?.rows?.length === 0;
+}
+```
+2. use the `onGridStateChanged` event (see [Grid State & Presets](/ghiscoding/slickgrid-universal/wiki/Grid-State-&-Preset) Wiki)
+```html
+<button disabled.bind="isMyButtonDisabled">My Button</button>
+<aurelia-slickgrid gridId="grid4"
+    columnDefinitions.bind="columnDefinitions"
+    gridOptions.bind="gridOptions"
+    dataset.bind="dataset"
+    on-grid-state-service-changed.delegate="handleOngridStateChanged($event.detail.args)">
+</aurelia-slickgrid>
+```
+```ts
+isMyButtonDisabled = false;
+
+handleOngridStateChanged(gridState) {
+  if (Array.isArray(gridState?.rowSelection.dataContextIds)) {
+    this.isMassSelectionDisabled = gridState.rowSelection.dataContextIds.length === 0;
+  }
+}
+```
+
 ### Clear Row Selection 
 You can clear the row selection by simply calling the SlickGrid object with `setSelectedRows` with an empty array
 
