@@ -135,7 +135,8 @@ were moved to the Grid Options in the ViewModel
 ```diff
 this.gridOptions = {
 +   gridHeight: 225,
-+   gridWidth: 800
++   gridWidth: 800,
+    // ...
 };
 ```
 
@@ -214,7 +215,7 @@ Also note that Text Export Service grid options changed as well, a few options g
 - deprecate `exportOptions` and renamed to `textExportOptions` 
 - deprecate `enableExport` flag and renamed to `enableTextExport`
 - the onBefore/onAfter events got renamed as well to `onBeforeExportToTextFile` and `onAfterExportToTextFile`
-   - in the View that would equal to `asg-on-before-export-to-text-file` and `asg-on-after-export-to-text-file`
+   - in the View that would equal to `on-before-export-to-text-file` and `on-after-export-to-text-file`
 
 ```diff
 import { Column, GridOption } from 'aurelia-slickgrid';
@@ -227,13 +228,13 @@ export class MyExample {
     this.gridOptions = {
       enableExcelExport: true,
       excelExportOptions: { sanitizeDataExport: true },
--      enableExport: true,
--      exportOptions: { sanitizeDataExport: true },
-+      enableTextExport: true,
-+      textExportOptions: { sanitizeDataExport: true },
+-     enableExport: true,
+-     exportOptions: { sanitizeDataExport: true },
++     enableTextExport: true,
++     textExportOptions: { sanitizeDataExport: true },
 
-       // add 2x Export Services (you can add a single or both export services, it should always be an array
-+      registerExternalResources: [new ExcelExportService(), new TextExportService()], 
+      // add 2x Export Services (you can add a single or both export services, it should always be an array
++     registerExternalResources: [new ExcelExportService(), new TextExportService()], 
     }
   }
 }
@@ -253,7 +254,7 @@ export class MyExample {
     this.gridOptions = {
       enableExcelExport: true,
       excelExportOptions: { sanitizeDataExport: true },
-+      registerExternalResources: [this.excelExportService],
++     registerExternalResources: [this.excelExportService],
     }
   }
 
