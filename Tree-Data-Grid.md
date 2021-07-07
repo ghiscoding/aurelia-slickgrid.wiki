@@ -23,6 +23,16 @@ This is the most common Tree Data to use, we only use that one in our projects, 
 
 For example, we can see below is that we have a regular flat dataset with items that have a `parentId` property which defines the relation between the parent and child.
 
+###### View
+```html
+<aurelia-slickgrid 
+    grid-id="gridId" 
+    column-definitions.bind="columnDefinitions" 
+    grid-options.bind="gridOptions" 
+    dataset.bind="dataset">
+</aurelia-slickgrid>
+```
+
 ###### dataset sample
 ```ts
 const dataset = [
@@ -78,6 +88,15 @@ For example, we can see below the children are in the `files` array and the enti
 
 _For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface_
 
+###### View
+```html
+<aurelia-slickgrid 
+    grid-id="gridId" 
+    column-definitions.bind="columnDefinitions" 
+    grid-options.bind="gridOptions" 
+    dataset.bind="dataset">
+</aurelia-slickgrid>
+```
 ###### dataset sample
 ```ts
 const dataset = [
