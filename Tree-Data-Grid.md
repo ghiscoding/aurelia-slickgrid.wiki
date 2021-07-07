@@ -35,7 +35,7 @@ For example, we can see below is that we have a regular flat dataset with items 
 
 ###### dataset sample
 ```ts
-const dataset = [
+this.dataset = [
   { id: 0, file: 'documents', parentId: null, },
   { id: 1, file: 'vacation.txt', parentId: 0, }, 
   { id: 2, file: 'bills.txt', parentId: 0, }, 
@@ -94,12 +94,13 @@ _For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickg
     grid-id="gridId" 
     column-definitions.bind="columnDefinitions" 
     grid-options.bind="gridOptions" 
-    dataset.bind="dataset">
+    dataset-hierarchical.bind="datasetHierarchical">
 </aurelia-slickgrid>
 ```
+
 ###### dataset sample
 ```ts
-const dataset = [
+this.datasetHierarchical = [
   { id: 0, file: 'documents', files: [
       { id: 1, file: 'vacation.txt', size: 12 }, 
       { id: 2, file: 'bills.txt', size: 0.5 }
