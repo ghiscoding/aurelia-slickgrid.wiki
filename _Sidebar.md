@@ -56,6 +56,7 @@
     * [Row Colspan](/ghiscoding/aurelia-slickgrid/wiki/Row-Colspan)
     * [Row Detail](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail)
     * [Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
+    * [Tree Data Grid](/ghiscoding/aurelia-slickgrid/wiki/Tree-Data-Grid)
 * [SlickGrid & DataView objects](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects)
 * [Addons (controls/plugins)](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Addons,-Extensions-(SlickGrid-controls,plugins))
 * Backend Services
