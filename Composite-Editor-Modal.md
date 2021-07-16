@@ -83,40 +83,6 @@ example class MyCompositeDemo {
 }
 ```
 
-##### with ES6 for Salesforce code
-```ts
-example class MyCompositeDemo {
-  compositeEditorInstance;
-
-  prepareGrid() {
-     this.columnDefinitions = [ /*...*/ ];
-
-     this.gridOptions = {
-       useSalesforceDefaultGridOptions: true,
-       enableAddRow: true,           // only for Create/Clone
-       enableCellNavigation: true,
-       enableCompositeEditor: true,
-    };
-  }  
-
-  openCompositeModal(modalType: CompositeEditorModalType = 'create') {
-      // you can use a switch/case when using the Composite Modal for more than 1 modal type
-      const modalTitle = 'Create Item';
-
-      this.compositeEditorInstance.openDetails({
-        headerTitle: modalTitle,
-        modalType,
-        onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
-
-        // you can optionally provide an async callback method when dealing with a backend server
-        onSave: (formValues, selection, dataContext) => {
-          // simulate a backend server call which returns true (successful) after 30sec
-          return new Promise(resolve => setTimeout(() => resolve(true), 500));
-      });
-  }
-}
-```
-
 ## Clone Item
 You can Clone an existing row/item via the composite editor modal window (basically allows you to copy a row but also to make edits before cloning it). The setup is nearly identical to the Create Item, just make sure to display appropriate modal title. Also note that this feature requires the `enableAddRow` grid option to be enabled or else it will throw an error. 
 
