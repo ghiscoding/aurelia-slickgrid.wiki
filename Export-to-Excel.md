@@ -38,18 +38,21 @@ You can set certain options for the entire grid, for example if you set `exportW
 ```ts
 import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
-initializeGrid() {
-  this.gridOptions = {
-    enableExcelExport: true,
-    // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
-    excelExportOptions: {
-      exportWithFormatter: true
-    },
-    registerExternalResources: [new ExcelExportService()],
-    gridMenu: {
-      hideExportExcelCommand: false,        // false by default, so it's optional
-    }
-  };
+export MyGrid {
+  initializeGrid() {
+    this.gridOptions = {
+      enableExcelExport: true,
+      // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+      excelExportOptions: {
+        exportWithFormatter: true
+      },
+      registerExternalResources: [new ExcelExportService()],
+      gridMenu: {
+        hideExportExcelCommand: false,        // false by default, so it's optional
+      }
+    };
+  }
+}
 ```
 
 ### Grid Menu (hamburger menu)
