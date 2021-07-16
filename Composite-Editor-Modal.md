@@ -578,4 +578,5 @@ export class GridExample {
       editor.renderDomElement(newCollection);
     }
   }
+}
 ```
