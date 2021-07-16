@@ -80,36 +80,39 @@ Inside the column definition there are couple of flags you can set and also some
 ```ts
 import { TextExportService } from '@slickgrid-universal/text-export';
 
-initializeGrid() {
-  this.columnDefinitions = [
-    { id: 'id', name: 'ID', field: 'id', 
-      excludeFromExport: true // skip the "id" column from the export
-    },
-    { id: 'title', name: 'Title', field: 'id', headerKey: 'TITLE',
-      formatter: myCustomTitleFormatter,
-      exportWithFormatter: false // this Formatter will not be evaluated 
-    },
-    { id: 'start', name: 'Start', field: 'start', 
-      headerKey: 'START', 
-      formatter: Formatters.dateIso // this formatter will be used for the export
-    },
-    { id: 'finish', name: 'Finish', field: 'start', 
-      headerKey: 'FINISH', 
-      formatter: Formatters.dateIso // this formatter will be used for the export
-    },
-    { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED', 
-      formatter: Formatters.checkmark,              // will display a checkmark icon in the UI
-      customFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
-    }
-  ];
+export class MyGrid {
+  initializeGrid() {
+    this.columnDefinitions = [
+      { id: 'id', name: 'ID', field: 'id', 
+        excludeFromExport: true // skip the "id" column from the export
+      },
+      { id: 'title', name: 'Title', field: 'id', headerKey: 'TITLE',
+        formatter: myCustomTitleFormatter,
+        exportWithFormatter: false // this Formatter will not be evaluated 
+      },
+      { id: 'start', name: 'Start', field: 'start', 
+        headerKey: 'START', 
+        formatter: Formatters.dateIso // this formatter will be used for the export
+      },
+      { id: 'finish', name: 'Finish', field: 'start', 
+        headerKey: 'FINISH', 
+        formatter: Formatters.dateIso // this formatter will be used for the export
+      },
+      { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED', 
+        formatter: Formatters.checkmark,              // will display a checkmark icon in the UI
+        customFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
+      }
+    ];
 
-  this.gridOptions = {
-    // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
-    textExportOptions: {
-      exportWithFormatter: true
-    },
-    registerExternalResources: [new TextExportService()],
-  };
+    this.gridOptions = {
+      // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+      textExportOptions: {
+        exportWithFormatter: true
+      },
+      registerExternalResources: [new TextExportService()],
+    };
+  }
+}
 ```
 
 What we can see from the example, is that it will use all Formatters (when exist) on this grid, except for the last column "Completed" since that column has explicitly defined `exportWithFormatter: false`
