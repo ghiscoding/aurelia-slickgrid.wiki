@@ -51,34 +51,34 @@ example class MyCompositeDemo {
   }
 
   prepareGrid() {
-     this.columnDefinitions = [ /*...*/ ];
+    this.columnDefinitions = [ /*...*/ ];
 
-     this.gridOptions = {
-       enableAddRow: true,           // required for Create/Clone
-       enableCellNavigation: true,
-       autoEdit: true,
-       autoCommitEdit: true,
-       enableCompositeEditor: true,
-       registerExternalResources: [new ExcelExportService(), this.compositeEditorInstance],
+    this.gridOptions = {
+      enableAddRow: true,           // required for Create/Clone
+      enableCellNavigation: true,
+      autoEdit: true,
+      autoCommitEdit: true,
+      enableCompositeEditor: true,
+      registerExternalResources: [new ExcelExportService(), this.compositeEditorInstance],
     };
   }  
 
   openCompositeModal(modalType: CompositeEditorModalType = 'create') {
-      // you can use a switch/case when using the Composite Modal for more than 1 modal type
-      const modalTitle = 'Create Item';
+    // you can use a switch/case when using the Composite Modal for more than 1 modal type
+    const modalTitle = 'Create Item';
 
-      this.compositeEditorInstance?.openDetails({
-        headerTitle: modalTitle,
-        modalType,
-        // insertNewId: 1234, // you can provide a custom Id (defaults to last Id+1)
-        // insertOptions: { position: 'bottom' }, // if you wish to add the item to the bottom (defaults to top of the grid) 
-        onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
+    this.compositeEditorInstance?.openDetails({
+      headerTitle: modalTitle,
+      modalType,
+      // insertNewId: 1234, // you can provide a custom Id (defaults to last Id+1)
+      // insertOptions: { position: 'bottom' }, // if you wish to add the item to the bottom (defaults to top of the grid) 
+      onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
 
-        // you can optionally provide an async callback method when dealing with a backend server
-        onSave: (formValues, selection, dataContext) => {
-          // simulate a backend server call which returns true (successful) after 30sec
-          return new Promise(resolve => setTimeout(() => resolve(true), 500));
-      });
+      // you can optionally provide an async callback method when dealing with a backend server
+      onSave: (formValues, selection, dataContext) => {
+        // simulate a backend server call which returns true (successful) after 30sec
+        return new Promise(resolve => setTimeout(() => resolve(true), 500));
+    });
   }
 }
 ```
@@ -91,7 +91,6 @@ Refer to the [Create Item](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-M
 Just a side note on the UI, a good way to use this composite editor feature is probably with a [Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu) (aka Action Menu)
 
 ![image](https://user-images.githubusercontent.com/643976/106016610-a03dec00-608d-11eb-80bd-1f6e0a404eb5.png)
-
 
 ## Edit Item
 You can Edit an existing row/item via the composite editor modal window. The setup is nearly identical to the Create Item, just make sure to display appropriate modal title. 
@@ -143,19 +142,19 @@ example class MyCompositeDemo {
   }  
 
   openCompositeModal(modalType: CompositeEditorModalType = 'mass-update') {
-      // you can use a switch/case when using the Composite Modal for more than 1 modal type
-      const modalTitle = 'Mass Update';
+    // you can use a switch/case when using the Composite Modal for more than 1 modal type
+    const modalTitle = 'Mass Update';
 
-      this.compositeEditorInstance?.openDetails({
-        headerTitle: modalTitle,
-        modalType,
-        onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
+    this.compositeEditorInstance?.openDetails({
+      headerTitle: modalTitle,
+      modalType,
+      onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
 
-        // you can optionally provide an async callback method when dealing with a backend server
-        onSave: (formValues, selection, dataContext) => {
-          // simulate a backend server call which returns true (successful) after 30sec
-          return new Promise(resolve => setTimeout(() => resolve(true), 500));
-      });
+      // you can optionally provide an async callback method when dealing with a backend server
+      onSave: (formValues, selection, dataContext) => {
+        // simulate a backend server call which returns true (successful) after 30sec
+        return new Promise(resolve => setTimeout(() => resolve(true), 500));
+    });
   }
 }
 ```
@@ -166,30 +165,31 @@ example class MyCompositeDemo {
   compositeEditorInstance;
 
   prepareGrid() {
-     this.columnDefinitions = [ /*...*/ ];
+    this.columnDefinitions = [ /*...*/ ];
 
-     this.gridOptions = {
-       useSalesforceDefaultGridOptions: true,
-       enableAddRow: true,           // only for Create/Clone
-       enableCellNavigation: true,
-       enableCompositeEditor: true,
+    this.gridOptions = {
+      useSalesforceDefaultGridOptions: true,
+      enableAddRow: true,           // only for Create/Clone
+      enableCellNavigation: true,
+      enableCompositeEditor: true,
     };
   }  
 
   openCompositeModal(modalType: CompositeEditorModalType = 'create') {
-      // you can use a switch/case when using the Composite Modal for more than 1 modal type
-      const modalTitle = 'Mass Update All Records';
+    // you can use a switch/case when using the Composite Modal for more than 1 modal type
+    const modalTitle = 'Mass Update All Records';
 
-      this.compositeEditorInstance.openDetails({
-        headerTitle: modalTitle,
-        modalType,
-        onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
+    this.compositeEditorInstance.openDetails({
+      headerTitle: modalTitle,
+      modalType,
+      onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
 
-        // you can optionally provide an async callback method when dealing with a backend server
-        onSave: (formValues, selection, dataContext) => {
-          // simulate a backend server call which returns true (successful) after 30sec
-          return new Promise(resolve => setTimeout(() => resolve(true), 500));
-      });
+      // you can optionally provide an async callback method when dealing with a backend server
+      onSave: (formValues, selection, dataContext) => {
+        // simulate a backend server call which returns true (successful) after 30sec
+        return new Promise(resolve => setTimeout(() => resolve(true), 500));
+      }
+    });
   }
 }
 ```
@@ -280,6 +280,7 @@ this.compositeEditorInstance.openDetails({
       }
     });
   }
+}
 ```
 
 ##### Mass Selection changes demo
@@ -302,14 +303,13 @@ this.compositeEditorInstance.openDetails({
       }
     });
   }
+}
 ```
 
 #### onSave validation error/rejection
 When adding a backend API to the `onSave` you can (and should) wrap your code in a try/catch and use the Promise rejection to send it back to the modal. If the modal finds any errors when saving, it will keep the modal window open and display the error as a validation summary on top of the modal as shown below (as you can see below the backend rejected the save because the value is below 50%)
 
 ![image](https://user-images.githubusercontent.com/643976/106039582-477b4d00-60a7-11eb-88e1-269790a77852.png)
-
-
 
 ## Customize Text Labels
 You can customize many of the text labels used in the modal window, they are all regrouped under the `labels` options
@@ -402,6 +402,7 @@ export class GridExample {
       this.compositeEditorInstance.changeFormEditorOption('product', 'minLength', 3);
     }
   }
+}
 ```
 
 ### Dynamically Change Editor Options (like `minDate` on a date picker)
@@ -438,6 +439,7 @@ export class GridExample {
       this.compositeEditorInstance.changeFormEditorOption('finish', 'minDate', 'today');      // flatpickr date picker, change minDate to today
     }
   }
+}
 ```
 
 ### Dynamically Update Select Editor Collection
@@ -504,6 +506,7 @@ export class GridExample {
       editor.renderDomElement(newCollection);
     }
   }
+}
 ```
 
 2. When you simply want to replace the entire collection (this will NOT work in the grid, this will only work in the modal window)
