@@ -1,7 +1,7 @@
 ##### updated for version `3.x`
 
 #### index
-- [Using built-in Themes](/ghiscoding/aurelia-slickgrid/wiki/Styling#using-built-in-themes)
+- [Using Built-in Themes](/ghiscoding/aurelia-slickgrid/wiki/Styling#csssass-styles)
 - [Using CSS Variables (CSS hooks in LWC)](/ghiscoding/aurelia-slickgrid/wiki/Styling#using-css-variables-instead-of-sass)
 - [SVG Icons](/ghiscoding/aurelia-slickgrid/wiki/Styling#svg-icons)
 
