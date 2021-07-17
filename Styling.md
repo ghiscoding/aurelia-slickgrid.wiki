@@ -1,5 +1,12 @@
 ##### updated for version `3.x`
 
+#### index
+- [Using built-in Themes](/ghiscoding/aurelia-slickgrid/wiki/Styling#using-built-in-themes)
+- [Using CSS Variables (CSS hooks in LWC)](/ghiscoding/aurelia-slickgrid/wiki/Styling#using-css-variables-instead-of-sass)
+- [Using SVG with SASS](/ghiscoding/aurelia-slickgrid/wiki/Styling#using-custom-svgs-with-sass)
+- [How to change SVG color?](/ghiscoding/aurelia-slickgrid/wiki/Styling#how-to-change-svg-color)
+- [SVG Colors CSS Classes](/ghiscoding/aurelia-slickgrid/wiki/Styling#svg-colors---css-classes)
+
 ### CSS/SASS Styles
 Load the default Bootstrap theme style or scroll down for SASS customization.
 
@@ -53,6 +60,22 @@ For more demo, you can also take a look at my other repo (Slickgrid-Universal) [
 
 Each of these Styling Themes are compiled in CSS and created from a SASS file, so you can use either or. Both Themes are shown in each Tree Data demo 
 - **Note:** you might need to refresh the page to see the theme correctly since the styling is global and if you change page, the style will follow on the next page (unless you refresh).
+
+### Using CSS Variables _(instead of SASS)_
+You could change the SlickGrid styling with your own customization using [CSS Variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties). The variables that you can use (over 800 of them) are all predefined as SASS variables in the [_variables.scss](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss) file, you will simply have to rename the `$` prefix with a `--slick-` prefix to the variable name to use them as CSS Variables. To be clear, you don't need SASS but the variables names were all declared as SASS and that is what the lib will use internally but you can optionally use them all as plain CSS Variables.
+
+For example, if we take the following 3 SASS variables (`$header-menu-display`, `$primary-color-dark` and `$header-filter-row-border-bottom`) we can use the CSS Variables equivalent as the following
+
+```css
+/* use :host (local) or :root (global) */
+:root {
+    --slick-header-menu-display: inline-block;
+    --slick-primary-color-dark: pink;
+    --slick-header-filter-row-border-bottom: 2px solid pink;
+}
+```
+
+**NOTE:** you could use `:host` to only change current grid styling, **however** there are many DOM elements that are appended to the Document `body` (Grid Menu, Column Picker, Select Filter/Editor, Context Menu, ...) and the style **will not** be applied with `:host` and so in most cases you would want to use `:root` to make a global change which will also work with elements appended to the `body`. Also note that `:root` is not available in Salesforce LWC, so you won't be able to style everything in Salesforce.
 
 ### SVG Icons
 The 2 new Themes were created with only SVG icons, most of the icons were pulled from the [Material Design Icons](https://materialdesignicons.com/) set. If you wish to create your own set of SVG Icons, you can refer to the new [Wiki - SVG Icons](https://github.com/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons)
