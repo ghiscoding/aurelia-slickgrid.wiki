@@ -3,9 +3,7 @@
 #### index
 - [Using built-in Themes](/ghiscoding/aurelia-slickgrid/wiki/Styling#using-built-in-themes)
 - [Using CSS Variables (CSS hooks in LWC)](/ghiscoding/aurelia-slickgrid/wiki/Styling#using-css-variables-instead-of-sass)
-- [Using SVG with SASS](/ghiscoding/aurelia-slickgrid/wiki/Styling#using-custom-svgs-with-sass)
-- [How to change SVG color?](/ghiscoding/aurelia-slickgrid/wiki/Styling#how-to-change-svg-color)
-- [SVG Colors CSS Classes](/ghiscoding/aurelia-slickgrid/wiki/Styling#svg-colors---css-classes)
+- [SVG Icons](/ghiscoding/aurelia-slickgrid/wiki/Styling#svg-icons)
 
 ### CSS/SASS Styles
 Load the default Bootstrap theme style or scroll down for SASS customization.
