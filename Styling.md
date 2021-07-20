@@ -3,6 +3,7 @@
 #### index
 - [Using Built-in Themes (CSS or SASS)](/ghiscoding/aurelia-slickgrid/wiki/Styling#csssass-styles)
 - [Using CSS Variables](/ghiscoding/aurelia-slickgrid/wiki/Styling#using-css-variables-instead-of-sass)
+- [Bootstrap & Other Frameworks](/ghiscoding/aurelia-slickgrid/wiki/Styling#bootstrap-support)
 - [SVG Icons](/ghiscoding/aurelia-slickgrid/wiki/Styling#svg-icons)
 
 ### CSS/SASS Styles
