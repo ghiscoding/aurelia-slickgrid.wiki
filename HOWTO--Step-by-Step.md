@@ -4,7 +4,7 @@
 The easiest is to simply clone the [Aurelia-Slickgrid-Demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) project and run it from there... or if you really wish to start from scratch then follow the steps below.
 
 ### 1. Install NPM Package
-Install the `Angular-Slickgrid`, `jQuery 3.x`, `Bootstrap` and `Font-Awesome` NPM packages with
+Install the `Aurelia-Slickgrid`, `jQuery 3.x`, `Bootstrap` and `Font-Awesome` NPM packages with
 (Bootstrap, Font-Awesome are optional, you can choose other lib if you wish)
 ```bash
 npm install --save aurelia-slickgrid jquery bootstrap font-awesome
