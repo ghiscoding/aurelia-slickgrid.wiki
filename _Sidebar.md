@@ -44,6 +44,7 @@
     * [Column Picker](/ghiscoding/aurelia-slickgrid/wiki/Column-Picker)
     * [Composite Editor Modal](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal)
     * [Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu)
+    * [Custom Tooltip](/ghiscoding/aurelia-slickgrid/wiki/Custom-Tooltip-(plugin))
     * [Excel Copy Buffer](/ghiscoding/aurelia-slickgrid/wiki/Excel-Copy-Buffer-Plugin)
     * [Export to Excel](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel)
     * [Export to File (CSV/Txt)](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File)
