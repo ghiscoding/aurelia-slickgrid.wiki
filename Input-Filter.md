@@ -5,6 +5,7 @@
 - [Filtering with Localization](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filtering-with-localization-i18n)
 - [Filter Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#how-to-filter-complex-objects)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
+- [Query Different Field (Filter/Sort)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#query-different-field)
 - [Dynamic Query Field](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#dynamic-query-field)
 - [Debounce/Throttle Text Search (wait for user to stop typing before filtering)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#debouncethrottle-text-search-wait-for-user-to-stop-typing-before-filtering)
 - [Ignore Locale Accent in Text Filter/Sorting](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#ignore-locale-accent-in-text-filtersorting)
@@ -138,6 +139,13 @@ The `updateFilters` method has 2 extra arguments:
   - optional and defaults to true `updateFilters([], true)`
 - 3rd argument is to trigger a backend query (when using a Backend Service like OData/GraphQL), this could be useful when using updateFilters & updateSorting and you wish to only send the backend query once.
   - optional and defaults to true `updateFilters([], true, true)`
+
+### Query Different Field
+Sometime you want to display a certain column (let say `countryName`) but you want to filter from a different column (say `countryCode`), in such use case you can use 1 of these 4 optional 
+- `queryField`: this will affect both the Filter & Sort
+- `queryFieldFilter`: this will affect only the Filter
+- `queryFieldSorter`: this will affect only the Sort 
+- `queryFieldNameGetterFn`: dynamically change column to do Filter/Sort (see below)
 
 ### Dynamic Query Field
 What if you a field that you only know which field to query only at run time and depending on the item object (`dataContext`)? 
