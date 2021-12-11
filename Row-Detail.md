@@ -1,4 +1,4 @@
-##### updated for version `3.0.0`
+##### updated doc to `4.x` version
 
 #### index
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#usage)
