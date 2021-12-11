@@ -18,7 +18,7 @@ Sometime you maybe want to use some function of the addon, for example if we use
 We can get the addon instance in 3 different ways, you choose whichever is easier for you (we'll demo with the Row Detail addon). The Option 1 or Option 3 are probably the best way of getting the instance.
 
 1. use `onExtensionRegistered` from the `rowDetailView` grid options
-2. use the `(on-aurelia-grid-created)` and then use `getSlickgridAddonInstance()`
+2. use the `(on-aurelia-grid-created)` and then use `getExtensionInstanceByName()`
 3. use the `(on-aurelia-grid-created)` and reference the addon instance via the `extensions.[addonName].instance`
 
 #### Option 1. `onExtensionRegistered`
@@ -46,7 +46,7 @@ export class MyComponent {
 }
 ```
 
-#### Option 2. `on-aurelia-grid-created` with `getSlickgridAddonInstance()`
+#### Option 2. `on-aurelia-grid-created` with `getExtensionInstanceByName()`
 ##### View
 ```html
 <aurelia-slickgrid
@@ -66,7 +66,7 @@ export class MyComponent {
 
   aureliaGridReady(aureliaGrid: AureliaGridInstance) {
     this.aureliaGrid= aureliaGrid;
-    this.rowDetailInstance = aureliaGrid.extensionService.getSlickgridAddonInstance(ExtensionName.rowDetailView);
+    this.rowDetailInstance = aureliaGrid.extensionService.getExtensionInstanceByName(ExtensionName.rowDetailView);
   }
 
   initGrid() {
