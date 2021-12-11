@@ -1,4 +1,4 @@
-##### updated for version `3.x`
+##### updated to version 4.x
 
 #### index
 - [Using built-in Themes](/ghiscoding/aurelia-slickgrid/wiki/SVG--Icons#using-built-in-themes)
