@@ -1,4 +1,4 @@
-##### updated for version `3.x`
+##### updated for version `4.x`
 
 ### Description
 SlickGrid, the core library, has multiple controls and plugins that can be added to SlickGrid to provide more capabilities. They are really addons that can be added and there are a few (Column Picker, Header Menu, Grid Menu, Draggable Grouping, Row Detail, ...). Within Aurelia-Slickgrid you can add them just be enabling certain flags (`enableColumnPicker`, `enableGridMenu`, ...). All of these SlickGrid controls/plugins have dedicated SlickGrid classes (e.g. `new Slick.Plugins.RowDetail()`) and so each addon is being instantiated internally by Aurelia-Slickgrid, typically you don't really need to know or use these instances but in some cases you might, so just read more below.
