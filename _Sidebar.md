@@ -3,6 +3,7 @@
 * [Aurelia-Slickgrid Wiki](/ghiscoding/aurelia-slickgrid/wiki)
     * [Migration from 1.x to 2.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x)
     * [Migration from 2.x to 3.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x)
+    * [Migration from 3.x to 4.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-4.x)
 * Installation
     * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
     * [Exclude 3rd party libs](/ghiscoding/aurelia-slickgrid/wiki/Exclude-3rd-Party-libs)
