@@ -1,10 +1,10 @@
-##### updated for version `3.0.0`
+##### updated for version `4.x.x`
 
 ##### index
 - [TypeScript signature](/ghiscoding/aurelia-slickgrid/wiki/OData#typescript-signature)
 - [Usage](/ghiscoding/aurelia-slickgrid/wiki/OData#grid-definition--call-of-backendserviceapi)
 - [Passing Extra Arguments](/ghiscoding/aurelia-slickgrid/wiki/OData#passing-extra-arguments-to-the-query)
-- [OData v4](/ghiscoding/aurelia-slickgrid/wiki/OData#odata-v4)
+- [OData options](/ghiscoding/aurelia-slickgrid/wiki/OData#odata-options)
 
 ### Description
 OData Backend Service (for Pagination purposes) to get data from a backend server with the help of OData.
@@ -55,7 +55,7 @@ As you can see, you mainly need to define which service to use (GridODataService
 
 #### Grid Definition & call of `backendServiceApi`
 ##### Notes
-- Pagination is optional and if not defined, it will use what is set in the [Aurelia-Slickgrid - Global Options](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/global-grid-options.ts#L98)
+- Pagination is optional and if not defined, it will use what is set in the [Slickgrid-Universal - Global Options](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/global-grid-options.ts)
 - `onInit` is optional and is there to initialize (pre-populate) the grid with data on first page load (typically the same call as `process`)
   - you could load the grid yourself outside of the `gridOptions` which is why it's optional
 - `filterTypingDebounce` is a timer (in milliseconds) that waits for user input pause before querying the backend server
@@ -138,14 +138,17 @@ export class Example {
 
   getCustomerCallback(response) {
     // totalItems property needs to be filled for pagination to work correctly
-    // however we need to force Aurelia to do a dirty check, doing a clone object will do just that
+    // however we need to force the Framework to do a dirty check, doing a clone object will do just that
     let countPropName = 'totalRecordCount'; // you can use "totalRecordCount" or any name or "odata.count" when "enableCount" is set
     if (this.isCountEnabled) {
       countPropName = (this.odataVersion === 4) ? '@odata.count' : 'odata.count';
     }
-    this.paginationOptions = { ...this.gridOptions.pagination, totalItems: data[countPropName] };
+    if (this.metrics) {
+      this.metrics.totalItemCount = data[countPropName];
+    }
 
     // once pagination totalItems is filled, we can update the dataset
+    this.paginationOptions = { ...this.gridOptions.pagination, totalItems: totalItemCount } as Pagination;
     this.dataset = data.items as Customer[];
   }
 ```
@@ -160,7 +163,12 @@ You might need to pass extra arguments to your OData query, for example passing 
   }
 ```
 
-### OData v4
+## OData options
+All options can be found here: [Slickgrid-Universal - OData Options](/ghiscoding/slickgrid-universal/blob/master/packages/odata/src/interfaces/odataOption.interface.ts)
+
+Some are described in more detail below.
+
+### OData version
 By default the OData version is set to 2 because it was implemented with that version. If you wish to use version 4, then just change the `version: 4`, there are subtle differences. 
 
 ```ts
@@ -170,7 +178,7 @@ this.gridOptions = {
       options: {
         enableCount: true, // add the count in the OData query, which will return a property named "odata.count" (v2) or "@odata.count" (v4)
         version: 4        // defaults to 2, the query string is slightly different between OData 2 and 4
-      },
+      } as OdataOption,
       process: (query) => this.getCustomerApiCall(query),
       postProcess: (response) => {
         this.metrics = response.metrics;
@@ -180,6 +188,56 @@ this.gridOptions = {
   } as OdataServiceApi
 };
 ```
+
+### Query total items count
+
+The total items count can be queried from the backend by:
+```ts
+ const oDataOptions: OdataOption = {
+     enableCount: true;
+  }
+```
+
+When enabled that will add `$inlinecount=allpages` (v2/v3) or `$count=true` (v4) to the query. And the count from the backend's response is extracted and `pagination.totalItems` is updated with that count. The property in the response that is used depends on the oData version specified: `d.__count` for v2, `__count` for v3 and `@odata.count` for v4. If needed a custom extractor function can be set through `oDataOptions.countExtractor`.
+
+### Query only the grid column's fields
+
+Query only the grid column's fields from the backend by:
+```ts
+ const oDataOptions: OdataOption = {
+     enableSelect: true;
+  }
+```
+
+For example `columns: [{ id: 'col1', field: 'field1' }, { id: 'col2', field: 'field2' }]` results in the query: `?$select=id,field1,field2`.
+
+A property `id` is always selected from the backend because the grid requires it. This property can be changed by setting `gridOptions.datasetIdPropertyName`.
+
+### Query related resources / expand navigation properties
+
+Specify that related resources (navigation properties) should be retrieved from the backend:
+```ts
+ const oDataOptions: OdataOption = {
+     enableExpand: true;
+  }
+```
+
+A navigation property is identified as a field having `/` in it's name. For example `columns: [{ id: 'col1', field: 'nav1/field1' }, { id: 'col2', field: 'nav2/field1' }]` results in the query `?$expand=nav1,nav2`
+
+Often `enableSelect` and `enableExpand` are used in conjunction. And with oData v4 then also navigation properties are selected from the backend. For example `columns: [{ id: 'col1', field: 'nav1/field1' }, { id: 'col2', field: 'nav2/field1' }]` results in the query `?$select=id,$expand=nav1($select=field1),nav2($select=field2)`
+
+```ts
+ const oDataOptions: OdataOption = {
+     enableSelect: true;
+     enableExpand: true;
+     version: 4
+  }
+```
+
+Navigations within navigations are also supported. For example `columns: [{ id: 'col1', field: 'nav1/subnav1/field1' }]`.
+
+The dataset from the backend is automatically extracted and navigation fields are flattened so the grid can display them and sort/filter just work. The exact property that is used as the dataset depends on the oData version: `d.results` for v2, `results` for v3 and `value` for v4. If needed a custom extractor function can be set through `oDataOptions.datasetExtractor`.
+For example if the backend responds with `{ value: [{ id: 1, nav1: { field1: 'x' }, { nav2: { field2: 'y' } } ] }` this will be flattened to `{ value: [{ id: 1, 'nav1/field1': 'x', 'nav2/field2': 'y' } ] }`.
 
 ### UI Sample of the OData demo
 
