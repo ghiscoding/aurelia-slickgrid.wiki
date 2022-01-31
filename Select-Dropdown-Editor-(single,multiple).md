@@ -5,6 +5,7 @@
   - [Collection Override](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-override)
   - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-label-prefixsuffix)
   - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-label-render-html)
+  - [Collection Change Watch](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#collection-watch)
   - [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple)#multiple-selectjs-options)
   - See the [Editors - Wiki](/ghiscoding/aurelia-slickgrid/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
