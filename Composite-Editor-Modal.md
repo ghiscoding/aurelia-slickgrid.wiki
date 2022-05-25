@@ -17,6 +17,7 @@
   - [Dynamically Change a Form Input](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
   - [Dynamically Change `editorOptions`](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
   - [Dynamically Update Select Editor Collection](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-update-select-editor-collection)
+- [Disabling Form Inputs (readonly)](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#disabling-form-inputs-readonly)
 
 ### Demo
 [Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example30) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example30.ts)
@@ -549,5 +550,77 @@ export class GridExample {
       editor.renderDomElement(newCollection);
     }
   }
+}
+```
+
+### Disabling Form Inputs (readonly)
+Disabling field(s) is done through the exact same wayt that you would do it in the grid, which is through the `onBeforeEditCell` SlickGrid event and you can find more in depth info at this other [Wiki - Disabling specific cell edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#disabling-specific-cell-edit)
+
+```ts
+handleOnBeforeEditCell(event) {
+  const eventData = event.detail.eventData;
+  const args = event && event.detail && event.detail.args;
+  const { column, item, grid } = args;
+
+  if (column && item) {
+    if (!checkItemIsEditable(item, column, grid)) {
+      event.preventDefault();
+      eventData.stopImmediatePropagation();
+    }
+  }
+  return false;
+}
+
+checkItemIsEditable(dataContext: any, columnDef: Column, grid: SlickGrid) {
+  const gridOptions = grid?.getOptions();
+  const hasEditor = columnDef.editor;
+  const isGridEditable = gridOptions.editable;
+  let isEditable = (isGridEditable && hasEditor);
+
+  if (dataContext && columnDef && gridOptions && gridOptions.editable) {
+    switch (columnDef.id) {
+      case 'finish':
+        isEditable = !!dataContext?.completed;
+        break;
+     // ... some other cases
+    }
+  }
+  
+  return isEditable;
+}
+```
+#### Disabling Form Inputs but only in Composite Editor
+What if you want to disable certain form inputs but only in the Composite Editor, or use different logic in the grid. For that we added an extra `target` (`target` will return either "grid" or "composite") in the returned `args`, so you could apply different logic based on the target being the grid or the composite editor. For example:
+
+```ts
+handleOnBeforeEditCell(event) {
+  const eventData = event.detail.eventData;
+  const args = event && event.detail && event.detail.args;
+  const { column, item, grid, target } = args;
+
+  if (column && item) {
+    if (!checkItemIsEditable(item, column, grid, target )) {
+      event.preventDefault();
+      eventData.stopImmediatePropagation();
+    }
+  }
+  return false;
+}
+
+checkItemIsEditable(dataContext: any, columnDef: Column, grid: SlickGrid, target: 'grid' | 'composite') {
+  const gridOptions = grid?.getOptions();
+  const hasEditor = columnDef.editor;
+  const isGridEditable = gridOptions.editable;
+  let isEditable = (isGridEditable && hasEditor);
+
+  if (target === 'composite') {
+    // ... do composite checks
+    // isEditable = true;
+  } else {
+    // ... do grid checks
+    // isEditable = true;
+  }
+  
+  return isEditable;
 }
 ```
