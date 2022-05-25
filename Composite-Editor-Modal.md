@@ -17,7 +17,7 @@
   - [Dynamically Change a Form Input](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
   - [Dynamically Change `editorOptions`](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
   - [Dynamically Update Select Editor Collection](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#dynamically-update-select-editor-collection)
-- [Disabling Form Inputs (readonly)](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#disabling-form-inputs-readonly)
+- [Disabling Form Inputs (readonly)](/ghiscoding/aurelia-slickgrid/wiki/Composite-Editor-Modal#disabling-form-inputs-readonly)
 
 ### Demo
 [Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example30) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example30.ts)
