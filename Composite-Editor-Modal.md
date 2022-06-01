@@ -15,8 +15,8 @@
   - [onClose](#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
   - [onError](#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
   - [onSave](#onsave) - typically used with a Backend Service API
-- Dynamic Events/Methods
 - [How to Skip a Mass Change](#how-to-skip-a-mass-change)
+- Dynamic Events/Methods
   - [Dynamically Change a Form Input](#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
   - [Dynamically Change `editorOptions`](#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
   - [Dynamically Update Select Editor Collection](#dynamically-update-select-editor-collection)
