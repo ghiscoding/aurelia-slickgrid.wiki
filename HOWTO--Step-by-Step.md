@@ -28,9 +28,11 @@ With `Aurelia-CLI`, you will need to modify your `aurelia.json` file to add some
     ]
   },
   {
-    "name": "jquery-ui-dist",
-    "path": "../node_modules/jquery-ui-dist",
-    "main": "jquery-ui"
+    "name": "jquery-ui",
+    "path": "../node_modules/jquery-ui",
+    "main": "dist/jquery-ui",
+    "deps": ["jquery"],
+    "exports": "$"
   },
   {
     "name": "dequal-lite",
