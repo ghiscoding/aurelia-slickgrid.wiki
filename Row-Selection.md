@@ -279,14 +279,3 @@ export class Example1 {
   }
 }
 ```
-### Change Row Selection 
-You can change which row(s) are selected by using the built-in SlickGrid method `setSelectedRows(rowIndexes)` (passing an empty array will clear all selection), however please note that it requires an array of row indexes as you see them in the UI and it won't work that great with Pagination (if that is what you are looking for then take a look at this Stack Overflow [Q&A](https://stackoverflow.com/questions/59629565/want-to-change-gridoption-preselectedrows-row-in-angular-slickgrid-dynamically-o))
-
-```html
-<angular-slickgrid gridId="grid2"
-          [columnDefinitions]="columnDefinitions"
-          [gridOptions]="gridOptions"
-          [dataset]="dataset"
-          (onAngularGridCreated)="angularGridReady($event.detail)">
-</angular-slickgrid>
-```
