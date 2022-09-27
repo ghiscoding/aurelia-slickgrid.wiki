@@ -1,13 +1,13 @@
 ##### updated for version `3.x`
 
 #### index
-- [Single Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#single-row-selection)
-- [Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#multiple-row-selections)
-- [Change Dynamically Single/Multiple Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#changing-dynamically-from-single-to-multiple-selections-and-vice-versa)
-- [Mixing Single & Multiple Row Selections](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#mixing-single--multiple-row-selections)
-- [Disable Custom Rows Selections via `selectableOverride`](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#disable-custom-rows-selections-via-selectableoverride)
-- [Disable External Button when having Empty Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#disable-external-button-when-having-empty-selection)
-- [Clear Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection#clear-row-selection)
+- [Single Row Selection](#single-row-selection)
+- [Multiple Row Selections](#multiple-row-selections)
+- [Change Dynamically Single/Multiple Selections](#changing-dynamically-from-single-to-multiple-selections-and-vice-versa)
+- [Mixing Single & Multiple Row Selections](#mixing-single--multiple-row-selections)
+- [Disable Custom Rows Selections via `selectableOverride`](#disable-custom-rows-selections-via-selectableoverride)
+- [Disable External Button when having Empty Selection](#disable-external-button-when-having-empty-selection)
+- [Change Row Selections](#change-row-selections)
 
 ### Description
 For row selection, you can simply play with couple of grid options (see below) and subscribe to `onSelectedRowsChanged` (a SlickGrid Event that is, it's not an Observable). However please note that `onSelectedRowsChanged` is a function available on the `Grid` object and you will need bind to `(gridChanged)` to get the object when grid is ready. There are 2 types of row selection(s) which you can do.
@@ -250,8 +250,8 @@ handleOngridStateChanged(gridState) {
 }
 ```
 
-### Clear Row Selection 
-You can clear the row selection by simply calling the SlickGrid object with `setSelectedRows` with an empty array
+### Change Row Selections
+You can change which row(s) are selected by using the built-in SlickGrid method `setSelectedRows(rowIndexes)` (passing an empty array will clear all selection), however please note that it requires an array of row indexes as you see them in the UI and it won't work that great with Pagination (if that is what you are looking for then take a look at this Stack Overflow [Q&A](https://stackoverflow.com/questions/59629565/want-to-change-gridoption-preselectedrows-row-in-angular-slickgrid-dynamically-o))
 
 ```html
 <aurelia-slickgrid
@@ -271,8 +271,40 @@ export class Example1 {
     this.aureliaGrid = aureliaGrid;
   }
 
-  clearRowSelection() {
-    this.aureliaGrid.slickGrid.setSelectedRows([]); // empty array will clear the row selection
+  changeRowSelections() {
+    this.aureliaGrid.slickGrid.setSelectedRows(rowIndexes); 
+
+    // OR providing an empty array will clear the row selection
+    // this.aureliaGrid.slickGrid.setSelectedRows([]); 
+  }
+}
+```
+### Change Row Selection 
+You can change which row(s) are selected by using the built-in SlickGrid method `setSelectedRows(rowIndexes)` (passing an empty array will clear all selection), however please note that it requires an array of row indexes as you see them in the UI and it won't work that great with Pagination (if that is what you are looking for then take a look at this Stack Overflow [Q&A](https://stackoverflow.com/questions/59629565/want-to-change-gridoption-preselectedrows-row-in-angular-slickgrid-dynamically-o))
+
+```html
+<angular-slickgrid gridId="grid2"
+          [columnDefinitions]="columnDefinitions"
+          [gridOptions]="gridOptions"
+          [dataset]="dataset"
+          (onAngularGridCreated)="angularGridReady($event.detail)">
+</angular-slickgrid>
+```
+
+```ts
+export class Example1 {
+  angularGrid: AngularGridInstance;
+
+  angularGridReady(angularGrid: AngularGridInstance) {
+    this.angularGrid = angularGrid;
+    this.gridObj = angularGrid.slickGrid;
+  }
+
+  changeRowSelections() {
+    this.angularGrid.slickGrid.setSelectedRows(rowIndexes); 
+
+    // OR providing an empty array will clear the row selection
+    // this.angularGrid.slickGrid.setSelectedRows([]); 
   }
 }
 ```
