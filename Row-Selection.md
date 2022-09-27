@@ -290,21 +290,3 @@ You can change which row(s) are selected by using the built-in SlickGrid method 
           (onAngularGridCreated)="angularGridReady($event.detail)">
 </angular-slickgrid>
 ```
-
-```ts
-export class Example1 {
-  angularGrid: AngularGridInstance;
-
-  angularGridReady(angularGrid: AngularGridInstance) {
-    this.angularGrid = angularGrid;
-    this.gridObj = angularGrid.slickGrid;
-  }
-
-  changeRowSelections() {
-    this.angularGrid.slickGrid.setSelectedRows(rowIndexes); 
-
-    // OR providing an empty array will clear the row selection
-    // this.angularGrid.slickGrid.setSelectedRows([]); 
-  }
-}
-```
