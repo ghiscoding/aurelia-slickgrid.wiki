@@ -1,17 +1,17 @@
 #### Index
-- [Using `collection` or `collectionAsync`](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#using-collection-or-collectionasync)
-- [Collection Watch](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#collection-watch)
-- [Filter Options (`AutocompleteOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#filter-options-autocompleteoption-interface)
-- [Using Remote API](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#using-external-remote-api)
-- [Force User Input](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#autocomplete---force-user-input)
+- [Using `collection` or `collectionAsync`](#using-collection-or-collectionasync)
+- [Collection Watch](#collection-watch)
+- [Filter Options (`AutocompleteOption` interface)](#filter-options-autocompleteoption-interface)
+- [Using Remote API](#using-external-remote-api)
+- [Force User Input](#autocomplete---force-user-input)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
-- [Animated Gif Demo](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#animated-gif-demo)
+- [Animated Gif Demo](#animated-gif-demo)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) | [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example3.ts)
 
 ### Introduction
-AutoComplete is a functionality that let the user start typing characters and the autocomplete will try to give suggestions according to the characters entered. The collection can be a JSON files (collection of strings or objects) or can also be an external resource like a JSONP query to an external API. For a demo of what that could look like, take a look at the [animated gif demo](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter#animated-gif-demo) below.
+AutoComplete is a functionality that let the user start typing characters and the autocomplete will try to give suggestions according to the characters entered. The collection can be a JSON files (collection of strings or objects) or can also be an external resource like a JSONP query to an external API. For a demo of what that could look like, take a look at the [animated gif demo](#animated-gif-demo) below.
 
 ## Using `collection` or `collectionAsync`
 If you want to pass the entire list to the AutoComplete (like a JSON file or a Web API call), you can do so using the `collection` or the `collectionAsync` (the latter will load it asynchronously). You can also see that the Editor and Filter have almost the exact same configuration (apart from the `model` that is obviously different).
