@@ -1,6 +1,6 @@
 **NOTE:** if you come from an earlier version, it is very important that you follow the migrations in order
 
-### @deprecated Code (removed)
+### @deprecated Code
 ##### Text Export Service
 - `exportOptions` was replaced by `textExportOptions`
 - `enableExport` was renamed by `enableTextExport`
