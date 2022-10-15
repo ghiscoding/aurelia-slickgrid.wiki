@@ -5,6 +5,8 @@
 - replaced jQueryUI with SortableJS
   - follow changes to [Kraaden Autocomplete](#replace-jqueryui-autocomplete-with-kraaden-autocomplete)
 
+---
+
 ### Removed Code
 Since we removed jQueryUI and we were using jQueryUI Slider for the `Filters.SliderRange`, we had to remove the Slider Range since we don't have a replacement at the moment, though it might come in the future.
 
