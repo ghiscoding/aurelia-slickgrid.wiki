@@ -1,5 +1,10 @@
 **NOTE:** if you come from an earlier version, it is very important that you follow the migrations in order
 
+### Major Changes - Quick Summary
+- bump `aurelia-i18n` mininmum to `>=4.0.0`
+- replaced jQueryUI with SortableJS
+  - follow changes to [Kraaden Autocomplete]()
+
 ### Removed Code
 Since we removed jQueryUI and we were using jQueryUI Slider for the `Filters.SliderRange`, we had to remove the Slider Range since we don't have a replacement at the moment, though it might come in the future.
 
