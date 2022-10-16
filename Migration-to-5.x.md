@@ -6,6 +6,7 @@
 - upgrade `aurelia-i18n` to major version `>=4.0.0`
 - replaced jQueryUI with [SortableJS](https://sortablejs.github.io/Sortable/)
   - follow changes to [Kraaden Autocomplete](#replace-jqueryui-autocomplete-with-kraaden-autocomplete)
+- [Why replace jQueryUI with SortableJS?](#why-replace-jqueryui-with-sortablejs)
 
 ---
 
