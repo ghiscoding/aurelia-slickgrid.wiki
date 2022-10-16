@@ -36,7 +36,7 @@ Since we replaced the jQueryUI Autocomplete with [Kraaden Autocomplete](https://
 ## Changes
 
 ### Aurelia-i18n
-We now require `aurelia-i18n` with a version `>=4.0.0`
+We now require [`aurelia-i18n`](https://github.com/aurelia/i18n) with a version `>=4.0.0`
 
 ```diff
   "dependencies": {
