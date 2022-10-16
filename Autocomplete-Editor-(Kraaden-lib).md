@@ -1,3 +1,5 @@
+#### _requires Aurelia-Slickgrid >=5.0.0_
+
 #### Index
 - [Using fixed `collection` or `collectionAsync`](#using-collection-or-collectionasync)
 - [Editor Options (`AutocompleteOption` interface)](#editor-options-autocompleteoption-interface)
