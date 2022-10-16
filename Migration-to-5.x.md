@@ -120,3 +120,40 @@ prepareGrid() {
   }
 }
 ```
+
+### Aurelia-CLI (RequireJS)
+If you use Aurelia-CLI and RequireJS, you probably needed an entry in `aurelia.json` for jQueryUI, you can now safely remove it
+
+```diff
+# aurelia.json
+"bundles": [
+  "dependencies": [
+      "aurelia-bootstrapper",
+      "aurelia-loader-default",
+      "aurelia-pal-browser",
+      {
+          "name": "aurelia-testing",
+          "env": "dev"
+       },
+       "text",
+       {
+          "name": "multiple-select-modified",
+          "path": "../node_modules/multiple-select-modified/src",
+          "main": "multiple-select",
+          "resources": ["multiple-select.css"]
+        },
+        {
+          "name": "dequal-lite",
+          "path": "../node_modules/dequal/dist",
+          "main": "index.min"
+        }
+-       {
+-          "name": "jquery-ui",
+-          "path": "../node_modules/jquery-ui",
+-          "main": "dist/jquery-ui",
+-          "deps": ["jquery"],
+-          "exports": "$"
+-        },
+   ]
+]
+```
