@@ -93,7 +93,7 @@ this.columnDefinitions = [
 ```
 
 ### Editor Options (`AutocompleteOption` interface)
-All the available options that can be provided as `editorOptions` to your column definitions can be found under this [AutocompleteOption interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/autocompleteOption.interface.ts) and you should cast your `editorOptions` to that interface to make sure that you use only valid options of the jQueryUI autocomplete library. 
+All the available options that can be provided as `editorOptions` to your column definitions can be found under this [AutocompleteOption interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/autocompleteOption.interface.ts) you can also refer directly to Kraaden Autocomplete [options](https://github.com/kraaden/autocomplete#options).
 
 ```ts
 editor: {
