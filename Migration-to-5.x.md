@@ -33,6 +33,28 @@ Since we replaced the jQueryUI Autocomplete to Kraaden Autocomplete (see below) 
 
 ## Changes
 
+### Aurelia-i18n
+We now require `aurelia-i18n` with a version `>=4.0.0`
+
+```diff
+  "dependencies": {
+-   "aurelia-i18n": "^3.1.4",
++   "aurelia-i18n": "^4.0.3",
+    "i18next-xhr-backend": "^3.2.2",
+}
+```
+
+### Slickgrid-Universal
+If you use any of the Slickgrid-Universal extra dependencies then make sure to upgrade them to `2.0.0` so that they work with Aurelia-Slickgrid `5.0.0`
+
+```diff
+  "dependencies": {
+-   "@slickgrid-universal/excel-export": "^1.4.0",
++   "@slickgrid-universal/excel-export": "^2.0.0",
+-   "aurelia-slickgrid": "^4.3.0",
++   "aurelia-slickgrid": "^5.0.0",
+}
+```
 ### Text Export Service
 
 Here's an example of the code change that you need to do
