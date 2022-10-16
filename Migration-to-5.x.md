@@ -40,8 +40,12 @@ We now require `aurelia-i18n` with a version `>=4.0.0`
   "dependencies": {
 -   "aurelia-i18n": "^3.1.4",
 +   "aurelia-i18n": "^4.0.3",
++   "i18next": "^21.8.10",
     "i18next-xhr-backend": "^3.2.2",
-}
+  },
+  "devDependencies": {
++   "@types/i18next-xhr-backend": "^1.4.2"
+  }
 ```
 
 ### Slickgrid-Universal
