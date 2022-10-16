@@ -3,8 +3,8 @@
 **NOTE:** if you come from an earlier version, it is very important that you follow the migrations in order
 
 #### Major Changes - Quick Summary
-- bump `aurelia-i18n` minimum to `>=4.0.0`
-- replaced jQueryUI with SortableJS
+- upgrade `aurelia-i18n` to major version `>=4.0.0`
+- replaced jQueryUI with [SortableJS](https://sortablejs.github.io/Sortable/)
   - follow changes to [Kraaden Autocomplete](#replace-jqueryui-autocomplete-with-kraaden-autocomplete)
 
 ---
