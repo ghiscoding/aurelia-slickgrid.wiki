@@ -1,3 +1,5 @@
+###### _requires Aurelia-Slickgrid >=5.0.0_
+
 #### Index
 - [Using `collection` or `collectionAsync`](#using-collection-or-collectionasync)
 - [Collection Watch](#collection-watch)
