@@ -1,10 +1,10 @@
 **Contents**    
     
 * [Aurelia-Slickgrid Wiki](/ghiscoding/aurelia-slickgrid/wiki)
-    * [Migration from to 2.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x)
-    * [Migration from to 3.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x)
-    * [Migration from to 4.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-4.x)
-    * [Migration from to 5.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-5.x)
+    * [Migration Guide to 2.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x)
+    * [Migration Guide to 3.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x)
+    * [Migration Guide to 4.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-4.x)
+    * [Migration Guide to 5.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-5.x)
 * Installation
     * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
     * [Exclude 3rd party libs](/ghiscoding/aurelia-slickgrid/wiki/Exclude-3rd-Party-libs)
