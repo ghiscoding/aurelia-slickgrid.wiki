@@ -9,3 +9,4 @@ Whenever you want to update your Aurelia-Slickgrid, you should also **always** u
 |  4.2.4          | [1.3.7](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v1.3.7) |
 |  4.1.3          | [1.2.6](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v1.2.6) |
 |  4.0.0          | [1.1.1](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v1.1.1) |
+|  3.12.0         | [0.19.2](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v0.19.2) |
