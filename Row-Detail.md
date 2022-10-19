@@ -7,6 +7,8 @@
 - [Row Detail - Preload View/ViewModel - Loading Spinner](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---preload-view-or-viewmodel-loading-spinner)
 - [Row Detail - ViewModel](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#row-detail---viewmodel)
 - [Access Parent Component (grid) from the Child Component (row detail)](/ghiscoding/aurelia-slickgrid/wiki/Row-Detail#access-parent-component-grid-from-the-child-component-row-detail)
+- Troubleshooting
+  - [Adding a Column dynamically is removing the Row Selection, why is that?](#adding-a-column-dynamically-is-removing-the-row-selection-why-is-that)
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example19) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example19.ts)
@@ -330,4 +332,19 @@ export class DetailViewCustomElement{
     this.parent.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
   }
 }
+```
+
+## Troubleshooting
+### Adding a Column dynamically is removing the Row Selection, why is that?
+The reason is because the Row Selection (checkbox) plugin is a special column and Angular-Slickgrid is adding an extra column dynamically for the Row Selection checkbox and that is **not** reflected in your local copy of `columnDefinitions`. To address this issue, you need to get the Angular-Slickgrid internal copy of all columns (including the extra columns), you can get it via `getAllColumnDefinitions()` from the Grid Service and then you can use to that array and that will work.
+
+```ts
+const newColumn = { /*...*/ };
+
+const allColumns = this.aureliaGrid.gridService.getAllColumnDefinitions();
+allColumns.push(newColumn);
+this.columnDefinitions = allColumns.slice(); // or use spread operator [...cols]
+
+// you could also use SlickGrid setColumns() method
+// this.aureliaGrid.slickGrid.setColumns(cols);
 ```
