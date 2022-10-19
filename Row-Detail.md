@@ -281,7 +281,6 @@ Then in our Child Component, we can do some action on the Grid, the DataView or 
 
 ##### Component
 ```ts
-import { Component } from '@angular/core';
 import { GridRowDetailComponent } from './grid-rowdetail.component';
 
 export class DetailViewCustomElement{
@@ -336,7 +335,7 @@ export class DetailViewCustomElement{
 
 ## Troubleshooting
 ### Adding a Column dynamically is removing the Row Selection, why is that?
-The reason is because the Row Selection (checkbox) plugin is a special column and Angular-Slickgrid is adding an extra column dynamically for the Row Selection checkbox and that is **not** reflected in your local copy of `columnDefinitions`. To address this issue, you need to get the Angular-Slickgrid internal copy of all columns (including the extra columns), you can get it via `getAllColumnDefinitions()` from the Grid Service and then you can use to that array and that will work.
+The reason is because the Row Selection (checkbox) plugin is a special column and Aurelia-Slickgrid is adding an extra column dynamically for the Row Selection checkbox and that is **not** reflected in your local copy of `columnDefinitions`. To address this issue, you need to get the Aurelia-Slickgrid internal copy of all columns (including the extra columns), you can get it via `getAllColumnDefinitions()` from the Grid Service and then you can use to that array and that will work.
 
 ```html
 <aurelia-slickgrid grid-id="grid16"
