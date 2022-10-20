@@ -130,7 +130,7 @@ prepareGrid() {
 ```
 
 ### Aurelia-CLI (RequireJS)
-If you use Aurelia-CLI and RequireJS, you probably needed an entry in `aurelia.json` for jQueryUI, you can now safely remove it
+If you use Aurelia-CLI and RequireJS, you probably needed an entry in `aurelia.json` for jQueryUI, you can now safely remove it. Note that SortableJS should be detected by the Aurelia-CLI, but in case it doesn't then you might need to add it yourself, just pay a little attention to that.
 
 ```diff
 # aurelia.json
