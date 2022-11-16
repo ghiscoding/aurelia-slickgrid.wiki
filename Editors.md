@@ -157,7 +157,7 @@ The steps to use an Aurelia Custom Elements as a Custom Editor are the following
 2. Define your Aurelia Custom Element, for example take a look at this simple [Select Custom Element](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/editor-select.ts)
 3. Use the Custom Editor inside your Column Definitions, for that you can see previous paragraph [here](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Editors#use-it-in-your-column-definition)
 
-### How to prevent Editor from going to the next bottom cell?
+## How to prevent Editor from going to the next bottom cell?
 The default behavior or SlickGrid is to go to the next cell at the bottom of the current cell that you are editing. You can change and remove this behavior by enabling `autoCommitEdit` which will save current editor and remain in the same cell
 
 ```ts
