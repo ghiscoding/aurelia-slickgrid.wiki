@@ -163,6 +163,7 @@ The default behavior or SlickGrid is to go to the next cell at the bottom of the
 ```ts
 this.gridOptions = {
   autoCommitEdit: true,
+  editable: true,
 }
 ```
 ## OnClick Action Editor (icon click)
