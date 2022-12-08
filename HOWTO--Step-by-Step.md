@@ -63,7 +63,6 @@ import 'bootstrap/dist/css/bootstrap.css';
 import 'font-awesome/css/font-awesome.css';
 import 'flatpickr/dist/flatpickr.min.css';
 import 'multiple-select-modified/src/multiple-select.css';
-import 'multiple-select-modified/src/multiple-select.js';
 
 // if you use CSS instead of SASS
 import '@slickgrid-universal/common/dist/styles/css/slickgrid-theme-bootstrap.css';
