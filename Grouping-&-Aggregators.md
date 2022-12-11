@@ -1,18 +1,18 @@
 ##### updated for version `3.0.0`
 
 #### index
-- [Demo](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#demo)
-- [Description](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#description)
-- [Setup](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#setup)
-- [Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#aggregators)
-- [GroupTotalsFormatter](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#group-totals-formatter)
-- [Custom GroupTotalsFormatter](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#custom-grouptotalsformatter)
-- [Set a Grouping](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#set-a-grouping)
-- [Clear Grouping / Collapse All / Expand All](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#clear-grouping--collapse-all--expand-all)
-- [Styling - Change Icons](/ghiscoding/aurelia-slickgrid/wiki/Grouping-&-Aggregators#styling-change-icons)
+- [Demo](#demo)
+- [Description](#description)
+- [Setup](#setup)
+- [Aggregators](#aggregators)
+- [GroupTotalsFormatter](#group-totals-formatter)
+- [Custom GroupTotalsFormatter](#custom-grouptotalsformatter)
+- [Set a Grouping](#set-a-grouping)
+- [Clear Grouping / Collapse All / Expand All](https://github.com#clear-grouping--collapse-all--expand-all)
+- [Styling - Change Icons](#styling-change-icons)
 
 ## Demo
-[Demo Page](https://ghiscoding.github.io/Angular-Slickgrid/#/example13) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
+[Demo Page](https://slickgrid-stellar.github.io/Angular-Slickgrid/#/example13) / [Demo Component](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
 
 ### Description
 Fully dynamic and interactive multi-level grouping with filtering and aggregates that is achieved with the help of the `DataView` object in `SlickGrid`. Each grouping level can have its own aggregates (over child rows, child groups, or all descendant rows). An aggregate can be seen as sub-totals, totals, average, ... or any defined group(s).
@@ -27,7 +27,7 @@ The important thing to understand while working with `SlickGrid` is that Groupin
 These 2 steps go hands in hands, a `groupTotalsFormatter` would have nothing to show if it does not have an `Aggregator`.
 
 ### Setup
-One of the very first thing that you need to do is to provide the `SlickGrid DataView` object to your `ViewModel`. The `DataView` is where we will define all of our Grouping. There are multiple ways to provide the `DataView` (for more info, see [Grid & DataView Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)), we will go with the easiest way, which is to use the delegate binding of `on-dataview-created`:
+One of the very first thing that you need to do is to provide the `SlickGrid DataView` object to your `ViewModel`. The `DataView` is where we will define all of our Grouping. There are multiple ways to provide the `DataView` (for more info, see [Grid & DataView Events](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-&-DataView-Events)), we will go with the easiest way, which is to use the delegate binding of `on-dataview-created`:
 
 ##### View
 ```html
@@ -206,4 +206,4 @@ $group-totals-formatter-bgcolor:        white;
 $group-totals-formatter-font-size:      14px;
 ```
 
-For more info on SASS styling and variables, please read the [Wiki - SASS Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling),
+For more info on SASS styling and variables, please read the [Wiki - SASS Styling](/slickgrid-stellar/aurelia-slickgrid/wiki/Styling),

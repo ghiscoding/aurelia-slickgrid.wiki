@@ -1,36 +1,36 @@
 ##### updated doc to `2.x` version
 
 ### index
-- [demo](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#demo)
-- [SASS styling](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#sass-styling)
-- [How to use Select Filter](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-use-select-filter)
-- [Default Search Terms](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#default-search-terms)
-- [How to add Translation](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-add-translation)
-- [How to filter empty values](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#how-to-filter-empty-values)
+- [demo](#demo)
+- [SASS styling](#sass-styling)
+- [How to use Select Filter](#how-to-use-select-filter)
+- [Default Search Terms](#default-search-terms)
+- [How to add Translation](#how-to-add-translation)
+- [How to filter empty values](#how-to-filter-empty-values)
 - Collection Options
-   - [Add Blank Entry](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-add-blank-entry)
-   - [Add Custom Entry at Beginning/End of Collection](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-add-custom-entry-at-the-beginningend-of-the-collection)
-   - [Custom Structure](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#custom-structure-keylabel-pair)
-   - [Custom Structure with Translation](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#custom-structure-with-translation)
-   - [Collection filterBy/sortBy](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-filterbysortby)
-   - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-prefixsuffix)
-   - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-render-html)
-   - [Collection Async Load](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-async-load)
-   - [Collection Watch](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-watch)
+   - [Add Blank Entry](#collection-add-blank-entry)
+   - [Add Custom Entry at Beginning/End of Collection](#collection-add-custom-entry-at-the-beginningend-of-the-collection)
+   - [Custom Structure](#custom-structure-keylabel-pair)
+   - [Custom Structure with Translation](#custom-structure-with-translation)
+   - [Collection filterBy/sortBy](#collection-filterbysortby)
+   - [Collection Label Prefix/Suffix](#collection-label-prefixsuffix)
+   - [Collection Label Render HTML](#collection-label-render-html)
+   - [Collection Async Load](#collection-async-load)
+   - [Collection Watch](#collection-watch)
 - Installation
-  - [CLI](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#cli)
-  - [WebPack](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#webpack)
-- [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#multiple-selectjs-options)
-  - [Filter Options (`MultipleSelectOption` interface)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#filter-options-multipleselectoption-interface)
-  - [Display shorter selected label text](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#display-shorter-selected-label-text)
-- [Query against a different field](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#query-against-another-field-property)
-- [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
+  - [CLI](#cli)
+  - [WebPack](#webpack)
+- [`multiple-select.js` Options](#multiple-selectjs-options)
+  - [Filter Options (`MultipleSelectOption` interface)](#filter-options-multipleselectoption-interface)
+  - [Display shorter selected label text](#display-shorter-selected-label-text)
+- [Query against a different field](#query-against-another-field-property)
+- [Update Filters Dynamically](/slickgrid-stellar/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
 
 ##### Demo with Localization
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
 
 ### Description
@@ -44,7 +44,7 @@ For this filter to work you will need to add [Multiple-Select.js](http://wenzhix
 - `autoDropWidth` option was added to automatically resize the dropdown with the same width as the select filter element.
 
 ##### UI Sample
-Scroll down below to see the [UI Print Screens](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#ui-sample-1)
+Scroll down below to see the [UI Print Screens](#ui-sample-1)
 
 ### Types
 There are 3 types of select filter
@@ -56,7 +56,7 @@ There are 3 types of select filter
   - this one is less recommended, it is a simple and plain select dropdown. There are no styling applied and will be different in every browser. If you want a more consistent visual UI, it's suggested to use the other 2 filters (`multipleSelect` or `singleSelect`)
 
 ### SASS Styling
-You can change the `multipleSelect` and `singleSelect` styling with SASS [variables](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss#L123) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](/ghiscoding/aurelia-slickgrid/wiki/Styling)
+You can change the `multipleSelect` and `singleSelect` styling with SASS [variables](/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss#L123) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](/slickgrid-stellar/aurelia-slickgrid/wiki/Styling)
 
 ### How to use Select Filter
 Simply set the flag `filterable` to True and and enable the filters in the Grid Options. Here is an example with a full column definition:
@@ -94,10 +94,10 @@ If you want to load the grid with certain default filter(s), you can use the fol
 - `searchTerms` (array of values)
 
 #### Note
-Even though the option of `searchTerms` it is much better to use the more powerful `presets` grid options, please refer to the [Grid State & Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-presets) for more info.
+Even though the option of `searchTerms` it is much better to use the more powerful `presets` grid options, please refer to the [Grid State & Presets](/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-State-&-Preset#grid-presets) for more info.
 
 **NOTE**
-If you also have `presets` in the grid options, then your `searchTerms` will be ignored completely (even if it's a different column) since `presets` have higher priority over `searchTerms`. See [Grid State & Grid Presets](/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset) from more info.
+If you also have `presets` in the grid options, then your `searchTerms` will be ignored completely (even if it's a different column) since `presets` have higher priority over `searchTerms`. See [Grid State & Grid Presets](/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-State-&-Preset) from more info.
 
 #### Sample
 ```ts
@@ -313,14 +313,14 @@ this.columnDefinitions = [
 ```
 
 #### CLI
-- modify your `aurelia.json` file and import the necessary files, please review the [HOWTO - CLI](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#2-for-aurelia-cli-modify-the-aureliajson-file) for more info
+- modify your `aurelia.json` file and import the necessary files, please review the [HOWTO - CLI](/slickgrid-stellar/aurelia-slickgrid/wiki/HOWTO--Step-by-Step#2-for-aurelia-cli-modify-the-aureliajson-file) for more info
 - modify your `index.html` file and include the proper styling for the custom version of `multiple-select`
 ```html
 <link rel="stylesheet" type="text/css" href="../node_modules/aurelia-slickgrid/dist/lib/multiple-select/multiple-select.css">
 ```
 
 #### LabelPrefix / LabelSuffix
-`labelPrefix` and `labelSuffix` were recently added, they are also supported by the `customStructure` and can also be overridden. See [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#collection-label-prefixsuffix)
+`labelPrefix` and `labelSuffix` were recently added, they are also supported by the `customStructure` and can also be overridden. See [Collection Label Prefix/Suffix](#collection-label-prefixsuffix)
 
 ### Custom Structure with Translation
 What if you want to use `customStructure` and translate the labels? Simply pass the flag `enableTranslateLabel: true`
@@ -440,7 +440,7 @@ this.columnDefinitions = [
 ```
 
 #### Change Default DOMPurify Options (sanitize html)
-If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
+If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/slickgrid-stellar/aurelia-slickgrid/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
 
 ### Installation
 #### WebPack
@@ -562,7 +562,7 @@ For example
 ### Collection Watch
 We can enable the collection watch via the column filter `enableCollectionWatch` flag, or if you use a `collectionAsync` then this will be enabled by default. The collection watch will basically watch for any changes applied to the collection (any mutation changes like `push`, `pop`, `unshift`, ...) and will also watch for the `filter.collection` array replace, when any changes happens then it will re-render the Select Filter with the updated collection list. 
 
-_For a live demo, visit [Example 3](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid/example3) and click on "Add Item" button, then open the "Prerequisites" Filter and you will see the collection includes the newly added Task._
+_For a live demo, visit [Example 3](https://slickgrid-stellar.github.io/aurelia-slickgrid-demos/#/slickgrid/example3) and click on "Add Item" button, then open the "Prerequisites" Filter and you will see the collection includes the newly added Task._
 
 ```ts
 this.columnDefinitions = [
@@ -579,7 +579,7 @@ this.columnDefinitions = [
 ```
 
 ### Filter Options (`MultipleSelectOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [multipleSelectOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [multipleSelectOption interface](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
 
 ```ts
 filter: {
@@ -688,12 +688,12 @@ this.columnDefinitions = [
 
 ### UI Sample
 ##### Filters.multipleSelect
-![Multiple-Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/multipleSelectFilter.png)
+![Multiple-Select](/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/multipleSelectFilter.png)
 
 ##### Filters.singleSelect
-![Single-Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/singleFilter.png)
+![Single-Select](/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/singleFilter.png)
 
 ##### Filters.select (regular dropdown select)
 This one is less recommended, it is a plain and simple select dropdown. Depending on your browser, the styling is expected to be different. If you want a more consistent styling, then it's suggested to use the other 2 filters (`multipleSelect` or `singleSelect`)
 
-![Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/selectFilter.png)
+![Select](/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/selectFilter.png)

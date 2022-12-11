@@ -1,12 +1,12 @@
 Before you start, make sure that you don't have any console log warnings (most of the deprecated code from `2.x` were already displaying some console warnings to advise you of what's being removed). So it will be easier to fix the console warnings first, then move on to the list of changes below.
 
 ## Biggest Breaking Changes
-1. Export to File & Export to Excel are now decoupled and opt-in (see [Export Services](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#export-services))
+1. Export to File & Export to Excel are now decoupled and opt-in (see [Export Services](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-3.x#export-services))
    - since both exports are opt-in, they are now also both disabled by default 
-2. Backend Service APIs are now decoupled and opt-in (see [Backend Service API](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#backend-service-apis))
+2. Backend Service APIs are now decoupled and opt-in (see [Backend Service API](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-3.x#backend-service-apis))
 3. Remove event name prefixes `asg`, `sg` (in other words `asg-on-aurelia-grid-created` becomes `on-aurelia-grid-created`)
-   - You can however put them back, in your grid options, to avoid having to do too many refactoring (see [Grid Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#grid-events))
-4. Styling (css/sass) main files are now under the `@slickgrid-universal/common` monorepo (see [Stylings](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x#stylings))
+   - You can however put them back, in your grid options, to avoid having to do too many refactoring (see [Grid Events](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-3.x#grid-events))
+4. Styling (css/sass) main files are now under the `@slickgrid-universal/common` monorepo (see [Stylings](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-3.x#stylings))
 
 ### @deprecated Code (removed)
 _note: most of the deprecated code already sends you console warnings, so check your console first._
@@ -78,7 +78,7 @@ Note that the `BackendServiceApi` is no longer exposed in the `AureliaGridInstan
 
 ### Aurelia CLI with RequireJS
 If you use RequireJS it might not autodetect properly the new Slickgrid-Universal packages (this might be fixed in the future) and so you will need to modify your `aurelia-json` file to properly run. 
-- Take a look at the config of Aurelia-Slickgrid-Demos with RequireJS [aurelia.json](https://github.com/ghiscoding/aurelia-slickgrid-demos/blob/master/cli-requirejs-demo/aurelia_project/aurelia.json#L99) config file.
+- Take a look at the config of Aurelia-Slickgrid-Demos with RequireJS [aurelia.json](https://github.com/slickgrid-stellar/aurelia-slickgrid-demos/blob/master/cli-requirejs-demo/aurelia_project/aurelia.json#L99) config file.
 
 ### Grid Events
 Changed grid events prefixes Aurelia-Slickgrid (`asg`) and SlickGrid (`sg`). 

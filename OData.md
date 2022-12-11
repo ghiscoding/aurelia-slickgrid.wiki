@@ -1,22 +1,22 @@
 ##### updated for version `4.x.x`
 
 ##### index
-- [TypeScript signature](/ghiscoding/aurelia-slickgrid/wiki/OData#typescript-signature)
-- [Usage](/ghiscoding/aurelia-slickgrid/wiki/OData#grid-definition--call-of-backendserviceapi)
-- [Passing Extra Arguments](/ghiscoding/aurelia-slickgrid/wiki/OData#passing-extra-arguments-to-the-query)
-- [OData options](/ghiscoding/aurelia-slickgrid/wiki/OData#odata-options)
+- [TypeScript signature](#typescript-signature)
+- [Usage](#grid-definition--call-of-backendserviceapi)
+- [Passing Extra Arguments](#passing-extra-arguments-to-the-query)
+- [OData options](#odata-options)
 
 ### Description
 OData Backend Service (for Pagination purposes) to get data from a backend server with the help of OData.
 
 ### Note
-Use it when you need to support **Pagination** (that is when your dataset is rather large, more than 5k rows) with a OData endpoint. If your dataset is small (less than 5k rows), then go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) with the "dataset.bind" property. SlickGrid can easily handle million of rows using a DataView object, but personally when the dataset is known to be large, I usually use a backend service (OData or GraphQL) and when it's small I go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid).
+Use it when you need to support **Pagination** (that is when your dataset is rather large, more than 5k rows) with a OData endpoint. If your dataset is small (less than 5k rows), then go with a [regular grid](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid) with the "dataset.bind" property. SlickGrid can easily handle million of rows using a DataView object, but personally when the dataset is known to be large, I usually use a backend service (OData or GraphQL) and when it's small I go with a [regular grid](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid).
 
 ## Implementation
 To connect a backend service into `Aurelia-Slickgrid`, you simply need to modify your `gridOptions` and add a declaration of `backendServiceApi` and pass it the `service`. See below for the signature and an example further down below.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example5) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example5.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example5) / [Demo ViewModel](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example5.ts)
 
 ### IMPORTANT NOTE
 All the code below assumes that your Backend Server (probably in C#) will return the data into an `items` property. You could return the array directly **but it is strongly discouraged to do that** because that will conflict with the `metrics` that you will see in the code below. The best approach is to return your data into a property, like `items` or any property name you wish to use, on your backend server side. Your result should have this kind of structure
@@ -55,7 +55,7 @@ As you can see, you mainly need to define which service to use (GridODataService
 
 #### Grid Definition & call of `backendServiceApi`
 ##### Notes
-- Pagination is optional and if not defined, it will use what is set in the [Slickgrid-Universal - Global Options](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/global-grid-options.ts)
+- Pagination is optional and if not defined, it will use what is set in the [Slickgrid-Universal - Global Options](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/global-grid-options.ts)
 - `onInit` is optional and is there to initialize (pre-populate) the grid with data on first page load (typically the same call as `process`)
   - you could load the grid yourself outside of the `gridOptions` which is why it's optional
 - `filterTypingDebounce` is a timer (in milliseconds) that waits for user input pause before querying the backend server
@@ -164,7 +164,7 @@ You might need to pass extra arguments to your OData query, for example passing 
 ```
 
 ## OData options
-All options can be found here: [Slickgrid-Universal - OData Options](/ghiscoding/slickgrid-universal/blob/master/packages/odata/src/interfaces/odataOption.interface.ts)
+All options can be found here: [Slickgrid-Universal - OData Options](/slickgrid-stellar/slickgrid-universal/blob/master/packages/odata/src/interfaces/odataOption.interface.ts)
 
 Some are described in more detail below.
 
@@ -241,4 +241,4 @@ For example if the backend responds with `{ value: [{ id: 1, nav1: { field1: 'x'
 
 ### UI Sample of the OData demo
 
-![Slickgrid Server Side](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/pagination.png)
+![Slickgrid Server Side](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/pagination.png)

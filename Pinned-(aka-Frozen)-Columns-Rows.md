@@ -1,13 +1,13 @@
 ##### updated for version `3.x`
 
 #### Index
-- [Columns/Rows Pinning Basic](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#columnsrows-pinning-basic)
-- [Rows Pinning starting from Bottom](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#rows-pinning-starting-from-bottom)
-- [Change Pinning Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#change-pinning-dynamically)
-- [Animated Gif Demo](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#animated-gif-demo)
+- [Columns/Rows Pinning Basic](#columnsrows-pinning-basic)
+- [Rows Pinning starting from Bottom](#rows-pinning-starting-from-bottom)
+- [Change Pinning Dynamically](#change-pinning-dynamically)
+- [Animated Gif Demo](#animated-gif-demo)
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example20) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/doc/github-demo/src/examples/slickgrid/example20.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example20) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/doc/github-demo/src/examples/slickgrid/example20.ts)
 
 ### Introduction
 One of the requested features, columns or rows pinning (aka frozen). You can pin 1 or more Columns and/or 1 or more Rows. Columns can only be pinned starting from the left side, while Rows can be pinned starting from the Top (default) or Bottom. You can also change the pinning dynamically with `setOptions()`.
@@ -68,7 +68,7 @@ export class GridBasicComponent {
 ```
 
 ## Change Pinning Dynamically
-You can change the number of pinned columns/rows and even the pinning of columns from top to bottom. For a demo of what that could look like, take a look at the [Animated Gif Demo](/ghiscoding/Angular-Slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#animated-gif-demo) below.
+You can change the number of pinned columns/rows and even the pinning of columns from top to bottom. For a demo of what that could look like, take a look at the [Animated Gif Demo](/slickgrid-stellar/Angular-Slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows#animated-gif-demo) below.
 
 ```html
 <div class="row col-sm-12">

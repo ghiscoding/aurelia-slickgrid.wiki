@@ -1,21 +1,21 @@
 ### Services
-- Aurelia-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Aurelia Grid Instance that can be obtained by the `onAureliaGridCreated` Event Emitter (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#onaureliagridcreated-instance))
-   - **this is the biggest change, so please make sure to review the [code sample below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#onaureliagridcreated-instance)**
+- Aurelia-Slickgrid Services are no longer Singleton and are no longer available as Dependency Injection (DI) anymore, they are instead available in the Aurelia Grid Instance that can be obtained by the `onAureliaGridCreated` Event Emitter (see [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#onaureliagridcreated-instance))
+   - **this is the biggest change, so please make sure to review the [code sample below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#onaureliagridcreated-instance)**
 - Event Dispatch `asg-on-grid-state-service-changed` renamed to `asg-on-grid-state-changed`
 - `GridExtraUtil` no longer exist, it was containing only 1 function `getColumnDefinitionAndData()` that got moved into the `GridService` and renamed to `getColumnFromEventArguments`
 
 ### Slick Grid & DataView objects
 The Event Aggregator `onGridCreated` and `onDataviewCreated` still exists but it is now much easier to get the Slick Grid & DataView objects directly from the new Aurelia Grid Instance Event Dispatch (it's an all in 1 emitter that includes Slick objects and Aurelia-Slickgrid Services)
-- see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#onaureliagridcreated-instance)
+- see [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#onaureliagridcreated-instance)
 
 ### Column Definitions
 - Column Definition `onCellClick` and `onCellChange` signature changed to be more in line with SlickGrid subscribed events and also to provide a way to stop event bubbling if user need that
-   - both functions now have 2 arguments e.g.: `onCellChange?: (e: Event, args: OnEventArgs) => void;`, see full example [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#column-definition-events)
+   - both functions now have 2 arguments e.g.: `onCellChange?: (e: Event, args: OnEventArgs) => void;`, see full example [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#column-definition-events)
 
 ### Grid Options
-- For consistencies, all **Grid Menu** and **Header Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#grid-menu-showx-renamed-to-hidex))
-- `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#exportwithformatter-flag))
-- `i18n` is now a Grid Options which is easier to deal with instead of using the generic `params` (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#i18n-now-directly-in-grid-options))
+- For consistencies, all **Grid Menu** and **Header Menu** `showX` flags were renamed to `hideX` to align with some of the SlickGrid `hideX` (see [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#grid-menu-showx-renamed-to-hidex))
+- `exportWithFormatter` is no longer available directly in the Grid Options, it is now under `exportOptions` Grid Options (see [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#exportwithformatter-flag))
+- `i18n` is now a Grid Options which is easier to deal with instead of using the generic `params` (see [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#i18n-now-directly-in-grid-options))
 
 
 ### Editors
@@ -23,18 +23,18 @@ The Event Aggregator `onGridCreated` and `onDataviewCreated` still exists but it
 - the Grid Option `editor` is now a complex object with the same structure as the `filter` Grid Option. This also mean that all the arguments that were previously passed to the generic `params` are now passed in the `editor` with `model` property
    - this also brings TypeScript types and intellisense to `collection`, `collectionFilterBy` and `collectionSortBy`
 - Custom Editor is now also supported
-- see code change [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#editor-new-structure)
+- see code change [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#editor-new-structure)
 
 
 ### Filters
 - Select Filter (`FilterType.select`) with `selectOptions` got renamed to `collection`
 - `searchTerm` was dropped in favor of **only** `searchTerms` to remove duplicate logic code.
 - `FilterType` got removed and you can now use directly `Filters`, also to emphasis the change we renamed the `filter` property `type` to `model`
-- see example [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#filter-new-structure)
+- see example [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#filter-new-structure)
 
 ### Backend Service API
-- For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#backend-service-api---service-with-new)
-- All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-2.x#backend-service-onx-methods-renamed-to-processonx))
+- For `BackendServiceApi`, the `service` property now as to contain a `new` instance of the Backend Service that you want to use (`GraphqlService` or `GridOdataService`). See explanation [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#backend-service-api---service-with-new)
+- All 3 `onX` service methods were renamed to `processOnX` to remove confusion with `onX` Event Emitters with the same names. (see [below](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-2.x#backend-service-onx-methods-renamed-to-processonx))
    - this will probably **not** concern you, unless you built your own custom Backend Service API
 - `BackendService` method `initOptions` got removed and replaced by `init` which has a different argument signature
 
@@ -129,7 +129,7 @@ export class MyGrid {
 ```
 
 ### `exportWithFormatter` flag 
-Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property. Also worth to know that the `exportOptions` contains much more options, you can see the `exportOptions` interface [here](https://github.com/ghiscoding/Aurelia-Slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/exportOption.interface.ts).
+Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property. Also worth to know that the `exportOptions` contains much more options, you can see the `exportOptions` interface [here](https://github.com/slickgrid-stellar/Aurelia-Slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/exportOption.interface.ts).
 
 ```diff
 this.gridOptions = {

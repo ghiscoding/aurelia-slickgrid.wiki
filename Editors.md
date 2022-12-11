@@ -1,28 +1,26 @@
-##### updated for version `3.0.0`
-
 #### index
-* [Inline Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#how-to-use-inline-editors)
-   * [Demo with Float Editor & Dollar Formatter](/ghiscoding/aurelia-slickgrid/wiki/Editors#demo-with-float-editor-and-dollar-currency-formatter)
-   * [Editor `outputType` and `saveOutputType`](/ghiscoding/aurelia-slickgrid/wiki/Editors#editor-output-type--save-output-type)
-   * [Custom Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-inline-editor)
-   * [Custom Editor from an Aurelia Custom Element](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-editor-with-aurelia-custom-element)
-* [Perform an Action after Inline Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#perform-an-action-after-inline-edit)
+* [Inline Editors](#how-to-use-inline-editors)
+   * [Demo with Float Editor & Dollar Formatter](#demo-with-float-editor-and-dollar-currency-formatter)
+   * [Editor `outputType` and `saveOutputType`](#editor-output-type--save-output-type)
+   * [Custom Editor](#custom-inline-editor)
+   * [Custom Editor from an Aurelia Custom Element](#custom-editor-with-aurelia-custom-element)
+* [Perform an Action after Inline Edit](#perform-an-action-after-inline-edit)
 * [How to prevent Editor from going to the next bottom cell](#how-to-prevent-editor-from-going-to-the-next-bottom-cell)
-* [onClick Action Editor (icon click)](/ghiscoding/aurelia-slickgrid/wiki/Editors#onclick-action-editor-icon-click)
-* [AutoComplete Editor](/ghiscoding/aurelia-slickgrid/wiki/Editors#autocomplete-editor)
-* [Select (single/multi) Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors#select-editors)
-  - [Editor Options (multipleSelectOption interface)](/ghiscoding/aurelia-slickgrid/wiki/Editors#editor-options-multipleselectoption-interface)
-  - [Collection Async Load](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-async-load)
-  - [Collection Label Prefix/Suffix](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-label-prefixsuffix)
-  - [Collection Label Render HTML](/ghiscoding/aurelia-slickgrid/wiki/Editors#collection-label-render-html)
-  - [`multiple-select.js` Options](/ghiscoding/aurelia-slickgrid/wiki/Editors#multiple-selectjs-options)
-- [Validators](/ghiscoding/aurelia-slickgrid/wiki/Editors#validators)
-   - [Custom Validator](/ghiscoding/aurelia-slickgrid/wiki/Editors#custom-validator)
-- [Disabling specific cell Edit](/ghiscoding/aurelia-slickgrid/wiki/Editors#disabling-specific-cell-edit)
-- [Editors on Mobile Phone](/ghiscoding/aurelia-slickgrid/wiki/Editors#editors-on-mobile-phone)
+* [onClick Action Editor (icon click)](#onclick-action-editor-icon-click)
+* [AutoComplete Editor](#autocomplete-editor)
+* [Select (single/multi) Editors](#select-editors)
+  - [Editor Options (multipleSelectOption interface)](#editor-options-multipleselectoption-interface)
+  - [Collection Async Load](#collection-async-load)
+  - [Collection Label Prefix/Suffix](#collection-label-prefixsuffix)
+  - [Collection Label Render HTML](#collection-label-render-html)
+  - [`multiple-select.js` Options](#multiple-selectjs-options)
+- [Validators](#validators)
+   - [Custom Validator](#custom-validator)
+- [Disabling specific cell Edit](#disabling-specific-cell-edit)
+- [Editors on Mobile Phone](#editors-on-mobile-phone)
 
 ## Description
-`Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/aurelia-slickgrid/tree/master/src/aurelia-slickgrid/editors).
+`Aurelia-Slickgrid` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/slickgrid-stellar/aurelia-slickgrid/tree/master/src/aurelia-slickgrid/editors).
 
 **Note:** For the Float Editor, you can provide decimal places with `params: { decimalPlaces: 2 }` to your column definition else it will be 0 decimal places by default.
 
@@ -31,10 +29,10 @@ Editors won't work without the flag `enableCellNavigation: true` set in your Gri
 
 ### Demo
 ##### with plain javascript/jQuery
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example3.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example3) / [Demo ViewModel](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example3.ts)
 
 ##### with Aurelia Custom Components
-[Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) / [Demo ViewModel](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example26.ts)
+[Demo](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid) / [Demo ViewModel](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example26.ts)
 
 
 ### How to use Inline Editors
@@ -102,13 +100,13 @@ So to make it more clear, the `saveOutputType` is the format that will be sent t
 
 ## Perform an action After Inline Edit
 #### Recommended way
-What is ideal is to bind to a SlickGrid Event, for that you can take a look at this [Wiki - On Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
+What is ideal is to bind to a SlickGrid Event, for that you can take a look at this [Wiki - On Events](/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
 
 #### Not recommended
 You could also, perform an action after the item changed event with `onCellChange`. However, this is not the recommended way, since it would require to add a `onCellChange` on every every single column definition.
 
 ## Custom Inline Editor
-To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts) and then use it in your grid with `editor: { model: myCustomEditor }` and that should be it.
+To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/editor.interface.ts) and then use it in your grid with `editor: { model: myCustomEditor }` and that should be it.
 
 **To use dependency injection with an `Editor` make sure your aurelia dependencies are before the `args` constructor parameter. `args` must be the last parameter in your constructor because we wrap all `Editors` in Aurelia's `Factory` resolver so DI can work with slickgrid `Editors`**
 
@@ -133,7 +131,7 @@ export class IntegerEditor implements Editor {
 ```
 
 ##### Use it in your Column Definition
-For Custom Editor class example, take a look at [custom-inputEditor.ts](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-inputEditor.ts)
+For Custom Editor class example, take a look at [custom-inputEditor.ts](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-inputEditor.ts)
 
 ```ts
 this.columnDefinitions = [
@@ -148,14 +146,14 @@ this.columnDefinitions = [
 ```
 
 ## Custom Editor with Aurelia Custom Element
-I added a new [Example 26](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example26) which have both Custom Editors & Filters which uses Aurelia Custom Elements. The 2nd column "Assignee" is the column that uses both (it's a simple select dropdown created as an Aurelia Custom Elements [here](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/editor-select.ts)) and you need to create a Custom Editor like [here](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-aureliaViewModelEditor.ts) and use that Custom Editor in your column definition like [here](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example26.ts#L125).
+I added a new [Example 26](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example26) which have both Custom Editors & Filters which uses Aurelia Custom Elements. The 2nd column "Assignee" is the column that uses both (it's a simple select dropdown created as an Aurelia Custom Elements [here](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/editor-select.ts)) and you need to create a Custom Editor like [here](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-aureliaViewModelEditor.ts) and use that Custom Editor in your column definition like [here](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example26.ts#L125).
 
 Personally I don't find this very straightforward and I don't recommend using Aurelia Custom Elements for Editors/Filters as it adds a lot of boilerplate (compare to 1 step with a jQuery Custom Editor) but if you really wish to go that route, it's now possible following the steps shown below. 
 
 The steps to use an Aurelia Custom Elements as a Custom Editor are the following:
-1. Create a Custom Editor that will handle the creation or compilation of the Aurelia Custom Element into a SlickGrid Editors. For that you can take a look at this [Custom Editor](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-aureliaViewModelEditor.ts)
-2. Define your Aurelia Custom Element, for example take a look at this simple [Select Custom Element](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/editor-select.ts)
-3. Use the Custom Editor inside your Column Definitions, for that you can see previous paragraph [here](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Editors#use-it-in-your-column-definition)
+1. Create a Custom Editor that will handle the creation or compilation of the Aurelia Custom Element into a SlickGrid Editors. For that you can take a look at this [Custom Editor](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-aureliaViewModelEditor.ts)
+2. Define your Aurelia Custom Element, for example take a look at this simple [Select Custom Element](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/editor-select.ts)
+3. Use the Custom Editor inside your Column Definitions, for that you can see previous paragraph [here](https://github.com#use-it-in-your-column-definition)
 
 ## How to prevent Editor from going to the next bottom cell?
 The default behavior or SlickGrid is to go to the next cell at the bottom of the current cell that you are editing. You can change and remove this behavior by enabling `autoCommitEdit` which will save current editor and remain in the same cell
@@ -167,7 +165,7 @@ this.gridOptions = {
 }
 ```
 ## OnClick Action Editor (icon click)
-Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Formatters)).
+Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Formatters)).
 - The `Formatters.editIcon` will give you a pen icon, while a `Formatters.deleteIcon` is an "x" icon
 ```javascript
 this.columnDefinitions = [
@@ -196,10 +194,10 @@ export interface OnEventArgs {
 ```
 
 ## AutoComplete Editor
-The AutoComplete Editor has the same configuration (except for the `model: Editors.autoComplete`) as the AutoComplete Filter, so you can refer to the [AutoComplete Filter Wiki](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter) for more info on how to use it.
+The AutoComplete Editor has the same configuration (except for the `model: Editors.autoComplete`) as the AutoComplete Filter, so you can refer to the [AutoComplete Filter Wiki](/slickgrid-stellar/aurelia-slickgrid/wiki/AutoComplete-Filter) for more info on how to use it.
 
 ## Select Editors
-The library ships with two select editors: [singleSelectEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/singleSelectEditor.ts) and the [multipleSelectEditor](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/multipleSelectEditor.ts). Both support the [multiple-select](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/assets/lib/multiple-select/multiple-select.js) library, but fallback to the bootstrap form-control style if you decide to exclude this library from your build. These editors will work with a list of foreign key values (custom structure not supported) and can be displayed properly with the [collectionFormatter](/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/collectionEditorFormatter.ts). [example 3](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example3) has all the details for you to get started with these editors.
+The library ships with two select editors: [singleSelectEditor](/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/singleSelectEditor.ts) and the [multipleSelectEditor](/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/editors/multipleSelectEditor.ts). Both support the [multiple-select](/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/assets/lib/multiple-select/multiple-select.js) library, but fallback to the bootstrap form-control style if you decide to exclude this library from your build. These editors will work with a list of foreign key values (custom structure not supported) and can be displayed properly with the [collectionFormatter](/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/formatters/collectionEditorFormatter.ts). [example 3](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example3) has all the details for you to get started with these editors.
 
 Here's an example with a `collection`, `collectionFilterBy` and `collectionSortBy`
 
@@ -225,7 +223,7 @@ this.columnDefinitions = [
 ```
 
 ### Editor Options (`MultipleSelectOption` interface)
-All the available options that can be provided as `editorOptions` to your column definitions can be found under this [multipleSelectOption interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `editorOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
+All the available options that can be provided as `editorOptions` to your column definitions can be found under this [multipleSelectOption interface](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/multipleSelectOption.interface.ts) and you should cast your `editorOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
 
 ```ts
 editor: {
@@ -381,7 +379,7 @@ this.columnDefinitions = [
 ```
 
 ### Change Default DOMPurify Options (sanitize html)
-If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
+If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/slickgrid-stellar/aurelia-slickgrid/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
 
 ## Validators
 Each Editor needs to implement the `validate()` method which will be executed and validated before calling the `save()` method. Most Editor will simply validate that the value passed is correctly formed. The Float Editor is one of the more complex one and will first check if the number is a valid float then also check if `minValue` or `maxValue` was passed and if so validate against them. If any errors is found it will return an object of type `EditorValidatorOutput` (see the signature on top).
@@ -451,7 +449,7 @@ this.columnDefinition = [
 ## Disabling specific cell edit
 This can be answered by searching on Stack Overflow Stack Overflow and this is the best [answer](https://stackoverflow.com/questions/10491676/disabling-specific-cell-edit-in-slick-grid) found.
 
-More info can be found in this [Wiki - Grid & DataView Events](/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events#1-example-with-delegate-event-dispatch-asgonx).
+More info can be found in this [Wiki - Grid & DataView Events](/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-&-DataView-Events#1-example-with-delegate-event-dispatch-asgonx).
 
 With that in mind and the code from the SO answer, we end up with the following code.
 

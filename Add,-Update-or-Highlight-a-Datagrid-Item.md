@@ -1,12 +1,12 @@
 ##### updated for version `3.0.0`
 
 #### index
-- [Add Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#add-an-item-row)
-- [Delete Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#delete-an-item-row)
-- [Update Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#update-an-item-row)
-- [Upsert Item](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#upsert-an-item-row)
-- [Default Option Flags](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#crud-default-option-flags)
-- [Highlight a Row](/ghiscoding/aurelia-slickgrid/wiki/Add,-Update-or-Highlight-a-Datagrid-Item#highlight-a-row-item)
+- [Add Item](#add-an-item-row)
+- [Delete Item](#delete-an-item-row)
+- [Update Item](#update-an-item-row)
+- [Upsert Item](#upsert-an-item-row)
+- [Default Option Flags](#crud-default-option-flags)
+- [Highlight a Row](#highlight-a-row-item)
 
 ### Description
 When working with the grid, you might want to Add / Update or Hightlight an item row from the Datagrid.
@@ -14,7 +14,7 @@ When working with the grid, you might want to Add / Update or Hightlight an item
 **Note:** This is strictly a client side event, you still have to implement any backend change yourself.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example11) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example11.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example11) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example11.ts)
 
 ## Add an Item (row)
 Please note that you need to provide the `id` by yourself and remember that it has to be **unique**, else the `Slickgrid DataView` will throw you an error in the console.
@@ -204,8 +204,8 @@ const GridServiceUpdateOptionDefaults: GridServiceUpdateOption = {
 ```
 
 ## Highlight a row item
-Highlighting a row is customizable with SASS, you can change the highlighted color and/or animation by changing the [SASS variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss) `$row-highlight-background-color` and/or `$row-highlight-fade-animation`
-Take a look at all the available [SASS variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss).
+Highlighting a row is customizable with SASS, you can change the highlighted color and/or animation by changing the [SASS variables](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss) `$row-highlight-background-color` and/or `$row-highlight-fade-animation`
+Take a look at all the available [SASS variables](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/styles/_variables.scss).
 
 ##### ViewModel
 ```javascript

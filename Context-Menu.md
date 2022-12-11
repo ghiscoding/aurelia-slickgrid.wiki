@@ -1,22 +1,22 @@
 #### index
-- [Default Usage](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-usage)
-- [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#action-callback-methods)
-- [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#override-callback-methods)
-- [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-add-translations)
-- [Default Internal Commands](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#default-internal-commands)
-- [Show only over Certain Columns](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#show-menu-only-over-certain-columns)
-- [How to Disable Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#how-to-disable-the-context-menu)
-- [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu#ui-sample)
+- [Default Usage](#default-usage)
+- [Action Callback Methods](#action-callback-methods)
+- [Override Callback Methods](#override-callback-methods)
+- [How to add Translations](#how-to-add-translations)
+- [Default Internal Commands](#default-internal-commands)
+- [Show only over Certain Columns](https://github.com#show-menu-only-over-certain-columns)
+- [How to Disable Context Menu](#how-to-disable-the-context-menu)
+- [UI Sample](#ui-sample)
 
 ### Demo
 
 #### Context Menu with Grouping
-[Context Menu Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example24.ts)
+[Context Menu Demo](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example24) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example24.ts)
 
-[Grouping Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
+[Grouping Demo](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example13) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
 
 ### Description
-A Context Menu is triggered by a mouse right+click and can show a list of Commands (to execute an action) and/or Options (to change the value of a field). The lib comes with a default list of custom commands (copy cell, export & grouping commands). Also note that the Commands list is following the same structure used in the [Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu), [Header Menu](/ghiscoding/aurelia-slickgrid/wiki/Header-Menu-&-Header-Buttons) & [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu). Very similar to the [Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu), they were both created as SlickGrid plugins during the same period, their main difference is that they get triggered differently (mouse right+click vs cell click) and they serve different purposes. The Cell Menu is more oriented on a row action (e.g. delete current row) while the Context Menu is all about actions for the entire grid (e.g. export to Excel).
+A Context Menu is triggered by a mouse right+click and can show a list of Commands (to execute an action) and/or Options (to change the value of a field). The lib comes with a default list of custom commands (copy cell, export & grouping commands). Also note that the Commands list is following the same structure used in the [Cell Menu](/slickgrid-stellar/aurelia-slickgrid/wiki/Cell-Menu), [Header Menu](/slickgrid-stellar/aurelia-slickgrid/wiki/Header-Menu-&-Header-Buttons) & [Grid Menu](/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-Menu). Very similar to the [Cell Menu](/slickgrid-stellar/aurelia-slickgrid/wiki/Cell-Menu), they were both created as SlickGrid plugins during the same period, their main difference is that they get triggered differently (mouse right+click vs cell click) and they serve different purposes. The Cell Menu is more oriented on a row action (e.g. delete current row) while the Context Menu is all about actions for the entire grid (e.g. export to Excel).
 
 This extensions is wrapped around the new SlickGrid Plugin **Slick.Plugins.ContextMenu**
 
@@ -73,7 +73,7 @@ this.gridOptions = {
 ```
 
 ### Action Callback Methods
-There are 2 ways to execute an action after a Command is clicked (or an Option is selected), you could do it via the `action` callback or via the `onCommand` callback. You might be wondering why 2 and what's the difference? Well the `action` would have to be defined on every single Command/Option while the `onCommand` (or `onOptionSelected`) is more of a global subscriber which gets triggered every time any of the Command/Option is clicked/selected, so for that, you would typically need to use `if/else` or a `switch/case`... hmm ok but I still don't understand when would I use the `onCommand`? Let say you combine the Context Menu with the (Action) [Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu) and some of the commands are the same, well, in that case, it might be better to use the `onCommand` and centralize your commands in that callback, while in most other cases if you wish to do only 1 thing with a command, then using the `action` might be better. Also, note that they could also both be used at the same time if you wish. 
+There are 2 ways to execute an action after a Command is clicked (or an Option is selected), you could do it via the `action` callback or via the `onCommand` callback. You might be wondering why 2 and what's the difference? Well the `action` would have to be defined on every single Command/Option while the `onCommand` (or `onOptionSelected`) is more of a global subscriber which gets triggered every time any of the Command/Option is clicked/selected, so for that, you would typically need to use `if/else` or a `switch/case`... hmm ok but I still don't understand when would I use the `onCommand`? Let say you combine the Context Menu with the (Action) [Cell Menu](/slickgrid-stellar/aurelia-slickgrid/wiki/Cell-Menu) and some of the commands are the same, well, in that case, it might be better to use the `onCommand` and centralize your commands in that callback, while in most other cases if you wish to do only 1 thing with a command, then using the `action` might be better. Also, note that they could also both be used at the same time if you wish. 
 
 So if you decide to use the `action` callback, then your code would look like this
 ##### with `action` callback

@@ -1,20 +1,20 @@
 ##### updated to version `3.x`
 
 #### Index
-- [Usage](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#ui-usage)
-- [Filtering with Localization](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#filtering-with-localization-i18n)
-- [Filter Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#how-to-filter-complex-objects)
-- [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
-- [Query Different Field (Filter/Sort)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#query-different-field)
-- [Dynamic Query Field](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#dynamic-query-field)
-- [Debounce/Throttle Text Search (wait for user to stop typing before filtering)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#debouncethrottle-text-search-wait-for-user-to-stop-typing-before-filtering)
-- [Ignore Locale Accent in Text Filter/Sorting](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#ignore-locale-accent-in-text-filtersorting)
+- [Usage](#ui-usage)
+- [Filtering with Localization](#filtering-with-localization-i18n)
+- [Filter Complex Object](#how-to-filter-complex-objects)
+- [Update Filters Dynamically](#update-filters-dynamically)
+- [Query Different Field (Filter/Sort)](#query-different-field)
+- [Dynamic Query Field](#dynamic-query-field)
+- [Debounce/Throttle Text Search (wait for user to stop typing before filtering)](#debouncethrottle-text-search-wait-for-user-to-stop-typing-before-filtering)
+- [Ignore Locale Accent in Text Filter/Sorting](#ignore-locale-accent-in-text-filtersorting)
 
 ### Description
 Input filter is the default filter when enabling filters.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
 
 ### UI Usage
 All column types support the following operators: (`>`, `>=`, `<`, `<=`, `<>`, `!=`, `=`, `==`, `*`), range filters can also have 1 of these options (`rangeInclusive` or `rangeExclusive`, the inclusive is default)

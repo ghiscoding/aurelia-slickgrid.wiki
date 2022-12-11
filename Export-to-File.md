@@ -1,14 +1,14 @@
 ##### updated for version `3.x`
 
 #### index
-- [Installation](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#installation)
-- [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-options)
-- [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-menu-hamburger-menu)
-- [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#column-definition-and-options)
-- [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#export-from-a-button-click-event)
-- [Event Aggregators](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#event-aggregators)
-- [Show Loading Process Spinner](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#show-loading-process-spinner)
-- [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#ui-sample)
+- [Installation](#installation)
+- [Grid Options](#grid-options)
+- [Grid Menu](#grid-menu-hamburger-menu)
+- [Column Definition & Options](#column-definition-and-options)
+- [Export from Button Click](#export-from-a-button-click-event)
+- [Event Aggregators](#event-aggregators)
+- [Show Loading Process Spinner](#show-loading-process-spinner)
+- [UI Sample](#ui-sample)
 
 ### Description
 You can Export to File in 2 formats (csv/txt), the following formats are currently supported
@@ -18,7 +18,7 @@ You can Export to File in 2 formats (csv/txt), the following formats are current
 **NOTE:** this is an opt-in Service, you must download the necessary Service from `@slickgrid-universal/text-export` and instantiate it in your grid options via `registerExternalResources`, see multiple examples below.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
 ### Installation
 With latest version of Aurelia-Slickgrid, Excel Export is now an optional package and so you need to install it if you plan on using it
@@ -30,7 +30,7 @@ npm install @slickgrid-universal/excel-export
 # or with yarn
 yarn add @slickgrid-universal/excel-export
 ```
-Then register it in your grid option, see [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#grid-options) below.
+Then register it in your grid option, see [Grid Options](#grid-options) below.
 
 ### Grid Options
 You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export. The Grid Menu also has the "Export to CSV" enabled by default.
@@ -74,7 +74,7 @@ Inside the column definition there are couple of flags you can set and also some
 
 #### Behaviors
 - If you have a `headerKey` defined (for Translate (i18n)), it will use the translated value as the Header Title
-- The file will automatically have the UTF-8 BOM encoding so that it works with Latin and even Unicode characters (see [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File#ui-sample).
+- The file will automatically have the UTF-8 BOM encoding so that it works with Latin and even Unicode characters (see [UI Sample](#ui-sample).
 > The UTF-8 BOM is a sequence of bytes (EF BB BF) that allows the reader to identify a file as being encoded in UTF-8.
 
 ```ts
@@ -155,7 +155,7 @@ export class MySample {
 ```
 
 ### Show Loading Process Spinner
-If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToFile` to start your spinner and then `onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToFile` to start your spinner and then `onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
 
 ##### View
 ```html
@@ -175,4 +175,4 @@ If you have lots of data, you might want to show a spinner telling the user that
 
 ### UI Sample
 The Export to Text File handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo
-![export-to-file](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)
+![export-to-file](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)

@@ -1,25 +1,25 @@
 ##### updated for version `3.x`
 
 #### index
-- [Installation](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#installation)
-- [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-options)
-- [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-menu-hamburger-menu)
-- [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#column-definition-and-options)
-- [Custom Column Width](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#custom-column-width)
-- [Styling the Header Titles](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#styling-the-header-titles)
-- [Provide Custom Header Title](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#provide-a-custom-header-title)
-- [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#export-from-a-button-click-event)
-- [Show Loading Process Spinner](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#show-loading-process-spinner)
-- [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#ui-sample)
-- [Installation with SystemJS](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel-with-SystemJS)
+- [Installation](#installation)
+- [Grid Options](#grid-options)
+- [Grid Menu](#grid-menu-hamburger-menu)
+- [Column Definition & Options](#column-definition-and-options)
+- [Custom Column Width](#custom-column-width)
+- [Styling the Header Titles](#styling-the-header-titles)
+- [Provide Custom Header Title](#provide-a-custom-header-title)
+- [Export from Button Click](#export-from-a-button-click-event)
+- [Show Loading Process Spinner](#show-loading-process-spinner)
+- [UI Sample](#ui-sample)
+- [Installation with SystemJS](/slickgrid-stellar/aurelia-slickgrid/wiki/Export-to-Excel-with-SystemJS)
 
 ### Description
-You can Export to Excel, it will create an Excel file with the `.xlsx` default extension (you can also change it to be `.xls`). If you wish to export to CSV or other delimiter like Tab Delimited, you can refer to the other [Wiki - Export to File](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File).
+You can Export to Excel, it will create an Excel file with the `.xlsx` default extension (you can also change it to be `.xls`). If you wish to export to CSV or other delimiter like Tab Delimited, you can refer to the other [Wiki - Export to File](/slickgrid-stellar/aurelia-slickgrid/wiki/Export-to-File).
 
 **NOTE:** this is an opt-in Service, you must download the necessary Service from `@slickgrid-universal/excel-export` and instantiate it in your grid options via `registerExternalResources`, see multiple examples below.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
 ### Installation
 With latest version of Aurelia-Slickgrid, Excel Export is now an optional package and so you need to install it if you plan on using it
@@ -31,7 +31,7 @@ npm install @slickgrid-universal/excel-export
 # or with yarn
 yarn add @slickgrid-universal/excel-export
 ```
-Then register it in your grid option, see [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-options) below.
+Then register it in your grid option, see [Grid Options](#grid-options) below.
 
 ### Grid Options
 You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export each cell. The Grid Menu also has the "Export to Excel" enabled by default. 
@@ -70,7 +70,7 @@ The Grid Menu will have the "Export to Excel" if you enable it in your grid opti
    - this flag can be used in the Grid Options (all columns) or in a Column Definition (per column).
 
 #### Grid Options
-Inside the column definition there are couple of flags you can set in `excelExportOptions` in your Grid Options. You can also see the [excelExportOption.interface](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/excelExportOption.interface.ts) in case the following list is not up to date.
+Inside the column definition there are couple of flags you can set in `excelExportOptions` in your Grid Options. You can also see the [excelExportOption.interface](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/excelExportOption.interface.ts) in case the following list is not up to date.
 - `addGroupIndentation` flag, enabled by default will add indentation and collapsed/expanded symbols when using grouping feature
    - `groupCollapsedSymbol` will let you choose a different group collapsed symbol, it must be a unicode string (for example "\u25B9" or "\u25B7")
    - `groupExpandedSymbol` will let you choose a different group collapsed symbol, it must be a unicode string (for example "\u25BF" or "\u25BD")
@@ -153,7 +153,7 @@ this.gridOptions = {
 ```
 
 ### Styling the Header Titles
-By default the header titles (first row) will be styled as Bold text, however you can choose to style them differently with custom styles as shown below. To find out what styling you can use, you can take a look [Web Archive - Excel Builder](http://web.archive.org/web/20160907052007/http://excelbuilderjs.com/cookbook/fontsAndColors.html) website. The code shown below is used in [Example 24](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) if you wish to see the result.
+By default the header titles (first row) will be styled as Bold text, however you can choose to style them differently with custom styles as shown below. To find out what styling you can use, you can take a look [Web Archive - Excel Builder](http://web.archive.org/web/20160907052007/http://excelbuilderjs.com/cookbook/fontsAndColors.html) website. The code shown below is used in [Example 24](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example24) if you wish to see the result.
 
 ```ts
 this.gridOptions = {
@@ -245,7 +245,7 @@ export class MySample {
 ```
 
 ### Show Loading Process Spinner
-If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToExcel` to start your spinner and then `onAfterExportToExcel` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToExcel` to start your spinner and then `onAfterExportToExcel` to stop the spinner once the process is done. You can see a this [Grouping Example](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
 
 ##### View
 ```html
