@@ -44,7 +44,7 @@ this.gridOptions = {
 ```
 
 #### AutoResize Options
-There are multiple options you can pass to the `autoResize` in the Grid Options, you can see them all in the [autoResizeOption.interface](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/autoResizeOption.interface.ts)
+There are multiple options you can pass to the `autoResize` in the Grid Options, you can see them all in the [autoResizeOption.interface](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/autoResizeOption.interface.ts)
 
 ### Global `autoResize` options
 If you always use the same configuration over and over (for example your container is always the same name), then I suggest you to look at the [Global Options](/slickgrid-stellar/aurelia-slickgrid/wiki/Global-Options). This is the recommended way of using the auto-resize. 
@@ -138,7 +138,7 @@ this.gridOptions = {
 
 ### Calculate Size by Container or Window Element
 The default way of calculating the available size is by the window element but in some rare case you might need to calculate by the container element.
-So if you do want to calculate the size by the container, then you can write it as shown below (for more info, see Angular-Slickgrid issue [#175](https://github.com/slickgrid-stellar/Angular-Slickgrid/issues/175))
+So if you do want to calculate the size by the container, then you can write it as shown below (for more info, see Aurelia-Slickgrid issue [#175](https://github.com/slickgrid-stellar/aurelia-slickgrid/issues/175))
 
 ```ts
 this.gridOptions = {

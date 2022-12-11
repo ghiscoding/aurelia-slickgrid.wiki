@@ -16,7 +16,7 @@ You can also create your own Custom Filter with any html/css you want and/or jQu
   - all this to say that you might be in a situation were your filter shows in the back of the grid. The best approach to overcome this is to use a modal if you can or if the library support `append to body container`. For example, you can see that `multiple-select.js` support a `container` and is needed for the filter to work as can be seen in the [multipleSelectFilter.ts](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/filters/multipleSelectFilter.ts#L26)
 
 ### How to use Custom Filter?
-1. You first need to create a `class` using the [Filter interface](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/aurelia-slickgrid/src/aurelia-slickgrid/models/filter.interface.ts). Make sure to create all necessary public properties and functions.
+1. You first need to create a `class` using the [Filter interface](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/filter.interface.ts). Make sure to create all necessary public properties and functions.
  - You can see a demo with a [custom-inputFilter.ts](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/custom-inputFilter.ts) that is used in the [demo - example 4](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example4)
 2. There are two methods to use your custom filters on the grid.
    1.  Simply set the `columnDefinition.filter.model` to your new custom Filter class and instantiate it with `new` (you can also use dependency injection in the constructor if you wish). Here is an example with a custom input filter:

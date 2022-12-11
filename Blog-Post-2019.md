@@ -8,7 +8,7 @@ It's basically a data grid and it's a wrapper on top of the popular [SlickGrid](
 SlickGrid itself is described as **A lightning fast JavaScript grid/spreadsheet**, it uses Virtual Rendering that makes it an extremely fast data grid, it can easily work with even a million row without sweating. A Virtual Rendering will basically render only what is visible on the screen, when a user starts scrolling up or down, it will render the necessary rows at that time, this allows for a much smaller DOM tree and an extremely fast rendering. 
 
 ## Little bit of History
-At my work, nearly every project/application, requires a data grid for the business. We used SlickGrid a few years ago with plain jQuery (good old days), then we used [UI-Grid](http://ui-grid.info/) and finally upgraded to Angular 2+ (sadly not Aurelia) but we quickly realized that there was not much free open source data grid available, that was also true for Aurelia. You might think that there are some libraries like [Ag-Grid](https://www.ag-grid.com/) and [KendoUI](https://www.telerik.com/kendo-ui) that can do the job but in reality, their best features require licensing and can become quite expensive and our budget was (you can guess) near zero.
+At my work, nearly every project/application, requires a data grid for the business. We used SlickGrid a few years ago with plain jQuery (good old days), then we used [UI-Grid](http://ui-grid.info/) and finally upgraded to Aurelia 2+ (sadly not Aurelia) but we quickly realized that there was not much free open source data grid available, that was also true for Aurelia. You might think that there are some libraries like [Ag-Grid](https://www.ag-grid.com/) and [KendoUI](https://www.telerik.com/kendo-ui) that can do the job but in reality, their best features require licensing and can become quite expensive and our budget was (you can guess) near zero.
 
 So we decided at the time, that I spend a few days just to find out if it was possible to use SlickGrid (a jQuery library) as a wrapper for our project. After a couple weeks of playing around, I had something working for both frameworks. Fast-forward to today and both libraries are well alive with lots of users across the globe and they are both aligned in terms of functionalities. A lot of the features were added by some of our projects requirement, and some of them were demanded by the community. The goal of this library was always to make it as easy as possible while being a versatile library.
 
@@ -135,7 +135,7 @@ I created a ton of [Wikis](https://github.com/slickgrid-stellar/aurelia-slickgri
 ## Sponsoring
 Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had a couple of contributions, thank you ❤️), and I probably spent thousands of hours in this great library, so hopefully, you'll find it useful. A side note, if you use this great library on commercial projects, I would be happy if you consider buying me coffee(s) via the [Ko-Fi](https://ko-fi.com/N4N679OT) sponsor link, thank you.
 
-If we now compare both libraries that I support, Angular-Slickgrid has (166) :star: while Aurelia-Slickgrid (60) :star:. I would be happy to get more interest and usage on the Aurelia side :wink:  
+If we now compare both libraries that I support, Aurelia-Slickgrid has (166) :star: while Aurelia-Slickgrid (60) :star:. I would be happy to get more interest and usage on the Aurelia side :wink:  
 
 ## Final Word
 I'd also be curious to know if any of you are using Aurelia-Slickgrid on big projects? 

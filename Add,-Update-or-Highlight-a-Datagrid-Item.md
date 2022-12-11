@@ -59,14 +59,14 @@ export class GridBasicComponent {
 When adding an item, you can add it on top (default) of the grid or at the bottom of the grid. In order to change that, you can use the `position` property. 
 ```ts
 // add the item to the end of grid
-this.angularGrid.gridService.addItem(newItem, { position: 'bottom' });
+this.aureliaGrid.gridService.addItem(newItem, { position: 'bottom' });
 ```
 
 #### Change default flags
 When adding an item, you have access to change any of the default flags through the second argument of `addItem` method. 
 ```ts
 // add the item to the end of grid
-this.angularGrid.gridService.addItem(newItem, {
+this.aureliaGrid.gridService.addItem(newItem, {
   // the defaults are shown below
   highlightRow: true, // do we want to highlight the row after the insert
   position: 'top',    // which position of the grid to add the item
@@ -117,7 +117,7 @@ export class GridBasicComponent {
 When adding an item, you have access to change any of the default flags through the second argument of `addItem` method. 
 ```ts
 // add the item to the end of grid
-this.angularGrid.gridService.deleteItemById(123, {
+this.aureliaGrid.gridService.deleteItemById(123, {
   // the defaults are shown below
   triggerEvent: true  // do we want to trigger an event after the insert
 });
@@ -149,7 +149,7 @@ export class GridBasicComponent {
 When adding an item, you have access to change any of the default flags through the second argument of `addItem` method. 
 ```ts
 // add the item to the end of grid
-this.angularGrid.gridService.updateItem(newItem, {
+this.aureliaGrid.gridService.updateItem(newItem, {
   // the defaults are shown below
   highlightRow: true,       // do we want to highlight the row after the update
   selectRow: false,         // do we want to select the row after the update

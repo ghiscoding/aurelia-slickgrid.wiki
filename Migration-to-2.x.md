@@ -77,7 +77,7 @@ export interface AureliaGridInstance {
         columnDefinitions.bind="columnDefinitions"
         gridOptions.bind="gridOptions"
         dataset.bind="dataset"
-+        asg-on-angular-grid-greated="aureliaGridReady($event)">
++        asg-on-aurelia-grid-greated="aureliaGridReady($event)">
 </aurelia-slickgrid>
 ```
 
@@ -129,7 +129,7 @@ export class MyGrid {
 ```
 
 ### `exportWithFormatter` flag 
-Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property. Also worth to know that the `exportOptions` contains much more options, you can see the `exportOptions` interface [here](https://github.com/slickgrid-stellar/Aurelia-Slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/exportOption.interface.ts).
+Previously available directly in the grid options but is now accessible **only** from the `exportOptions` property. Also worth to know that the `exportOptions` contains much more options, you can see the `exportOptions` interface [here](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/excelExportOption.interface.ts).
 
 ```diff
 this.gridOptions = {
@@ -153,7 +153,7 @@ this.gridOptions = {
 
 ### `editor` new structure
 ```diff
-import { Column, Editors, GridOption } from 'angular-slickgrid';
+import { Column, Editors, GridOption } from 'aurelia-slickgrid';
 
 this.columnDefinitions = [
   {
@@ -211,8 +211,8 @@ this.columnDefinitions = [
 - Custom Filter is now much simpler, just pass a new instance of your class
 
 ```diff
-- import { Column, FilterType } from 'angular-slickgrid';
-+ import { Column, Filters } from 'angular-slickgrid';
+- import { Column, FilterType } from 'aurelia-slickgrid';
++ import { Column, Filters } from 'aurelia-slickgrid';
 
 // column definitions
 this.columnDefinitions = [

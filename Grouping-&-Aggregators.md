@@ -12,7 +12,7 @@
 - [Styling - Change Icons](#styling-change-icons)
 
 ## Demo
-[Demo Page](https://slickgrid-stellar.github.io/Angular-Slickgrid/#/example13) / [Demo Component](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/example13) / [Demo Component](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
 
 ### Description
 Fully dynamic and interactive multi-level grouping with filtering and aggregates that is achieved with the help of the `DataView` object in `SlickGrid`. Each grouping level can have its own aggregates (over child rows, child groups, or all descendant rows). An aggregate can be seen as sub-totals, totals, average, ... or any defined group(s).
