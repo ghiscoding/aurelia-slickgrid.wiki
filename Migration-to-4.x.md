@@ -1,10 +1,10 @@
-**NOTE:** if you come from an earlier 2.x version, you first have to follow the [Migration Guide to 3.x](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-3.x), if that is too much work, you can always go the easy route to simply clone the [Aurelia-Slickgrid-Demos](https://github.com/slickgrid-stellar/aurelia-slickgrid-demos)
+**NOTE:** if you come from an earlier 2.x version, you first have to follow the [Migration Guide to 3.x](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x), if that is too much work, you can always go the easy route to simply clone the [Aurelia-Slickgrid-Demos](https://github.com/ghiscoding/aurelia-slickgrid-demos)
 
 ## Major Changes List
-- [controls/plugins (extensions)](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-4.x#slickgrid-controlsplugins-extensions)... read below for more info
-  - replace Grid Menu `customItems` by `commandItems`, see [here](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-4.x#grid-menu-customitems-renamed-to-commanditems)
-  - remove all `image` options in favor of CSS classes only, see [here](/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-4.x#images-are-removed-in-favor-of-css-classes)
-- [CSS/SASS Styling Changes](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Migration-to-4.x#csssass-styling-changes)
+- [controls/plugins (extensions)](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-4.x#slickgrid-controlsplugins-extensions)... read below for more info
+  - replace Grid Menu `customItems` by `commandItems`, see [here](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-4.x#grid-menu-customitems-renamed-to-commanditems)
+  - remove all `image` options in favor of CSS classes only, see [here](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-4.x#images-are-removed-in-favor-of-css-classes)
+- [CSS/SASS Styling Changes](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-4.x#csssass-styling-changes)
 
 
 ### @deprecated Code (removed)

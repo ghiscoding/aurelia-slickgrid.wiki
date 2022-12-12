@@ -5,7 +5,7 @@
 - [Bare and Lite versions](#bare-and-lite-versions)
 - [Using SVG with SASS](#using-custom-svgs-with-sass)
 - [How to change SVG color?](#how-to-change-svg-color)
-- [List of included Material SVG Icons](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/material-svg-icons.scss)
+- [List of included Material SVG Icons](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/material-svg-icons.scss)
   - We only included the most popular icons, about 100 out of the 4000 available [Material Design icons](https://materialdesignicons.com/)
 - [SVG Colors CSS Classes](#svg-colors---css-classes)
 
@@ -15,8 +15,8 @@ Aurelia-Slickgrid was built with a Font set, mainly Font-Awesome 4, and if you u
 If you use SASS, you will find out that it's super easy to use either (Font) or (SVG), you simply have to replace the SASS necessary variables, more on that later.
 
 ### Demo
-- Material Theme - [demo](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example27)
-- Salesforce Theme - [demo](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example28)
+- Material Theme - [demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example27)
+- Salesforce Theme - [demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example28)
 
 ### Using built-in Themes
 The Material & Salesforce Themes are now using SVGs for the icons used by the grid. Each built-in Themes have CSS and SASS files associated with each theme. To take benefit of this, just import whichever CSS/SASS file associated to the Theme you wish to use.
@@ -48,7 +48,7 @@ $slick-primary-color: green;
 If you wish to have a lighter CSS file and not include the `colors.scss` shown below, you could use the new `bare` versions which doesn't include any non-essential styling (it doesn't have any SVG/Color, Flatpickr & Multiple-Select styling, e.g. `slickgrid-theme-material.bare.css`),  there's also a `lite` version which is roughly the same as the `bare` version except that it adds the SVG/Colors to it (e.g. `slickgrid-theme-material.lite.css`) while the regular version have it all that is (SVG/Color, Flatpickr & Multiple-Select styling, e.g.`slickgrid-theme-material.css`). 
 
 ### Using Custom SVGs with SASS
-You could use Custom SVGs and create your own Theme and/or a different set of SVG Icons, each of the icons used in Aurelia-Slickgrid has an associated SASS variables which allow you to override any one of them. All of the icons are loaded with the `content` property of the `:before` pseudo (for example, see this [line](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/styles/slick-bootstrap.scss#L351)) and the difference between Font and SVG is simple, if you want to use a Font then you use the Font Unicode but if you want an SVG then you use a `url` with `svg+xml` as shown below. 
+You could use Custom SVGs and create your own Theme and/or a different set of SVG Icons, each of the icons used in Aurelia-Slickgrid has an associated SASS variables which allow you to override any one of them. All of the icons are loaded with the `content` property of the `:before` pseudo (for example, see this [line](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/slick-bootstrap.scss#L351)) and the difference between Font and SVG is simple, if you want to use a Font then you use the Font Unicode but if you want an SVG then you use a `url` with `svg+xml` as shown below. 
 
 ##### with Font
 ```scss

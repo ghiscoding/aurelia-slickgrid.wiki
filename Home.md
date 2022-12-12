@@ -2,12 +2,12 @@
 One of the best javascript datagrid [SlickGrid](https://github.com/mleibman/SlickGrid) which was originally developed by @mleibman is now available to Aurelia. I have tried and used a few datagrids and SlickGrid beats most of them in terms of functionalities and performance (it can easily deal with even a million row).
 
 ### Installation 
-Follow the [HOWTO - Step by Step](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
+Follow the [HOWTO - Step by Step](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
 
 ### Bootstrap support
 `Aurelia-Slickgrid` works with `Bootstrap 4` and event the last `Bootstrap 5`
-- [Bootstrap 4 demo](https://slickgrid-stellar.github.io/aurelia-slickgrid-bs4-demo) / [examples repo](https://github.com/slickgrid-stellar/aurelia-slickgrid-bs4-demo/tree/master/src/examples/slickgrid)
-- [Bootstrap 5 demo](https://slickgrid-stellar.github.io/aurelia-slickgrid) / [examples repo](https://github.com/slickgrid-stellar/aurelia-slickgrid-demos/tree/master/webpack-bs5-demo)
+- [Bootstrap 4 demo](https://ghiscoding.github.io/aurelia-slickgrid-bs4-demo) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-bs4-demo/tree/master/src/examples/slickgrid)
+- [Bootstrap 5 demo](https://ghiscoding.github.io/aurelia-slickgrid) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs5-demo)
 
 ### SlickGrid Source
 We will be using [6pac SlickGrid fork](https://github.com/6pac/SlickGrid/) (the most active fork since the original @mleibman fork was closed some time ago by his author personal reasons).
@@ -16,13 +16,13 @@ We will be using [6pac SlickGrid fork](https://github.com/6pac/SlickGrid/) (the 
 The goal is of course to be able to run SlickGrid within Aurelia but also to incorporate as much as possible the entire list of functionalities (and more) that SlickGrid offers (you can see a vast list of samples on the [6pac SlickGrid examples](https://github.com/6pac/SlickGrid/wiki/Examples) website).
 
 ### Demo page
-[Demo page](https://slickgrid-stellar.github.io/aurelia-slickgrid) includes sample for most of the features and it keeps growing (so you might want to consult it whenever a new version comes out).
+[Demo page](https://ghiscoding.github.io/aurelia-slickgrid) includes sample for most of the features and it keeps growing (so you might want to consult it whenever a new version comes out).
 
 ### NPM Package
 [Aurelia-Slickgrid on NPM](https://www.npmjs.com/package/aurelia-slickgrid)
 
 ## Wiki / Documentation
-The Wiki is where all the documentation and instructions will go, so please consult the [Aurelia-Slickgrid - Wiki](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki) before opening any issues. The [Wiki - HOWTO](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/HOWTO---Step-by-Step) is a great place to start with. You can also take a look at the [Demo page](https://slickgrid-stellar.github.io/aurelia-slickgrid), it includes sample for most of the features and it keeps growing (so you might want to consult it whenever a new version comes out).
+The Wiki is where all the documentation and instructions will go, so please consult the [Aurelia-Slickgrid - Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki) before opening any issues. The [Wiki - HOWTO](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO---Step-by-Step) is a great place to start with. You can also take a look at the [Demo page](https://ghiscoding.github.io/aurelia-slickgrid), it includes sample for most of the features and it keeps growing (so you might want to consult it whenever a new version comes out).
 
 ## Main features
 You can see some screenshots below and the instructions down below.
@@ -40,8 +40,8 @@ This is a work in progress, but so far here are some of the features that `aurel
 - Support all the SlickGrid [Controls](https://github.com/6pac/SlickGrid/tree/master/controls) and [Plugins](https://github.com/6pac/SlickGrid/tree/master/plugins)
 - Row(s) Selection
 - Server side (backend) Services (filtering, sorting, pagination)
-    - [GraphQL](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/GraphQL)
-    - [OData](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/OData)
+    - [GraphQL](https://github.com/ghiscoding/aurelia-slickgrid/wiki/GraphQL)
+    - [OData](https://github.com/ghiscoding/aurelia-slickgrid/wiki/OData)
 - Some features of SlickGrid itself which are working out of the gate
   - Sort/Multi-Sort (client/server side)
   - Header Row with Filters (currently support `Input` and `Select` dropdown, multi-select is planned)
@@ -49,14 +49,14 @@ This is a work in progress, but so far here are some of the features that `aurel
   - Formatters (this as well includes some defaults and they are customizable)
   - Optimized DataView which brings a lot of functionalities (sort, grouping, and more)
     - even server side data is saved back into a SlickGrid DataView to use these functionalities (e.g grouping)
-  - All the [SlickGrid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) are supported, see the [Wiki](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
-- Localization support with [Aurelia i18n](http://aurelia.io/docs/plugins/i18n), please read the [Wiki - Localization](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Localization)
+  - All the [SlickGrid Events](https://github.com/6pac/SlickGrid/wiki/Grid-Events) are supported, see the [Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
+- Localization support with [Aurelia i18n](http://aurelia.io/docs/plugins/i18n), please read the [Wiki - Localization](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Localization)
 - Export to CSV
-- Reload a grid with certain preset, that is Filters/Orders/Pagination (for more info, see [Grid State & Preset](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-State-&-Preset))
+- Reload a grid with certain preset, that is Filters/Orders/Pagination (for more info, see [Grid State & Preset](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-State-&-Preset))
 - Grouping
-- Pinned (aka frozen) Columns/Rows, see the [Wiki](/slickgrid-stellar/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows)
+- Pinned (aka frozen) Columns/Rows, see the [Wiki](/ghiscoding/aurelia-slickgrid/wiki/Pinned-(aka-Frozen)-Columns-Rows)
 
 ## Missing features
 What if `Aurelia-Slickgrid` is missing feature(s) versus the original `SlickGrid`?
 
-Fear not and simply use directly the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/slickgrid-stellar/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-&-DataView-Events)
+Fear not and simply use directly the `SlickGrid` and `DataView` objects that are expose from the start through Event Emitters. For more info continue reading on [Wiki - SlickGrid & DataView objects](/ghiscoding/aurelia-slickgrid/wiki/SlickGrid-&-DataView-Objects) and [Wiki - Grid & DataView Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events)

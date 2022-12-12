@@ -8,10 +8,10 @@
 ### Demo
 Look at your developer console before leaving the page
 #### Regular grid
-[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example4) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example4.ts)
 
 #### with Backend Service
-[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example6.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example6) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example6.ts)
 
 ### Descriptions
 #### Grid State
@@ -63,7 +63,7 @@ export class GridExample {
 ```
 
 ### Using Grid Presets & Filter SearchTerm(s)
-What happens when we use the grid `presets` and a [Filter Default SearchTerms](/slickgrid-stellar/aurelia-slickgrid/wiki/Select-Filter#default-search-terms)? In this case, the `presets` will win over filter `searchTerms`. The cascading order of priorities is the following
+What happens when we use the grid `presets` and a [Filter Default SearchTerms](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter#default-search-terms)? In this case, the `presets` will win over filter `searchTerms`. The cascading order of priorities is the following
 1. Do we have any `presets`? Yes use them, else go to step 2
 2. Do we have any Filter `searchTerms`? Yes use them, else go to step 3
 3. No `presets` and no `searchTerms`, load grid with default grid & column definitions

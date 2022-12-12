@@ -13,9 +13,9 @@ At my work, nearly every project/application, requires a data grid for the busin
 So we decided at the time, that I spend a few days just to find out if it was possible to use SlickGrid (a jQuery library) as a wrapper for our project. After a couple weeks of playing around, I had something working for both frameworks. Fast-forward to today and both libraries are well alive with lots of users across the globe and they are both aligned in terms of functionalities. A lot of the features were added by some of our projects requirement, and some of them were demanded by the community. The goal of this library was always to make it as easy as possible while being a versatile library.
 
 ## Demos
-To give you an idea of what the grid can do, you can start by taking a look at the [Bootstrap 3](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid) or [Bootstrap 4](https://slickgrid-stellar.github.io/aurelia-slickgrid-demos/#/slickgrid) demos (they both include various grid examples, 23 of them). 
+To give you an idea of what the grid can do, you can start by taking a look at the [Bootstrap 3](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) or [Bootstrap 4](https://ghiscoding.github.io/aurelia-slickgrid-demos/#/slickgrid) demos (they both include various grid examples, 23 of them). 
 
-You can also clone the [aurelia-slickgrid-demos](https://github.com/slickgrid-stellar/aurelia-slickgrid-demos) repo, it has demos for almost all bundlers (`RequireJS`, `SystemJS` and `WebPack`) and it works with TypeScript and/or regular JavaScript. A good place to start with is the [HOWTO - Step by Step](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki, it has step by step instructions on how to get started with Aurelia-Slickgrid. 
+You can also clone the [aurelia-slickgrid-demos](https://github.com/ghiscoding/aurelia-slickgrid-demos) repo, it has demos for almost all bundlers (`RequireJS`, `SystemJS` and `WebPack`) and it works with TypeScript and/or regular JavaScript. A good place to start with is the [HOWTO - Step by Step](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki, it has step by step instructions on how to get started with Aurelia-Slickgrid. 
 
 ## Basic Usage
 At the core, Aurelia-Slickgrid is a data grid which requires the following 3 basic properties. 
@@ -82,7 +82,7 @@ Alright, so Aurelia-Slickgrid is just a simple wrapper then? Well actually **no*
 - Bootstrap theme (you could create a custom theme, there are over 300+ SASS variables)
 - written in TypeScript
 - fully suite of unit tests
-- and a lot more... for an exhaustive list of all the features implemented, see this closed tracking [issue](https://github.com/slickgrid-stellar/aurelia-slickgrid/issues/31)
+- and a lot more... for an exhaustive list of all the features implemented, see this closed tracking [issue](https://github.com/ghiscoding/aurelia-slickgrid/issues/31)
 
 A good example of what is really easy to implement in Aurelia-Slickgrid, but requires quite a few lines of code in SlickGrid, are the Filters (Editors follow the same concept) that can be added to the grid (on top of each column). The steps to do that in SlickGrid are the following
 1. loop through all column and add an `<input>` to filter the data
@@ -105,12 +105,12 @@ SlickGrid is very customizable and over the years, a few plugins were created to
 Also, note that I am a major contributor to the [SlickGrid](https://github.com/6pac/SlickGrid) core library. While developing Aurelia-Slickgrid, I found and fixed a few issues in the core library and even created some of these plugins. For example, I created the Grid Menu plugin because I needed one and I also contributed to the Row Detail plugin and helped in merging the code for pinned (frozen) column/row feature. 
 
 ## Contributions
-Since I created the library, I had a few contributions and 1 major contributor Jeremy (@jmzagorski) which helped me with a few functionalities and also to add some standards in the library. For example, Jeremy introduced me to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) combined with `conventional-changelog-cli`, which I think Aurelia itself also uses, this helps a lot when pushing new versions. With one simple command, it pushes a new version on GitHub, updates the changelog and produces a clean and standardized changelog with all the commits, that I then copy over to all Aurelia-Slickgrid [releases](https://github.com/slickgrid-stellar/aurelia-slickgrid/releases). 
+Since I created the library, I had a few contributions and 1 major contributor Jeremy (@jmzagorski) which helped me with a few functionalities and also to add some standards in the library. For example, Jeremy introduced me to the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) combined with `conventional-changelog-cli`, which I think Aurelia itself also uses, this helps a lot when pushing new versions. With one simple command, it pushes a new version on GitHub, updates the changelog and produces a clean and standardized changelog with all the commits, that I then copy over to all Aurelia-Slickgrid [releases](https://github.com/ghiscoding/aurelia-slickgrid/releases). 
 
 ## Technologies Used by the library
 Some of the technologies and/or standards that Aurelia-Slickgrid uses are as follow
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) combined with [conventional-changelog-cli](https://www.npmjs.com/package/conventional-changelog-cli)
-- [SASS](https://sass-lang.com/) and `node-sass` for custom styling and theme (over 300+ SASS [variables](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/_variables.scss) available) 
+- [SASS](https://sass-lang.com/) and `node-sass` for custom styling and theme (over 300+ SASS [variables](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/styles/_variables.scss) available) 
 - [TypeScript](https://www.typescriptlang.org/) and `TSLint` to have cleaner code, typing and intellisense
 - [Jest](https://jestjs.io/) for unit testing
 - [Cypress](https://www.cypress.io/) for End to End testing (E2E)
@@ -120,7 +120,7 @@ Some of the technologies and/or standards that Aurelia-Slickgrid uses are as fol
 Also worth to know that each PR (Pull Request) runs all unit tests to ensure stability and test code coverage. 
 
 ## Unit Testing 
-I've been developing [Aurelia-Slickgrid](https://github.com/slickgrid-stellar/aurelia-slickgrid) for the past 2 years and I have been constantly adding new functionalities since then. I also started adding Unit Tests with [Jest](https://jestjs.io/) sometime during the Spring of this year (about 8-9 months ago). I'm also happy to share that quite recently, I reached a major milestone in the library, which is... a full 100% test coverage in [Aurelia-Slickgrid](https://github.com/slickgrid-stellar/aurelia-slickgrid/) :rocket:.
+I've been developing [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid) for the past 2 years and I have been constantly adding new functionalities since then. I also started adding Unit Tests with [Jest](https://jestjs.io/) sometime during the Spring of this year (about 8-9 months ago). I'm also happy to share that quite recently, I reached a major milestone in the library, which is... a full 100% test coverage in [Aurelia-Slickgrid](https://github.com/ghiscoding/aurelia-slickgrid/) :rocket:.
 
 #### Some Statistics on Testing
 - 100% test coverage
@@ -130,7 +130,7 @@ I've been developing [Aurelia-Slickgrid](https://github.com/slickgrid-stellar/au
 - a few Cypress E2E tests but the bulk are Jest Unit Tests
 
 ## Documentation
-I created a ton of [Wikis](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki) pages to explain nearly all of the functionalities and features of the library. A good starting point is the [HOWTO - Step by Step](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki which will get you started in minutes. 
+I created a ton of [Wikis](https://github.com/ghiscoding/aurelia-slickgrid/wiki) pages to explain nearly all of the functionalities and features of the library. A good starting point is the [HOWTO - Step by Step](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) Wiki which will get you started in minutes. 
 
 ## Sponsoring
 Aurelia-Slickgrid is fully Open Source, I am not paid to develop it (though I had a couple of contributions, thank you ❤️), and I probably spent thousands of hours in this great library, so hopefully, you'll find it useful. A side note, if you use this great library on commercial projects, I would be happy if you consider buying me coffee(s) via the [Ko-Fi](https://ko-fi.com/N4N679OT) sponsor link, thank you.

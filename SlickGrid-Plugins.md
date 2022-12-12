@@ -1,5 +1,5 @@
 #### Index
-- [Row Selection](/slickgrid-stellar/aurelia-slickgrid/wiki/Row-Selection)
+- [Row Selection](/ghiscoding/aurelia-slickgrid/wiki/Row-Selection)
 - [Register a Plugin](#register-a-plugin)
 
 #### Event
@@ -10,7 +10,7 @@ grid.onSelectedRowsChanged.subscribe((e, args) => {
   console.log('onSelectedRowsChanged', args);
 });
 ```
-Refer to the [Wiki - Grid On Events](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Grid-&-DataView-Events) to know how to connect an Event.
+Refer to the [Wiki - Grid On Events](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Grid-&-DataView-Events) to know how to connect an Event.
 
 ## Register a Plugin
 You can register a Plugin or multiple Plugins by calling `registerPlugins` from the Grid Options. The property accept a single Plugin or an array of Plugins.

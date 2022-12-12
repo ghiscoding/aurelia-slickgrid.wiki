@@ -1,5 +1,5 @@
 ### Demo
-[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
 ### i18n General Documentation
 For more information about `i18n`, you can read this [article](http://blog.aurelia.io/2016/08/22/aurelia-i18n-update-and-cli-tutorial/) and the official Aurelia [documentation](http://aurelia.io/docs/plugins/i18n/)
@@ -144,7 +144,7 @@ The final step is of course the actual translations. There's multiple ways to co
 ```javascript
 "copy:i18n": "cross-env copyfiles -f node_modules/aurelia-slickgrid/i18n/*.json assets/i18n"
 ```
-If you want to manually re-create the translation in your own files, the list of translations that you will need are displayed in the [asset i18n](https://github.com/slickgrid-stellar/aurelia-slickgrid/tree/master/aurelia-slickgrid/assets/i18n) translation folder (from that file, you need all translations shown before the 'BILLING', the next few ones are for the demo page only).
+If you want to manually re-create the translation in your own files, the list of translations that you will need are displayed in the [asset i18n](https://github.com/ghiscoding/aurelia-slickgrid/tree/master/aurelia-slickgrid/assets/i18n) translation folder (from that file, you need all translations shown before the 'BILLING', the next few ones are for the demo page only).
 
 ### Date Picker - Flatpickr Localization
-If you use multiple locale, you will also need to import necessary Flatpickr Locale, for more info see this [Flatpickr Localization Wiki](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Compound-Filters#date-picker---flatpickr-localization)
+If you use multiple locale, you will also need to import necessary Flatpickr Locale, for more info see this [Flatpickr Localization Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#date-picker---flatpickr-localization)

@@ -13,7 +13,7 @@ There are 2 ways of using and defining Custom Locales, see below on how to achie
 English is the default, if that is the locale you want to use then there's nothing to do, move along...
 
 #### Any other Locales (not English)
-To use any other Locales, you will need to create a TypeScript (or JavaScript) of all the Locale Texts required for the library to work properly (if you forget to define a locale text, it will simply show up in English). For example, if we define a French Locale, it would look like this (for the complete list of required field take a look at the default [English Locale](https://github.com/slickgrid-stellar/aurelia-slickgrid-demos/blob/master/webpack-bs4-demo-with-locales/src/locales/en.ts))
+To use any other Locales, you will need to create a TypeScript (or JavaScript) of all the Locale Texts required for the library to work properly (if you forget to define a locale text, it will simply show up in English). For example, if we define a French Locale, it would look like this (for the complete list of required field take a look at the default [English Locale](https://github.com/ghiscoding/aurelia-slickgrid-demos/blob/master/webpack-bs4-demo-with-locales/src/locales/en.ts))
 ```ts
 // localeFrench.ts or fr.ts
 export const localeFrench = {
@@ -61,7 +61,7 @@ export class MyGrid {
 ```
 
 #### 3. Use the lib (without I18N) 
-There's nothing else to do, just use the library without defining or providing I18N and you're good to go. Read through the Wiki of the [HOWTO](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) for basic grid samples.
+There's nothing else to do, just use the library without defining or providing I18N and you're good to go. Read through the Wiki of the [HOWTO](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) for basic grid samples.
 
 ### Date Picker - Flatpickr Localization
-If you use multiple locale, you will also need to import necessary Flatpickr Locale, for more info see this [Flatpickr Localization Wiki](https://github.com/slickgrid-stellar/aurelia-slickgrid/wiki/Compound-Filters#date-picker---flatpickr-localization)
+If you use multiple locale, you will also need to import necessary Flatpickr Locale, for more info see this [Flatpickr Localization Wiki](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters#date-picker---flatpickr-localization)

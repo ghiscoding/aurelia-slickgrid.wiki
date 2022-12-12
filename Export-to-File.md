@@ -18,7 +18,7 @@ You can Export to File in 2 formats (csv/txt), the following formats are current
 **NOTE:** this is an opt-in Service, you must download the necessary Service from `@slickgrid-universal/text-export` and instantiate it in your grid options via `registerExternalResources`, see multiple examples below.
 
 ### Demo
-[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/localization) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
 ### Installation
 With latest version of Aurelia-Slickgrid, Excel Export is now an optional package and so you need to install it if you plan on using it
@@ -155,7 +155,7 @@ export class MySample {
 ```
 
 ### Show Loading Process Spinner
-If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToFile` to start your spinner and then `onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToFile` to start your spinner and then `onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
 
 ##### View
 ```html
@@ -175,4 +175,4 @@ If you have lots of data, you might want to show a spinner telling the user that
 
 ### UI Sample
 The Export to Text File handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo
-![export-to-file](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)
+![export-to-file](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)

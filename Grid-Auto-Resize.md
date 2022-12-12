@@ -16,7 +16,7 @@
 Almost all grids from the demos are using the auto-resize feature, and the feature does what its name suggest, it resizes the grid to fill entirely within the container it is contained. It also automatically resizes when the user changes its browser size. 
 
 ### Demo
-[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example2) / [Demo ViewModel](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example2.ts)
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example2) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example2.ts)
 
 ### Usage
 All you need to do is enable the Grid Option `enableAutoResize: true` and provide necessary information in the `autoResize`, at minimum you should provide your container name. 
@@ -44,10 +44,10 @@ this.gridOptions = {
 ```
 
 #### AutoResize Options
-There are multiple options you can pass to the `autoResize` in the Grid Options, you can see them all in the [autoResizeOption.interface](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/autoResizeOption.interface.ts)
+There are multiple options you can pass to the `autoResize` in the Grid Options, you can see them all in the [autoResizeOption.interface](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/autoResizeOption.interface.ts)
 
 ### Global `autoResize` options
-If you always use the same configuration over and over (for example your container is always the same name), then I suggest you to look at the [Global Options](/slickgrid-stellar/aurelia-slickgrid/wiki/Global-Options). This is the recommended way of using the auto-resize. 
+If you always use the same configuration over and over (for example your container is always the same name), then I suggest you to look at the [Global Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options). This is the recommended way of using the auto-resize. 
 
 ### Delay a Grid Resize
 Note that you can also delay the resize via the 1st argument to the `resizeGrid()` call.
@@ -138,7 +138,7 @@ this.gridOptions = {
 
 ### Calculate Size by Container or Window Element
 The default way of calculating the available size is by the window element but in some rare case you might need to calculate by the container element.
-So if you do want to calculate the size by the container, then you can write it as shown below (for more info, see Aurelia-Slickgrid issue [#175](https://github.com/slickgrid-stellar/aurelia-slickgrid/issues/175))
+So if you do want to calculate the size by the container, then you can write it as shown below (for more info, see Aurelia-Slickgrid issue [#175](https://github.com/ghiscoding/aurelia-slickgrid/issues/175))
 
 ```ts
 this.gridOptions = {

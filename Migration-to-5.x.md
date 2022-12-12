@@ -14,7 +14,7 @@ This new release is rather small for the developer, but a lot have changed inter
 **NOTE:** if you come from a version earlier than 4.x, it is very important that you follow the migrations in order
 
 ### Removed Code
-~Since we dropped jQueryUI, and we were using jQueryUI Slider for the `Filters.SliderRange`, we had to remove the Slider Range and we don't currently have a replacement at the moment, though it might come in the future.~ Slider Range Filter is back in version **[v5.1.0](https://github.com/slickgrid-stellar/aurelia-slickgrid/releases/tag/v5.1.0)** release (see [Example 23](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example23)).
+~Since we dropped jQueryUI, and we were using jQueryUI Slider for the `Filters.SliderRange`, we had to remove the Slider Range and we don't currently have a replacement at the moment, though it might come in the future.~ Slider Range Filter is back in version **[v5.1.0](https://github.com/ghiscoding/aurelia-slickgrid/releases/tag/v5.1.0)** release (see [Example 23](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example23)).
 
 ### @deprecated Code
 ##### Text Export Service
@@ -79,7 +79,7 @@ this.gridOptions = {
 ```
 
 ### Replaced JqueryUI Autocomplete with [Kraaden Autocomplete](https://github.com/kraaden/autocomplete)
-Since we dropped jQueryUI, we had to find an alternative for the AutoComplete Editor/Filter and we settled on the 3rd party lib [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) which does nearly everything that the jQueryUI one was providing. There are subtle changes requiring few line of code change (see below). We also have a new [Autocomplete Editor (Kraaden)](https://github.com/slickgrid-stellar/Aurelia-Slickgrid/wiki/Autocomplete-Editor-(Kraaden-lib)) Wiki (and we kept a reference to the old jQueryUI AutoComplete Wiki for users of older Aurelia-Slickgrid versions).
+Since we dropped jQueryUI, we had to find an alternative for the AutoComplete Editor/Filter and we settled on the 3rd party lib [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) which does nearly everything that the jQueryUI one was providing. There are subtle changes requiring few line of code change (see below). We also have a new [Autocomplete Editor (Kraaden)](https://github.com/ghiscoding/Aurelia-Slickgrid/wiki/Autocomplete-Editor-(Kraaden-lib)) Wiki (and we kept a reference to the old jQueryUI AutoComplete Wiki for users of older Aurelia-Slickgrid versions).
 
 You will notice that the Editor/Filter `model` name is quite similar, there are only 2 chars that are different to make it clear that there's a change for the developer (a lower `c` and a `r` at the end of the word which is forming the new name `model: Editors.autocompleter` and the same goes for `AutocompleterOption`)
 
