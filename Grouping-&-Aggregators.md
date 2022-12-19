@@ -1,5 +1,3 @@
-##### updated for version `3.0.0`
-
 #### index
 - [Demo](#demo)
 - [Description](#description)
