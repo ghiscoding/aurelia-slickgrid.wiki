@@ -4,6 +4,7 @@
 - [Grid Menu](#grid-menu-hamburger-menu)
 - [Column Definition & Options](#column-definition-and-options)
 - [Custom Column Width](#custom-column-width)
+- [Custom Cell Styling](#custom-cell-styling)
 - [Styling the Header Titles](#styling-the-header-titles)
 - [Provide Custom Header Title](#provide-a-custom-header-title)
 - [Export from Button Click](#export-from-a-button-click-event)
@@ -127,6 +128,9 @@ export MyGrid {
 What we can see from the example, is that it will use all Formatters (when exist) on this grid, except for the last column "Completed" since that column has explicitly defined `exportWithFormatter: false`
 
 ### Custom Column Width
+
+**NOTE** now deprecated, please use [Custom Cell Styling](#custom-cell-styling) instead
+
 You can define a custom Excel column width (the width Excel's own width which is not in pixel). You can define a custom width per column (in your column definitions) and/or for the entire grid (in your grid options). 
 
 #### Per Column
@@ -265,3 +269,65 @@ If you have lots of data, you might want to show a spinner telling the user that
 The Export to Excel handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo 
 
 ![image](https://user-images.githubusercontent.com/643976/67049215-b1b2ed00-f103-11e9-8119-04f84d3e45c2.png)
+
+### Custom Cell Styling
+You can customize the cell styling via `excelExportOptions` and `groupTotalsExcelExportOptions`
+
+Please note the following 
+- styling are applied on the entire column, not by cell.
+- styling will override any format that might have been detected 
+- only works when `exportWithExcelFormat` is enabled (which is enabled by default in the global grid options)
+
+##### ViewModel
+```ts
+this.columnDefinitions = [
+  {
+    id: 'cost', name: 'Cost', field: 'cost', width: 80,
+    type: FieldType.number,
+    formatter: Formatters.currency,
+    groupTotalsFormatter: GroupTotalFormatters.sumTotalsCurrency,
+    params: { displayNegativeNumberWithParentheses: true, currencyPrefix: '€', groupFormatterCurrencyPrefix: '€', minDecimal: 2, maxDecimal: 4, groupFormatterPrefix: '<b>Total</b>: ' },
+    excelExportOptions: {
+      style: {
+        font: { outline: true, italic: true },
+        format: '€0.00##;[Red](€0.00##)',
+      },
+      width: 18
+    },
+    groupTotalsExcelExportOptions: {
+      style: {
+        alignment: { horizontal: 'center' },
+        font: { bold: true, color: 'FF005289', underline: 'single', fontName: 'Consolas', size: 10 },
+        fill: { type: 'pattern', patternType: 'solid', fgColor: 'FFE6F2F6' },
+        border: {
+          top: { color: 'FFa500ff', style: 'thick', },
+          left: { color: 'FFa500ff', style: 'medium', },
+          right: { color: 'FFa500ff', style: 'dotted', },
+          bottom: { color: 'FFa500ff', style: 'double', },
+        },
+        format: '"Total: "€0.00##;[Red]"Total: "(€0.00##)'
+      },
+    },
+  }
+];
+
+this.gridOptions = {
+  enableGrouping: true,
+  enableExcelExport: true,
+  excelExportOptions: {
+    filename: 'my-export',
+    sanitizeDataExport: true,
+    exportWithExcelFormat: true,
+    columnHeaderStyle: {
+      font: { color: 'FFFFFFFF' },
+      fill: { type: 'pattern', patternType: 'solid', fgColor: 'FF4a6c91' }
+    }
+  },
+  registerExternalResources: [new ExcelExportService()],
+};
+```
+
+##### Export Preview
+Below is a preview of what will look like
+
+![image](https://user-images.githubusercontent.com/643976/208590003-b637dcda-5164-42cc-bfad-e921a22c1837.png)
