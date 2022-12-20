@@ -1,5 +1,3 @@
-##### updated for version `3.x`
-
 #### index
 - [Installation](#installation)
 - [Grid Options](#grid-options)
