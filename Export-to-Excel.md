@@ -5,6 +5,7 @@
 - [Column Definition & Options](#column-definition-and-options)
 - [Custom Column Width](#custom-column-width)
 - [Custom Cell Styling](#custom-cell-styling)
+  - [Cell Value Parser](#cell-value-parser)
 - [Styling the Header Titles](#styling-the-header-titles)
 - [Provide Custom Header Title](#provide-a-custom-header-title)
 - [Export from Button Click](#export-from-a-button-click-event)
@@ -274,7 +275,7 @@ The Export to Excel handles all characters quite well, from Latin, to Unicode an
 You can customize the cell styling via `excelExportOptions` and `groupTotalsExcelExportOptions`
 
 Please note the following 
-- styling are applied on the entire column, not by cell.
+- styling are applied on the entire column (not by cell).
 - styling will override any format that might have been detected 
 - only works when `exportWithExcelFormat` is enabled (which is enabled by default in the global grid options)
 
@@ -325,6 +326,39 @@ this.gridOptions = {
   },
   registerExternalResources: [new ExcelExportService()],
 };
+```
+
+##### Cell Value Parser 
+This is not recommended but if you have no other ways, you can also provide a cell value parser function callback to override what the system detected.
+
+```ts
+this.columnDefinitions = [
+  {
+    id: 'cost', name: 'Cost', field: 'cost', width: 80,
+    type: FieldType.number,
+    formatter: Formatters.currency,
+    groupTotalsFormatter: GroupTotalFormatters.sumTotalsCurrency,
+    params: { displayNegativeNumberWithParentheses: true, currencyPrefix: '€', groupFormatterCurrencyPrefix: '€', minDecimal: 2, maxDecimal: 4, groupFormatterPrefix: '<b>Total</b>: ' },
+    excelExportOptions: {
+      valueParserCallback: (data, col, excelFormatterId, excelStylesheet) => {
+        // when returned as string, it will skip Excel style format
+        return `Total: ${data}`; 
+
+        // to keep Excel style format, you can use detected "excelFormatterId" OR use "excelStylesheet.createFormat()"
+        return {
+          value: isNaN(data as number) ? data : +data,
+          metadata: { style: excelFormatterId } // the excelFormatterId was created internally from the custom format 
+        };
+      }
+    },
+    groupTotalsExcelExportOptions: {
+      valueParserCallback: (totals, columnDef) => {
+        const groupType = 'sum';
+        const fieldName = columnDef.field;
+        return totals[groupType][fieldName];
+    },
+  }
+];
 ```
 
 ##### Export Preview
