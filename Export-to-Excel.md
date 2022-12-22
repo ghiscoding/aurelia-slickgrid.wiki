@@ -21,7 +21,7 @@ You can Export to Excel, it will create an Excel file with the `.xlsx` default e
 ### Demo
 [Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
 
-##### Demo with Excel Custom Styling
+##### with Excel Custom Styling
 [Demo page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) / [Demo Component](/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
 
 ### Installation
@@ -280,6 +280,9 @@ You can customize the cell styling via `excelExportOptions` and `groupTotalsExce
 Please note the following 
 - styling are applied on the entire column (not by cell).
 - custom styling will override any format that might have been detected 
+
+##### Demo with Excel Custom Styling
+[Demo page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) / [Demo Component](/aurelia-slickgrid/blob/master/src/examples/slickgrid/example13.ts)
 
 ##### ViewModel
 ```ts
