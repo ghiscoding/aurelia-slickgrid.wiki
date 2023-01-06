@@ -17,9 +17,9 @@ This new release is rather small for the developer, but a lot have changed inter
 ~Since we dropped jQueryUI, and we were using jQueryUI Slider for the `Filters.SliderRange`, we had to remove the Slider Range and we don't currently have a replacement at the moment, though it might come in the future.~ Slider Range Filter is back in version **[v5.1.0](https://github.com/ghiscoding/aurelia-slickgrid/releases/tag/v5.1.0)** release (see [Example 23](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example23)).
 
 ### @deprecated Code
-##### Text Export Service
-- `exportOptions` was renamed to `textExportOptions`
+##### Text Export Service (see [code change](#text-export-service) sample below)
 - `enableExport` was renamed to `enableTextExport`
+- `exportOptions` was renamed to `textExportOptions`
 
 ##### SASS - Autocomplete 
 Since we replaced the jQueryUI Autocomplete with the 3rd party lib [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) (see below), there are a few SASS/CSS variables that we no longer need and were removed.
