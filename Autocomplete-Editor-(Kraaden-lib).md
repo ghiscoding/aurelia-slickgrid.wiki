@@ -398,57 +398,6 @@ export class GridBasicComponent {
 }
 ```
 
-## Autocomplete - force user input
-If you want to add the autocomplete functionality but want the user to be able to input a new option, then follow the example below:
-
-```ts
-  this.columnDefinitions = [{
-        id: 'area',
-        name: 'Area',
-        field: 'area',
-        type: FieldType.string,
-        editor: {
-          model: Editors.autocompleter,
-          editorOptions: {
-            minLength: 0,
-            forceUserInput: true,
-            fetch: (searchText, updateCallback) => {
-              updateCallback(this.areas); // add here the array
-            },
-          }
-        }
-      },
-  ];
-```
-You can also use the `minLength` to limit the autocomplete text to `0` characters or more, the default number is `3`.
-
-### How to change drop container dimensions?
-You might want to change the dimensions of the drop container, this 3rd party library has a `customize` method to deal with such a thing. Slickgrid-Universal itself is removing the width using this method, you can however override this method to change the drop container dimensions
-
-```ts
-this.columnDefinitions = [
-  {
-    id: 'product', name: 'Product', field: 'product', filterable: true, 
-    editor: {
-      model: Editors.autocompleter,
-      alwaysSaveOnEnterKey: true,
-
-      // example with a Remote API call
-      editorOptions: {
-        minLength: 1,
-        fetch: (searchTerm, callback) => {
-          // ...
-        },
-        customize: (_input, _inputRect, container) => {
-          // change drop container dimensions
-          container.style.width = '250px';
-          container.style.height = '325px';
-        },
-      } as AutocompleterOption,
-    },
-];
-```
-
 #### with JSONP
 Example from an external remote API (geobytes) returning a JSONP response. 
 
