@@ -424,6 +424,33 @@ If you want to add the autocomplete functionality but want the user to be able t
 ```
 You can also use the `minLength` to limit the autocomplete text to `0` characters or more, the default number is `3`.
 
+### How to change drop container dimensions?
+You might want to change the dimensions of the drop container, this 3rd party library has a `customize` method to deal with such a thing. Slickgrid-Universal itself is removing the width using this method, you can however override this method to change the drop container dimensions
+
+```ts
+this.columnDefinitions = [
+  {
+    id: 'product', name: 'Product', field: 'product', filterable: true, 
+    editor: {
+      model: Editors.autocompleter,
+      alwaysSaveOnEnterKey: true,
+
+      // example with a Remote API call
+      editorOptions: {
+        minLength: 1,
+        fetch: (searchTerm, callback) => {
+          // ...
+        },
+        customize: (_input, _inputRect, container) => {
+          // change drop container dimensions
+          container.style.width = '250px';
+          container.style.height = '325px';
+        },
+      } as AutocompleterOption,
+    },
+];
+```
+
 ## Animated Gif Demo
 ### Basic (default jQuery UI layout)
 ![](https://user-images.githubusercontent.com/643976/50624023-d5e16c80-0ee9-11e9-809c-f98967953ba4.gif)
