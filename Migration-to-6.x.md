@@ -7,14 +7,14 @@ In our previous v5.0 release (see [Migration to v5.0](https://github.com/ghiscod
 
 #### Major Changes - Quick Summary
 - we dropped jQuery requirement
-  - it also required us to rewrite the `multiple-select-modified` (jQuery based lib) into a new [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla) lib which is native and has zero dependencies
+  - it also required us to rewrite the `multiple-select` (jQuery based lib) into a brand new [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla) lib which is native and has zero dependencies
 
 ---
 
 **NOTE:** if you come from an earlier version other than 5.x, please make sure to follow each migration in their respected order
 
 ## Changes
-### Replaced `multiple-select-modified` with [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla)
+### Replaced `multiple-select` with [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla)
 This change was required because the previous library was a jQuery based lib, so I rewrote the lib as a new native lib to drop jQuery. However with this change, there were a couple of options that were dropped and/or modified. 
 
 ```diff
@@ -60,7 +60,7 @@ this.columnDefinitions = [{
 ```
 
 ### Final Note
-and that's about it, the migration should be quick to complete
+and that's about it, the migration is relatively simple as you can see :)
 
 ---
 
