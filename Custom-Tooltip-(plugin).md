@@ -8,6 +8,7 @@
   - [on Column Header (title)](#column-header-custom-tooltip-with-headerformatter) with `headerFormatter`
   - [on Column Header row (filter)](#column-header-custom-tooltip-with-headerrowformatter) with `headerRowFormatter`
   - [with regular `[title]` attribute](#regular-tooltip-with-a-title-attribute)
+  - [tooltip text length](#regular-tooltip-max-length)
 - [How to delay the opening of a tooltip?](#how-to-delay-the-opening-of-a-tooltip)
   - [delay a tooltip with Formatter](#delay-a-tooltip-with-formatter)
   - [delay a Regular Tooltip](#delay-a-regular-tooltip)
@@ -176,6 +177,17 @@ customTooltip: {
   // if you wish to disable auto-tooltip creation when ellipsis (...) shows up, can use this flag
   // useRegularTooltipFromFormatterOnly: true,
 },
+```
+
+#### Regular tooltip max length
+By default the custom tooltip text will be limited, and potentially truncated, to 650 characters in order to keep the tooltip with a size that is not too large. You could change the grid option setting with this
+
+```ts
+this.gridOptions = {
+  customTooltip: {
+    tooltipTextMaxLength: 650,
+  },
+}
 ```
 
 ### How to delay the opening of a tooltip?
