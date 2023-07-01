@@ -7,6 +7,7 @@ I believe the biggest reason is because Aurelia-Slickgrid extends (`GridOption`)
 
 | Aurelia-Slickgrid | Slickgrid-Universal | Migration Guide |
 | ----------------- | ------------------- | --------------- |
+|  6.0.1          | [3.0.1](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v3.0.1) |
 |  5.6.4          | [2.6.4](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.6.4) |
 |  5.5.0          | [2.5.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.5.0) |
 |  5.4.1          | [2.4.1](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.4.1) |
