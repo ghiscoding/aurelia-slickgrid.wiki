@@ -254,6 +254,30 @@ For demo purpose, let's take [Example 28](https://ghiscoding.github.io/aurelia-s
 
 ![ub4bGMF8XR](https://user-images.githubusercontent.com/643976/135165158-c5111104-4578-4fa8-8a1c-53755aded53a.gif)
 
+### Tree Data Service Methods
+There are a few methods available from the `TreeDataService` (only listing the important ones below)
+- `getItemCount(x)`: returns item count of a group
+- `getToggledItems()`: returns all toggled items
+- `getCurrentToggleState()`: get the current toggle state that includes the toggled type and toggled items
+- `dynamicallyToggleItemState(x)`: dynamically toggle and change state of certain parent items by providing an array of parentIds 
+- `applyToggledItemStateChanges(x)`: apply different tree toggle state changes (to ALL rows, the entire dataset) by providing an array of parentIds
+
+For example
+```ts
+export class Example1 {
+  aureliaGrid?: AureliaGridInstance;
+
+  angularGridReady(aureliaGrid: AureliaGridInstance) {
+    this.aureliaGrid = aureliaGrid;
+  }
+
+  getTreeDataState() {
+    // for example get current Tree Data toggled state
+    console.log(this.aureliaGrid.getCurrentToggleState());
+  }
+}
+```
+
 ### Tree Totals with Aggregators
 ##### requires `v3.2.0` or higher
 
