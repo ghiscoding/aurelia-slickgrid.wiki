@@ -8,6 +8,8 @@
 - Filtering Options
   - [`excludeChildrenWhenFilteringTree`](#excludechildrenwhenfilteringtree-boolean-option)
   - [`autoApproveParentItemWhenTreeColumnIsValid`](#autoapproveparentitemwhentreecolumnisvalid-boolean-option)
+- [Tree Data Service Methods](#tree-data-service-methods) - extra methods to work with Tree Data
+  - `getItemCount(x)`, `getToggledItems()`, `getCurrentToggleState()`, `dynamicallyToggleItemState(x)`, `applyToggledItemStateChanges(x)`, ...
 - [Tree Totals with Aggregators](#tree-totals-with-aggregators)
 
 ## Description
