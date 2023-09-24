@@ -6,8 +6,10 @@ The easiest is to simply clone the [Aurelia-Slickgrid-Demos](https://github.com/
 ### 1. Install NPM Package
 Install the `Aurelia-Slickgrid`, `jQuery 3.x`, `Bootstrap` and potentially a font library like `Font-Awesome`
 ```bash
-npm install --save aurelia-slickgrid jquery bootstrap
-# or with yarn add
+npm install --save aurelia-slickgrid bootstrap font-awesome # the last deps are optional
+
+# install required @types
+npm install --save-dev @types/sortablejs @types/dompurify
 ```
 _Note: `Bootstrap` and `Font-Awesome` are both optional, you can use any other libs too_
 
