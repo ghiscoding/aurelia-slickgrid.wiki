@@ -54,4 +54,24 @@ eg:
 ```ts
 users (first:20, after:"${pageInfo.endCursor}")
 ```
+
+or when navigating backwards
+```ts
+users (last:20, before:"${pageInfo.startCursor}")
+``` 
+
 When using the `paginationService`, this is handled by calling `setCursorPageInfo(pageInfo)`.
+
+Also not the difference in behaviour between `relay` style pagination as it affects the returned `pageInfo` object.
+eg
+```
+relay pagination - Infinte scrolling appending data
+  page1: {startCursor: A, endCursor: B }
+  page2: {startCursor: A, endCursor: C }
+  page3: {startCursor: A, endCursor: D }
+  
+non-relay pagination - Getting page chunks
+  page1: {startCursor: A, endCursor: B }
+  page2: {startCursor: B, endCursor: C }
+  page3: {startCursor: C, endCursor: D }
+```
