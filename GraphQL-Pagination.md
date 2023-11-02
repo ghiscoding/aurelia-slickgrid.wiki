@@ -62,7 +62,7 @@ users (last:20, before:"${pageInfo.startCursor}")
 
 When using the `paginationService`, this is handled by calling `setCursorPageInfo(pageInfo)`.
 
-Also not the difference in behaviour between `relay` style pagination as it affects the returned `pageInfo` object.
+Also note the difference in behaviour between `relay` style pagination as it affects the returned `pageInfo` object.
 eg
 ```ts
 relay pagination - Infinte scrolling appending data
