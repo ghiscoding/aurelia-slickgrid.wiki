@@ -64,7 +64,7 @@ When using the `paginationService`, this is handled by calling `setCursorPageInf
 
 Also not the difference in behaviour between `relay` style pagination as it affects the returned `pageInfo` object.
 eg
-```
+```ts
 relay pagination - Infinte scrolling appending data
   page1: {startCursor: A, endCursor: B }
   page2: {startCursor: A, endCursor: C }
