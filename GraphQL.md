@@ -1,5 +1,3 @@
-##### updated for version `3.0.0`
-
 ###### index
 - [Extra Query Arguments](#extra-query-arguments)
 - [Changing/Updating Options Dynamically](#changingupdating-options-dynamically)
