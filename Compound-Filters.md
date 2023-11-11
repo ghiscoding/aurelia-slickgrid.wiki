@@ -6,6 +6,7 @@
   - [Filter Options (`FlatpickrOption` interface)](#filter-options-flatpickroption-interface)
   - [Flatpickr Localization](#date-picker---flatpickr-localization)
 - [Compound Operator List (custom list)](#compound-operator-list-custom-list)
+- [Compound Operator Alternate Texts](#compound-operator-alternate-texts)
 - [Filter Complex Object](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#how-to-filter-complex-objects)
 - [Update Filters Dynamically](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#update-filters-dynamically)
 - [How avoid filtering when only Operator dropdown is changed?](#how-avoid-filtering-when-only-operator-dropdown-is-changed)
@@ -183,6 +184,23 @@ this.columnDefinitions = [
   }
 ];
 ```
+
+### Compound Operator Alternate Texts
+You can change any of the compound operator text or description shown in the select dropdown list by using `compoundOperatorAltTexts` to provide alternate texts. 
+
+**Note** make sure to not use more than 2 or 3 characters for the operator text, exceeding that will require CSS style changes.
+
+```ts
+this.gridOptions = {
+  compoundOperatorAltTexts: {
+    // where '=' is any of the `OperatorString` type shown above
+    numeric: { '=': { operatorAlt: 'eq', descAlt: 'alternate numeric equal description' } },
+    text: { '=': { operatorAlt: 'eq', descAlt: 'alternate text equal description' } }
+  },
+}
+```
+
+![image](https://github.com/ghiscoding/slickgrid-universal/assets/643976/8f5cb431-d148-4c78-92fc-f1e3e48e64c4)
 
 ### How avoid filtering when only Operator dropdown is changed?
 Starting with version `>=5.1.x`, you can now enable `skipCompoundOperatorFilterWithNullInput` that can be provided to your Grid Options (or via global grid options) and/or your Column Definition. 
