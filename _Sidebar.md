@@ -21,15 +21,15 @@
 * Column Functionalities
     * [Cell Menu (Action Menu)](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu)
     * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
-      * [AutoComplete (jQueryUI - deprecated)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor)
+      * [AutoComplete - deprecated (jQueryUI)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor)
       * [Autocomplete new (Kraaden-lib)](/ghiscoding/aurelia-slickgrid/wiki/Autocomplete-Editor-(Kraaden-lib))
       * [Date Picker (flatpickr)](/ghiscoding/aurelia-slickgrid/wiki/Date-Editor-(flatpickr))
       * [LongText (textarea)](/ghiscoding/aurelia-slickgrid/wiki/LongText-Editor-(textarea))
       * [Select Dropdown Editor (single/multiple)](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple))
     * Filters
         * [Input Filter (default)](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter)
-        * [AutoComplete Filter](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter)
-        * [Autocomplete Filter (Kraaden-lib)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter-(Kraaden-lib))
+        * [AutoComplete - deprecated (jQueryUI)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter)
+        * [Autocomplete new (Kraaden-lib)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Filter-(Kraaden-lib))
         * [Select Filter (dropdown)](/ghiscoding/aurelia-slickgrid/wiki/Select-Filter)
         * [Compound Filters](/ghiscoding/aurelia-slickgrid/wiki/Compound-Filters)
         * [Range Filters](/ghiscoding/aurelia-slickgrid/wiki/Range-Filters)
