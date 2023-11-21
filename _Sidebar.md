@@ -22,7 +22,7 @@
     * [Cell Menu (Action Menu)](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu)
     * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
       * [AutoComplete (jQueryUI - deprecated)](/ghiscoding/aurelia-slickgrid/wiki/AutoComplete-Editor)
-      * [Autocomplete (Kraaden-lib)](/ghiscoding/aurelia-slickgrid/wiki/Autocomplete-Editor-(Kraaden-lib))
+      * [Autocomplete new (Kraaden-lib)](/ghiscoding/aurelia-slickgrid/wiki/Autocomplete-Editor-(Kraaden-lib))
       * [Date Picker (flatpickr)](/ghiscoding/aurelia-slickgrid/wiki/Date-Editor-(flatpickr))
       * [LongText (textarea)](/ghiscoding/aurelia-slickgrid/wiki/LongText-Editor-(textarea))
       * [Select Dropdown Editor (single/multiple)](/ghiscoding/aurelia-slickgrid/wiki/Select-Dropdown-Editor-(single,multiple))
