@@ -5,14 +5,14 @@ Whenever you want to update your Aurelia-Slickgrid, you should also **always** u
 #### Why do Aurelia-Slickgrid and Slickgrid-Universal versions go hand in hand?
 I believe the biggest reason is because Aurelia-Slickgrid extends (`GridOption`) interface from Slickgrid-Universal and TypeScript seems to be detecting invalid types and throwing a bunch of errors when they're not updated the same day, I never figured out why.
 
-| Aurelia-Slickgrid | Slickgrid-Universal | Migration Guide |
-| ----------------- | ------------------- | --------------- |
+| Aurelia-Slickgrid | Slickgrid-Universal | Migration Guide | Release Date |
+| ----------------- | ------------------- | --------------- | -------------|
 |  6.6.2          | [3.6.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v3.6.0) |
 |  6.5.1          | [3.5.1](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v3.5.1) |
 |  6.4.0          | [3.4.2](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v3.4.2) |
 |  6.3.1          | [3.3.2](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v3.3.2) |
 |  6.1.0          | [3.1.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v3.1.0) |
-|  6.0.1          | [3.0.1](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v3.0.1) | [Migration Guide to v6.x](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-6.x) |
+|  6.0.1          | [3.0.1](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v3.0.1) | [Migration Guide to v6.x](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-6.x) | 2023-05-29 |
 |  5.6.4          | [2.6.4](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.6.4) |
 |  5.5.0          | [2.5.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.5.0) |
 |  5.4.1          | [2.4.1](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.4.1) |
@@ -20,9 +20,9 @@ I believe the biggest reason is because Aurelia-Slickgrid extends (`GridOption`)
 |  5.2.2          | [2.2.2](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.2.2) |
 |  5.1.3          | [2.1.3](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.1.3) |
 |  5.1.0          | [2.1.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.1.0) |
-|  5.0.0          | [2.0.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.0.0) | [Migration Guide to v5.x](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-5.x) |
+|  5.0.0          | [2.0.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.0.0) | [Migration Guide to v5.x](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-5.x) | 2022-10-18 |
 |  4.3.0          | [1.4.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v1.4.0) |
 |  4.2.4          | [1.3.7](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v1.3.7) |
 |  4.1.3          | [1.2.6](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v1.2.6) |
-|  4.0.0          | [1.1.1](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v1.1.1) | [Migration Guide to v4.x](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-4.x) |
-|  3.12.0         | [0.19.2](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v0.19.2) | [Migration Guide to v3.x](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x) |
+|  4.0.0          | [1.1.1](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v1.1.1) | [Migration Guide to v4.x](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-4.x) | 2021-12-11 |
+|  3.12.0         | [0.19.2](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v0.19.2) | [Migration Guide to v3.x](https://github.com/ghiscoding/aurelia-slickgrid/wiki/Migration-to-3.x) | 2020-12-20 |
