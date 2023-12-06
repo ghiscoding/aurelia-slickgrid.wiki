@@ -5,9 +5,9 @@ SlickGrid has a nice amount of [Grid Events](https://github.com/6pac/SlickGrid/w
 1. with `delegate` Event Dispatch binding so you can add event handlers in your view. This library bubbles all events for the Grid and DataView by converting the camelcase methods to kebab case (ie. onMouseEnter will be on-mouse-enter. Slickgrid's EventData and Args parameters will be passed via $event.detail.eventData and $event.detail.args
 2. with `bindable` values, so you can just call `gridChanged` and/or `dataviewChanged`
 
-### 1. Example with `delegate` Event Dispatch `on-event`
+### 1. Example with `delegate` Event Dispatch 
 #### Event Dispatch is the preferred way to access any [Slick Grid](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events)
-All the Slick Grid events (and DataView) are exposed through Event Dispatch and are available as `on-click` and that's it.
+All the Slick Grid events (and DataView) are exposed through Event Dispatch and are available as `on-eventname` and that's it.
 
 ##### View
 ```html
