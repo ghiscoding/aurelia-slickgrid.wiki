@@ -7,7 +7,7 @@ SlickGrid has a nice amount of [Grid Events](https://github.com/6pac/SlickGrid/w
 
 ### 1. Example with `delegate` Event Dispatch 
 #### Event Dispatch is the preferred way to access any [Slick Grid](https://github.com/6pac/SlickGrid/wiki/Grid-Events) or [DataView Events](https://github.com/6pac/SlickGrid/wiki/Dataview-Events)
-All the Slick Grid events (and DataView) are exposed through Event Dispatch and are available as `on-eventname` and that's it.
+All the Slick Grid events (and DataView) are exposed through Event Dispatch and are available as `on-event-name` and that's it.
 
 ##### View
 ```html
