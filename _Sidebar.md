@@ -18,6 +18,7 @@
 * Interfaces/Models
     * [Column](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/column.interface.ts)
     * [Grid Options](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/gridOption.interface.ts)
+* [[Testing Patterns]]
 * Column Functionalities
     * [Cell Menu (Action Menu)](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu)
     * [Editors](/ghiscoding/aurelia-slickgrid/wiki/Editors)
