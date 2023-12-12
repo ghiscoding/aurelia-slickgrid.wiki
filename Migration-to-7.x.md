@@ -13,6 +13,7 @@ With this new major version release, we can now say that the journey to moderniz
 - minimum requirements bump
   - **Aurelia 2** is now required which is obviously the biggest change
   - Node 18 is now required
+  - Slickgrid-Universal >= 4.x is now required
   - TypeScript builds are now targeting ES2021 (bumped from ES2018)
   - more CSP (Content Security Policy) safe
   - you can create custom Formatter with native HTML element (to be more CSP safe), HTML strings are still accepted
