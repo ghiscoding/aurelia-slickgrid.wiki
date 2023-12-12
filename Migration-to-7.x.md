@@ -11,10 +11,13 @@ With this new major version release, we can now say that the journey to moderniz
 
 #### Major Changes - Quick Summary
 - minimum requirements bump
+  - **Aurelia 2** is now required
   - Node 18 is now required
   - TypeScript builds are now targeting ES2021 (bumped from ES2018)
   - more CSP (Content Security Policy) safe
   - you can create custom Formatter with native HTML element (to be more CSP safe), HTML strings are still accepted
+
+The biggest change is obviously the **Aurelia 2** minimum requirement.
 
 > **Note** for the full internal list of code changes applied in this Slickgrid-Universal release, you can take a look at the [Discussion - Roadmap to 4.0](https://github.com/ghiscoding/slickgrid-universal/discussions/1108)
 
