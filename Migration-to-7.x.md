@@ -69,7 +69,7 @@ The `CompositeEditor` class got renamed to `SlickCompositeEditor`, so if you wer
 ```
 
 ### Row Detail
-The way to create dynamic components changed a bit from Aurelia 1 and 2, so instead of passing a simple Component path, like we did previously, we'll pass a ViewModel directly so that we can use Aurelia 2 [Enhance](https://docs.aurelia.io/getting-to-know-aurelia/enhance) inside the Row Detail Service of Aurelia-Slickgrid.
+The way to create dynamic components changed a bit from Aurelia 1 and 2, so instead of passing a simple View path as a string, like we did previously, we'll pass a ViewModel directly so that we can use Aurelia 2 [Enhance](https://docs.aurelia.io/getting-to-know-aurelia/enhance) inside the Row Detail Service of Aurelia-Slickgrid.
 ```diff
 this.gridOptions = {
   rowDetailView: {
