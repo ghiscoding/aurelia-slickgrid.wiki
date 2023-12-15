@@ -89,13 +89,11 @@ However please note that since we're using a ViewModel, we also need to register
 import { Example19DetailView } from './examples/slickgrid/example19-detail-view';
 import { Example19Preload } from './examples/slickgrid/example19-preload';
 
-Aurelia
-  // Register all exports of the plugin
-  .register(
-    // dynamic components to enhance
-    Example19DetailView,
-    Example19Preload,
-  );
+Aurelia.register(
+  // dynamic components to enhance
+  Example19DetailView,
+  Example19Preload,
+);
 ```
 
 ### Deprecated code removed/renamed
