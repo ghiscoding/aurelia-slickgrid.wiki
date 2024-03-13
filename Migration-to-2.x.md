@@ -233,7 +233,7 @@ this.columnDefinitions = [
      filter: {
 -       type: FilterType.custom,
 -       customFilter: new CustomInputFilter()
-+       model: new CustomInputFilter() // create a new instance to make each Filter independent from each other
++       model: CustomInputFilter // create a new instance to make each Filter independent from each other
      }
    },
    { 
