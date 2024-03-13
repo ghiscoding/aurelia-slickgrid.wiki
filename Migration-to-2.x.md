@@ -232,7 +232,7 @@ this.columnDefinitions = [
      id: 'description', name: 'Description', field: 'description',
      filter: {
 -       type: FilterType.custom,
--       customFilter: new CustomInputFilter()
+-       customFilter: CustomInputFilter
 +       model: CustomInputFilter // create a new instance to make each Filter independent from each other
      }
    },
