@@ -2,8 +2,8 @@
 
 Whenever you want to update your Aurelia-Slickgrid, you should also **always** update any Slickgrid-Universal package you might have at the same time as your Aurelia-Slickgrid and you should be fine. If you have problem, below is a list of compatible versions.
 
-#### Why do Aurelia-Slickgrid and Slickgrid-Universal versions go hand in hand?
-I believe the biggest reason is because Aurelia-Slickgrid extends (`GridOption`) interface from Slickgrid-Universal and TypeScript seems to be detecting invalid types and throwing a bunch of errors when they're not updated the same day, I never figured out why or how to fix this problem.
+#### Why do Aurelia-Slickgrid and Slickgrid-Universal versions have to go hand in hand?
+I believe the biggest reason is because Aurelia-Slickgrid extends (`GridOption`) interface from Slickgrid-Universal and TypeScript seems to be detecting invalid types and throwing a bunch of errors when they're not updated the same day, I never figured out why or how to fix this problem (if you know please provide a PR).
 
 | Aurelia-Slickgrid | Aurelia | Slickgrid-Universal | Migration Guide | Release Date |
 | ----------------- | ------- | ------------------- | --------------- | -------------|
