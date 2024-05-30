@@ -5,7 +5,7 @@ One of the best JavaScript data grid [SlickGrid](https://github.com/mleibman/Sli
 Follow the [HOWTO - Step by Step](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
 
 ### Bootstrap support
-`Aurelia-Slickgrid` works with `Bootstrap 4` and event the last `Bootstrap 5`
+`Aurelia-Slickgrid` works with `Bootstrap 4` and event the last `Bootstrap 5` or any other UI framework.
 - [Bootstrap 4 demo](https://ghiscoding.github.io/aurelia-slickgrid-bs4-demo) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-bs4-demo/tree/master/src/examples/slickgrid)
 - [Bootstrap 5 demo](https://ghiscoding.github.io/aurelia-slickgrid) / [examples repo](https://github.com/ghiscoding/aurelia-slickgrid-demos/tree/master/webpack-bs5-demo)
 
