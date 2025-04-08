@@ -16,7 +16,7 @@ This new release is focused around 2 things, we now ship ESM-only package (in ot
 We are changing the `columnDefinitions` and `gridOptions` attribute names to much simpler single world names. Basically, I'm not exactly sure why I chose the long name when I created the library, but going forward, I think it would be much simpler to use single name attributes (which can help slightly with build size)
 
 ```diff
-<aurelia-slickgrid gridId="grid1"
+<aurelia-slickgrid
   grid-id="grid2"
 - column-definitions.bind="columnDefinitions"
 - grid-options.bind="gridOptions"
