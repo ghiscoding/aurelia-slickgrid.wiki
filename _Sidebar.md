@@ -8,6 +8,7 @@
     * [Migration Guide to 6.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-6.x)
     * [Migration Guide to 7.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-7.x)
     * [Migration Guide to 8.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-8.x)
+    * [Migration Guide to 9.x](/ghiscoding/aurelia-slickgrid/wiki/Migration-to-9.x) (WIP)
     * [Versions Compatibility Table](/ghiscoding/aurelia-slickgrid/wiki/Versions-Compatibility-Table)
 * Installation
     * [HOWTO - Step by Step](/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step)
