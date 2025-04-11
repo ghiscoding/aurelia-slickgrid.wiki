@@ -53,3 +53,11 @@ prepareGrid() {
 > for a complete list of option changes, visit the Vanilla-Calendar-Pro [migration](https://github.com/uvarov-frontend/vanilla-calendar-pro/wiki/%5BMigration-from-v2.*.*%5D-New-API-for-all-options-and-actions-in-v3.0.0) page, which details every single options with their new option names.
 
 ## Grid Functionalities
+
+## Services
+
+The `GridService` has CRUD methods that was sometime returning a single item and other times an array of items and for that reason we had to rely on code like `onItemAdded.subscribe(item => { const items = Array.isArray(item) ? item : [item] }`. So for that reason, I decided to change the event names to plural and return an array of items which is more predictable.
+- `onItemAdded` renamed to `onItemsAdded`
+- `onItemDeleted` renamed to `onItemsDeleted`
+- `onItemUpdated` renamed to `onItemsUpdated`
+- `onItemUpserted` renamed to `onItemsUpserted`
