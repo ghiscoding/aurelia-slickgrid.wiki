@@ -13,6 +13,21 @@ This new release is focused around 2 things, we now ship ESM-only builds (in oth
 
 ## Changes
 
+### Removed @deprecated code
+
+`colspanCallback` was deprecated and removed, please use the `globalItemMetadataProvider` instead
+
+```diff
+gridOptions = {
+- colspanCallback: this.renderDifferentColspan.bind(this),
++ dataView: { 
++   globalItemMetadataProvider: { 
++     getRowMetadata: this.renderDifferentColspan.bind(this) 
++   }
++ }
+}
+```
+
 ### Grid Options
 
 `rowTopOffsetRenderType` default is changing from `'top'` to `'transform'` and the reason is because `transform` is known to have better styling perf,  especially on large dataset, and that is also what Ag-Grid uses by default.
