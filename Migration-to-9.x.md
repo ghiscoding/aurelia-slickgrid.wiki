@@ -38,17 +38,25 @@ function aureliaGridReady(aureliaGrid: AureliaGridInstance) {
 }
 ```
 
-3. Row Detail `itemDetail` property is removed, just use `item` (there's no reason to keep duplicate props)
+3. Row Detail `itemDetail` property is removed, just use `item` (there's no reason to keep duplicate props). The `parent` property was also renamed as `parentRef`
 
 ```diff
-const gridOptions = {
-  enableRowDetailView: true,
-  rowTopOffsetRenderType: 'top', // RowDetail and/or RowSpan don't render well with "transform", you should use "top"
-  rowDetailView: {
--   onAsyncResponse: (e, args) => console.log('before toggling row detail', args.itemDetail),
-+   onAsyncResponse: (e, args) => console.log('before toggling row detail', args.item),
-  },
-};
+export class Component {
+  gridOptions = {
+    enableRowDetailView: true,
+    rowTopOffsetRenderType: 'top', // RowDetail and/or RowSpan don't render well with "transform", you should use "top"
+    rowDetailView: {
+-     onAsyncResponse: (e, args) => console.log('before toggling row detail', args.itemDetail),
++     onAsyncResponse: (e, args) => console.log('before toggling row detail', args.item),
+    },
+  };
+
+  // `parent` renamed as `parentRef`
+  callParentMethod(model: any) {
+-   this.parent!.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
++   this.parentRef!.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
+  }
+}
 ```
 
 ### Grid Options
