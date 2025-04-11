@@ -17,8 +17,8 @@ This new release is focused around 2 things, we now ship ESM-only builds (in oth
 
 `rowTopOffsetRenderType` default is changing from `'top'` to `'transform'` and the reason is because `transform` is known to have better styling perf,  especially on large dataset, and that is also what Ag-Grid uses by default.
 
-| previous default | new default | Cypress before | Cypress after  |
-| --------------- | ------------ | -------------- | -------------- |
+| previous default | new default |
+| --------------- | ------------ |
 | `rowTopOffsetRenderType: 'top'` | `rowTopOffsetRenderType: 'transform'` |
 
 - if you are using Cypress to get the row X in the grid, which is what we do ourselves, then you will need to adjust your tests
