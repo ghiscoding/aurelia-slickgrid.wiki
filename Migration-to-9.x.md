@@ -66,7 +66,7 @@ const gridOptions = {
 | `cy.get([style="top: ${GRID_ROW_HEIGHT * 0}px;"])` | `cy.get([style="transform: translateY(${GRID_ROW_HEIGHT * 0}px);"])` |
 | | OR `cy.get([data-row=0])` |
 
-> Please note that you will have to change the default to `rowTopOffsetRenderType: 'top'` when using the new `rowspan` feature.
+> Please note that you will have to change the default to `rowTopOffsetRenderType: 'top'` when using either RowSpan and/or Row Detail features.
 
 ### Shorter Attribute Names
 We are changing the `columnDefinitions` and `gridOptions` attribute names to much simpler single world names. Basically, I'm not exactly sure why I chose the long name when I created the library, but going forward, I think it would be much simpler to use single name attributes (which can help slightly with build size)
