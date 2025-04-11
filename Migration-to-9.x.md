@@ -13,6 +13,22 @@ This new release is focused around 2 things, we now ship ESM-only builds (in oth
 
 ## Changes
 
+### Grid Options
+
+We are changing the global grid option `rowTopOffsetRenderType` default from `'top'` to `'transform'` because that has much better styling perf (that is also what Ag-Grid uses by default). 
+
+| previous default | new default | Cypress before | Cypress after  |
+| --------------- | ------------ | -------------- | -------------- |
+| `rowTopOffsetRenderType: 'top'` | `rowTopOffsetRenderType: 'transform'` |
+
+- if you are using Cypress to get the row X in the grid, which is what we do ourselves, then you will need to adjust your tests
+
+| Cypress before | Cypress after  |
+| -------------- | -------------- |
+| `cy.get([style="top: ${GRID_ROW_HEIGHT * 0}px;"])` | `cy.get([style="transform: translateY(${GRID_ROW_HEIGHT * 0}px);"]` |
+
+> Please note that you will have to change the default to `rowTopOffsetRenderType: 'top'` when using the new `rowspan` feature.
+
 ### Shorter Attribute Names
 We are changing the `columnDefinitions` and `gridOptions` attribute names to much simpler single world names. Basically, I'm not exactly sure why I chose the long name when I created the library, but going forward, I think it would be much simpler to use single name attributes (which can help slightly with build size)
 
