@@ -45,8 +45,8 @@ const gridOptions = {
   enableRowDetailView: true,
   rowTopOffsetRenderType: 'top', // RowDetail and/or RowSpan don't render well with "transform", you should use "top"
   rowDetailView: {
--   process: (itemDetail) => handleRowDetailAsyncCall(item),
-+   process: (item) => handleRowDetailAsyncCall(item),
+-   onAsyncResponse: (e, args) => console.log('before toggling row detail', args.itemDetail),
++   onAsyncResponse: (e, args) => console.log('before toggling row detail', args.item),
   },
 };
 ```
