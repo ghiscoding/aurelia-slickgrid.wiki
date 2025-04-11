@@ -15,7 +15,7 @@ This new release is focused around 2 things, we now ship ESM-only builds (in oth
 
 ### Grid Options
 
-We are changing the global grid option `rowTopOffsetRenderType` default from `'top'` to `'transform'` because that has much better styling perf (that is also what Ag-Grid uses by default). 
+`rowTopOffsetRenderType` default is changing from `'top'` to `'transform'` and the reason is because `transform` is known to have better styling perf,  especially on large dataset, and that is also what Ag-Grid uses by default.
 
 | previous default | new default | Cypress before | Cypress after  |
 | --------------- | ------------ | -------------- | -------------- |
