@@ -38,6 +38,19 @@ function aureliaGridReady(aureliaGrid: AureliaGridInstance) {
 }
 ```
 
+3. Row Detail `itemDetail` property is removed, just use `item` (there's no reason to keep duplicate props)
+
+```diff
+const gridOptions = {
+  enableRowDetailView: true,
+  rowTopOffsetRenderType: 'top', // RowDetail and/or RowSpan don't render well with "transform", you should use "top"
+  rowDetailView: {
+-   process: (itemDetail) => handleRowDetailAsyncCall(item),
++   process: (item) => handleRowDetailAsyncCall(item),
+  },
+};
+```
+
 ### Grid Options
 
 `rowTopOffsetRenderType` default is changing from `'top'` to `'transform'` and the reason is because `transform` is known to have better styling perf,  especially on large dataset, and that is also what Ag-Grid uses by default.
