@@ -6,6 +6,7 @@ This new release is focused around 2 things, we now ship ESM-only builds (in oth
 - minimum requirements bump
   - Aurelia 2
   - Node v20.0+
+  - i18next v25+
 - upgrade Vanilla-Calendar-Pro to v3 with [flat config](#date-editorfilter-flat-config)
 - [shorter attribute names](#shorter-attribute-names)
 - now using `clipboard` API, used in ExcelCopyBuffer/ContextMenu/CellCopy, which might requires end user permissions
