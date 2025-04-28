@@ -102,7 +102,7 @@ this.gridOptions = {
 > Please note that you will have to change the default to `rowTopOffsetRenderType: 'top'` when using either RowSpan and/or Row Detail features.
 
 ### Shorter Attribute Names
-We are changing the `columnDefinitions` and `gridOptions` attribute names to much simpler single world names. Basically, I'm not exactly sure why I chose the long name when I created the library, but going forward, I think it would be much simpler to use single name attributes (which can help slightly with build size)
+We are changing the `columnDefinitions` and `gridOptions` attribute names to much simpler single word names. Basically, I'm not exactly sure why I chose the long name in the past, but going forward, I think it would be much simpler to use single name attributes (which can help slightly with build size)
 
 ```diff
 <aurelia-slickgrid
@@ -156,7 +156,7 @@ The `GridService` has CRUD methods that were sometime returning a single item an
 ## Future Changes
 ### Deprecated Code (to be removed in next major)
 
-When I created the project, I used a few TypeScript Enums and I though it was great but it turns out that all these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove a few of these Enums and replace them with string literal types. You should consider using string types as much as possible in all your new grids, for example:
+So when I created the project, I used a few TypeScript Enums and I though this was great but it turns out that all of these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove some of these Enums and replace them with string literal types (`type` instead of `enum`). So you should consider using string types as much and as soon as possible in all your new grids. Note that at the moment, these are only deprecations, and will only be dropped in the future (not now, but you should still consider this for the future), for example:
 
 ```diff
 columns = [{
@@ -165,4 +165,4 @@ columns = [{
 + type: 'number',
 }];
 ```
-> Note that migrating from `FieldType` to string types was already doable since couple years already 
+> Note that migrating from `FieldType` to string types was already doable for the past couple years, so this one is far from new.
