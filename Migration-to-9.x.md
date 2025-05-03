@@ -166,3 +166,21 @@ columns = [{
 }];
 ```
 > Note that migrating from `FieldType` to string types was already doable for the past couple years, so this one is far from new.
+
+Below are a list of Enums being deprecated and you should think about migrating them eventually because they will be removed in the next major release (whenever that happens, but that won't be before another year). Note that the list below are only a summary of these deprecations and replacements.
+
+| Enum Name   | from `enum`         | to `type`    | 
+| ----------- | ------------------- | ------------ | 
+| `FileType`  | `FieldType.boolean` | `'boolean'`  |    
+|             | `FileType.number`   | `'number'`   |
+| - | - | - |
+| `FieldType` | `FileType.csv`      | `'csv'`      |
+|             | `FileType.xlsx`     | `'xlsx'`     |
+| - | - | - |
+| `GridStateType`  | `GridStateType.columns` | `'columns'`  |    
+|             | `GridStateType.filters`   | `'filters'`   |
+|             | `GridStateType.sorters`   | `'sorters'`   |
+| - | - | - |
+| `SortDirection`  | `SortDirection.ASC` | `'ASC'`  |    
+|             | `SortDirection.DESC`   | `'DESC'`   |
+| - | - | - |
