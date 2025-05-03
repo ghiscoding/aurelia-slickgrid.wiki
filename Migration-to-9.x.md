@@ -181,6 +181,10 @@ Below are a list of Enums being deprecated and you should think about migrating 
 |             | `GridStateType.filters`   | `'filters'`   |
 |             | `GridStateType.sorters`   | `'sorters'`   |
 | - | - | - |
+| `Operator`  | `Operator.GT` | `'>'`  |    
+|             | `Operator.LE`   | `'<='`   |
+|             | `Operator.Contains`   | `'Contains'` or `'CONTAINS'`  |
+| - | - | - |
 | `SortDirection`  | `SortDirection.ASC` | `'ASC'`  |    
 |             | `SortDirection.DESC`   | `'DESC'`   |
 | - | - | - |
