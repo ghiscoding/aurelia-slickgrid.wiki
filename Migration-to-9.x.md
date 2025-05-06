@@ -155,6 +155,7 @@ The `GridService` has CRUD methods that were sometime returning a single item an
 
 ## Future Changes (next major)
 ### Code being Deprecated (to be removed in the future, not before another year)
+#### You can start using new properties and options shown below in v9.0 and above.
 
 So when I created the project, I used a few TypeScript Enums and I though this was great but it turns out that all of these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove most of these Enums and replace them with string literal types (`type` instead of `enum`). So you should consider using string types as much and as soon as possible in all your new grids. Note that at the moment, they are only deprecations, and will only be dropped in the future (not now, but you should still consider this for the future), for example:
 
