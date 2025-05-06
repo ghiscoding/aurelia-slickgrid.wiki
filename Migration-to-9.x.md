@@ -5,7 +5,7 @@ This new release is focused around 2 things, we now ship ESM-only builds (in oth
 #### Major Changes - Quick Summary
 - minimum requirements bump
   - Aurelia 2
-  - Node v20.0+
+  - Node v20+
   - i18next v25+
 - upgrade Vanilla-Calendar-Pro to v3 with [flat config](#date-editorfilter-flat-config)
 - [shorter attribute names](#shorter-attribute-names)
